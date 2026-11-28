@@ -571,7 +571,7 @@
     "clash-of-clans": {
       name: "Clash of Clans",
       sliders: [
-        { key: "th", min: 13, max: 18, step: 1, fmt: function (v) { return "TH" + v; } }
+        { key: "th", min: 13, max: 19, step: 1, fmt: function (v) { return v === 19 ? "TH19 (≈ TH18)" : "TH" + v; } }
       ],
       choices: [{ key: "type", label: T.select["clash-of-clans"].label, options: T.select["clash-of-clans"].options }],
       score: function (v) { return norm(v.th, 13, 18); },
@@ -584,7 +584,8 @@
           14: { full: [20, 50], standard: [15, 35], rushed: [10, 20] },
           13: { full: [15, 35], standard: [10, 20], rushed: [10, 10] }
         };
-        return table[v.th][v.type];
+        // Use the TH18 price band until TH19 listings are calibrated.
+        return table[v.th === 19 ? 18 : v.th][v.type];
       }
     },
     "clash-royale": {
