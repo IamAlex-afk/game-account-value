@@ -70,7 +70,7 @@
       "author": { "@id": "https://gameaccountvalue.com/#author" },
       "publisher": { "@type": "Organization", "name": "GameAccountValue", "url": "https://t.me/GameAccountValue_Bot" },
       "datePublished": "2026-09-11",
-      "dateModified": "2026-09-26",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": "https://gameaccountvalue.com/market-report.html"
     },
     {
@@ -297,6 +297,27 @@
 
 <img class="g-joystick" src="./assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
 <div class="report-cta"><a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=market_report&utm_content=en" class="btn-primary" data-event="cta_to_bot" rel="noopener noreferrer">Check your account's estimated value</a><p class="cta-note" style="margin:10px 0 0;text-align:center;color:var(--muted);font-size:14px;">🤖 AI bot · 1 free estimate a day · PDF report: paid (Telegram Stars)</p></div>
+
+<section class="sources-list market-distribution" aria-labelledby="historical-distribution">
+  <h2 id="historical-distribution" style="font-size:19px; color:var(--text); margin-bottom:10px;">Historical asking-price distributions</h2>
+  <p>These are calculated from the grouped counts already published in our game reports, attributed there to igitems.com (September–October 2026). The original listing-level snapshots are not available in this repository; the historical source counts have not been independently revalidated. The dates below refer to the reported observation periods, not a new price check.</p>
+  <div style="overflow-x:auto; margin:12px 0;" tabindex="0" role="region" aria-label="Historical price distribution table">
+  <table style="border-collapse:collapse; width:100%; min-width:520px; text-align:left; font-size:13px;">
+    <caption style="text-align:left; margin-bottom:8px;">Price bands containing the 25th, 50th and 75th percentiles (USD asking prices, not sales)</caption>
+    <thead><tr><th scope="col">Game</th><th scope="col">Report date</th><th scope="col">Listings</th><th scope="col">Q1 band</th><th scope="col">Median band</th><th scope="col">Q3 band</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="./fortnite.html">Fortnite</a></th><td>2026-09</td><td>932</td><td>$15–$50</td><td>$15–$50</td><td>$50–$150</td></tr>
+    <tr><th scope="row"><a href="./free-fire.html">Free Fire</a></th><td>2026-09</td><td>293</td><td>$15–$50</td><td>$15–$50</td><td>$50–$150</td></tr>
+    <tr><th scope="row"><a href="./brawl-stars.html">Brawl Stars</a></th><td>2026-09</td><td>1,246</td><td>$15–$50</td><td>$15–$50</td><td>$50–$150</td></tr>
+    <tr><th scope="row"><a href="./clash-royale.html">Clash Royale</a></th><td>2026-09</td><td>852</td><td>$15–$50</td><td>$50–$150</td><td>$150+</td></tr>
+    <tr><th scope="row"><a href="./pubg-mobile.html">PUBG Mobile</a></th><td>2026-10-13</td><td>446</td><td>$50–$150</td><td>$50–$150</td><td>$150–$300</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Calculation: order the published price bands from low to high, then find the band where the cumulative listing count first reaches the ceiling of N × 0.25, 0.50 or 0.75. These are bounds on nearest-rank percentiles, not exact dollar values. An open-ended final band has no known upper bound. We do not assume a uniform distribution inside a band.</p>
+  <p>Mobile Legends is excluded because the published historical band counts sum to 1,483 while the stated total is 1,147. No percentile is calculated from inconsistent counts. The table is not a market-wide representative sample or a valuation for a specific account.</p>
+  <p><a href="./data/price-brackets-historical.csv">Download historical grouped counts (CSV)</a> · <a href="./data/game-account-prices.csv">Original historical price-range dataset (CSV)</a> · <a href="./methodology.html">Research methodology</a></p>
+</section>
 
 <section class="sources-list">
   <h2 style="font-size:16px; color:var(--text); margin-bottom:10px;">About this report</h2>
