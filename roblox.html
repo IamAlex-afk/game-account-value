@@ -94,7 +94,7 @@
         "url": "https://t.me/GameAccountValue_Bot"
       },
       "datePublished": "2026-09-12",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "inLanguage": "en",
       "mainEntityOfPage": "https://gameaccountvalue.com/roblox.html"
     },
@@ -356,7 +356,7 @@
 <div class="g-right">
 <div class="value-calc" data-stable="1" id="vc-roblox" data-game="roblox" data-title="Roblox">
   <div class="vc-title">🧮 Quick Calculator</div>
-  <div class="vc-subtitle">Includes the 3 named rare items below (Headless priced from real Eldorado.gg listings; Korblox and Violet Valkyrie from their Robux cost at today's Robux resale price; Robux balance counted too). Other Dominus/rare items aren't modeled — see "The Limiteds Market" below. Nothing is entered or sent anywhere; the bot gives a more precise estimate from screenshots.</div>
+  <div class="vc-subtitle">Enter account age, Robux balance and item counts manually. The estimate uses historical marketplace asking prices and fixed model assumptions, not a live username or inventory lookup. No Roblox login is required. The bot offers a separate screenshot-based estimate.</div>
   <div class="vc-sliders"></div>
   <div class="vc-result">
     <strong class="vc-result-value"><span class="vc-lo">—</span> – <span class="vc-hi">—</span></strong><div class="vc-scale" aria-hidden="true"><div class="vc-scale-fill"></div></div><div class="g-sit" aria-hidden="true"><img src="./assets/robot-calc.webp" srcset="./assets/robot-calc-160.webp 160w, ./assets/robot-calc.webp 300w" sizes="(max-width: 560px) 70px, 92px" width="300" height="606" alt="" loading="lazy" decoding="async"></div><div class="vc-meta"><span class="vc-tier"></span><span class="vc-confidence"></span></div>
@@ -471,6 +471,9 @@
   <li><strong>Robux balance and Premium membership history</strong> — liquid currency and a real subscription history signal an aged, legitimate account rather than a farmed one</li>
 </ul>
 
+<h3>How does the Roblox account value calculator work?</h3>
+<p>This is a manual estimate, not a Roblox username checker. The model averages two normalized inputs (age from 0 to 15 years and common Limited count from 0 to 10), then interpolates between base asking-price bands of $0.50–$5, $5–$25 and $25–$60. It adds $0.0065–$0.0075 per Robux and the modeled values of the three named items. The Robux coefficient comes from the historical listing sample described above; it is not a current exchange quote or a DevEx cash-out rate.</p>
+<p><strong>Worked example (hypothetical):</strong> set account age to 15 years, Robux to 10,000, common Limiteds to 0 and leave named rares unchecked. The base is $5–$25; the Robux component is $65–$75. The calculator returns $70–$100. This illustrates the model, not a measured sale, and the range is not a statistical confidence interval. A valuable individual Limited or a rare username may not be captured. See our <a href="./methodology.html">research methodology</a>.</p>
 <h3>What should I look up in my account before using the calculator?</h3>
 <ul>
   <li>The calculator asks for: <strong>Account age</strong>, <strong>Robux balance</strong>, <strong>Common Limited items (not named rares)</strong>, <strong>Named rare items</strong>. Look these up in Roblox before you start.</li>
