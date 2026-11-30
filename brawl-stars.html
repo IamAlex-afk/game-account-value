@@ -94,7 +94,7 @@
         "url": "https://t.me/GameAccountValue_Bot"
       },
       "datePublished": "2026-09-12",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-30",
       "inLanguage": "en",
       "mainEntityOfPage": "https://gameaccountvalue.com/brawl-stars.html"
     },
@@ -117,7 +117,7 @@
           "name": "How much is a Brawl Stars account worth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Market range: $3 – $150 (up to $300+ for top accounts) Live listings on Eldorado.gg run from $3 (12,000 trophies, 55 brawlers) up to $35 for the site's top-shown accounts (40,000+ trophies, 100+ brawlers). A larger aggregate market (igitems.com, 1,246 active listings) shows most accounts actually trade between $15-$150, with a 90-day average asking price of $62-102, and a top bracket of 30 listings over $300."
+            "text": "Market range: $3 – $150 (up to $300+ for top accounts) Live listings on Eldorado.gg run from $3 (12,000 trophies, 55 brawlers) up to $35 for the site's top-shown accounts (40,000+ trophies, 100+ brawlers). The September 2026 report recorded 961 of 1,246 listings in the $15–$50 and $50–$150 bands combined. These were asking prices. The original listing records are unavailable."
           }
         },
         {
@@ -250,6 +250,7 @@
 </style>
 <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="./assets/brawl-scenarios.css">
 </head>
 <body class="theme-mythic">
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -349,6 +350,24 @@
   <div class="vc-title">🧮 Quick Calculator</div>
   <div class="vc-subtitle">A rough estimate from the ranges below — move the sliders. The bot gives a more precise estimate from screenshots. Nothing is entered or sent anywhere.</div>
   <div class="vc-sliders"></div>
+  <section id="brawl-lab" aria-labelledby="value-dna" hidden>
+    <h2 id="value-dna">Value DNA</h2>
+    <p>The model gives equal weight to progress along each slider. The bars show where your inputs sit within their ranges.</p>
+    <div class="dna-row"><label for="dna-trophies">Trophies</label><strong data-value="trophies"></strong><meter id="dna-trophies" data-meter="trophies"></meter></div>
+    <div class="dna-row"><label for="dna-maxed">Power 11 brawlers</label><strong data-value="maxed"></strong><meter id="dna-maxed" data-meter="maxed"></meter></div>
+    <div class="scenario">
+      <h2>Scenario Lab</h2>
+      <dl><div><dt>Current estimate</dt><dd data-current></dd></div><div><dt>Saved baseline</dt><dd data-baseline></dd></div></dl>
+      <p data-summary></p>
+      <div class="scenario-actions">
+        <button type="button" data-save>Save baseline</button>
+        <button type="button" data-clear hidden>Clear baseline</button>
+      </div>
+      <span class="lab-status" role="status"></span>
+      <p>Estimates use asking-price ranges. Rare skins and hypercharges fall outside this model. Your baseline lasts until you reload or leave this page.</p>
+      <a href="./methodology.html">Valuation method</a> · <a href="./market-report.html#historical-distribution">Historical price bands</a>
+    </div>
+  </section>
   <div class="vc-result">
     <strong class="vc-result-value"><span class="vc-lo">—</span> – <span class="vc-hi">—</span></strong><div class="vc-scale" aria-hidden="true"><div class="vc-scale-fill"></div></div><div class="g-sit" aria-hidden="true"><img src="./assets/robot-calc.webp" srcset="./assets/robot-calc-160.webp 160w, ./assets/robot-calc.webp 300w" sizes="(max-width: 560px) 70px, 92px" width="300" height="606" alt="" loading="lazy" decoding="async"></div><div class="vc-meta"><span class="vc-tier"></span><span class="vc-confidence"></span></div>
     <span class="vc-result-note" data-copied="Copied!">Rough estimate, not an exact valuation</span>
@@ -381,7 +400,7 @@
 <h2>Real Market Prices</h2>
 <h3>How much is a Brawl Stars account worth?</h3>
 
-<p>Live listings on Eldorado.gg run from $3 (12,000 trophies, 55 brawlers) up to $35 for the site's top-shown accounts (40,000+ trophies, 100+ brawlers). A larger aggregate market (igitems.com, 1,246 active listings) shows most accounts actually trade between $15-$150, with a 90-day average asking price of $62-102, and a top bracket of 30 listings over $300.</p>
+<p>Live listings on Eldorado.gg run from $3 (12,000 trophies, 55 brawlers) up to $35 for the site's top-shown accounts (40,000+ trophies, 100+ brawlers). The September 2026 report recorded 961 of 1,246 listings in the $15–$50 and $50–$150 bands combined. These were asking prices. The original listing records are unavailable.</p>
 
 
 
@@ -518,5 +537,6 @@
 <script src="./assets/events.js" defer></script>
 <script type="module" src="./assets/nav.js?v=20261012a" defer></script>
 <script src="./assets/space-background.js?v=20261014a" defer></script>
+<script src="./assets/brawl-scenarios.js" defer></script>
 </body>
 </html>

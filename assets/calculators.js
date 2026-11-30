@@ -1015,5 +1015,5 @@
     });
   });
 
-  window.GAVCalc = { GAMES: GAMES, GAME_ORDER: GAME_ORDER, mount: mount };
+  window.GAVCalc = { GAMES: GAMES, GAME_ORDER: GAME_ORDER, mount: mount, formatMoney: formatMoney };
 })();
