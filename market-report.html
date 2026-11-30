@@ -122,6 +122,29 @@
   .sources-list { max-width: 760px; margin: 0 auto; padding: 0 24px 60px; font-size: 12px; color: var(--muted); }
   .sources-list a { color: var(--muted); }
   hr.report-divider { border: none; border-top: 1px solid var(--border); max-width: 760px; margin: 0 auto; }
+
+  /* Market research visualisation: page-local, no JS or animation. */
+  .market-distribution .md-chart { margin:20px 0; padding:clamp(12px,3vw,22px); border:1px solid #34424a; border-radius:14px; background:#111826; color:#edf3f7; }
+  .market-distribution .md-chart h3 { margin:0 0 6px; color:#edf3f7; font-size:17px; }
+  .market-distribution .md-chart p { margin:0 0 12px; color:#b9c8d4; font-size:13px; }
+  .market-distribution .md-chart ul { list-style:none; padding:0; margin:0; }
+  .market-distribution .md-chart li { margin:0; padding:12px 0; border-top:1px solid #34424a; }
+  .market-distribution .md-chart .md-row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+  .market-distribution .md-chart .md-row strong { font-size:14px; }
+  .market-distribution .md-chart .md-row span { color:#b9c8d4; font-variant-numeric:tabular-nums; }
+  .market-distribution .md-chart .md-bar { display:flex; height:10px; border-radius:5px; overflow:hidden; margin:8px 0; background:#283744; }
+  .market-distribution .md-chart .md-bar span { display:block; min-width:0; flex-basis:0; }
+  .market-distribution .md-low { background:#66d9b8; }
+  .market-distribution .md-mid { background:#d4af37; }
+  .market-distribution .md-high { background:#a9b8ca; }
+  .market-distribution .md-chart .md-values { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:#d9e2e9; font-variant-numeric:tabular-nums; }
+  .market-distribution .md-chart .md-values b { color:#f5f7fa; }
+  .market-distribution .md-chart .md-values span { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:4px; }
+  .market-distribution .md-chart .md-values i { display:inline-block; width:9px; height:9px; border-radius:2px; }
+  .market-distribution table { color:var(--text); }
+  .market-distribution th, .market-distribution td { padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .market-distribution thead th { color:var(--gold); }
+  .market-distribution tbody td:nth-child(5) { font-weight:700; }
 </style>
 <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/glass.css?v=20261014a">
@@ -301,6 +324,32 @@
 <section class="sources-list market-distribution" aria-labelledby="historical-distribution">
   <h2 id="historical-distribution" style="font-size:19px; color:var(--text); margin-bottom:10px;">Historical asking-price distributions</h2>
   <p>These are calculated from the grouped counts already published in our game reports, attributed there to igitems.com (September–October 2026). The original listing-level snapshots are not available in this repository; the historical source counts have not been independently revalidated. The dates below refer to the reported observation periods, not a new price check.</p>
+  <div class="md-chart">
+    <h3>Compare historical listing price bands</h3>
+    <p>Share and count of reported asking-price listings in three combined bands. Original source boundaries are retained; the last band includes all reported groups starting at $150. Rounding may cause totals to differ from 100%.</p>
+    <ul>
+    <li><div class="md-row"><strong>Fortnite</strong><span>932 listings</span></div>
+      <div class="md-bar" aria-hidden="true"><span class="md-low" style="flex-grow:604"></span><span class="md-mid" style="flex-grow:287"></span><span class="md-high" style="flex-grow:41"></span></div>
+      <div class="md-values"><span><i class="md-low" aria-hidden="true"></i>$0–50: <b>64.8%</b> (604)</span><span><i class="md-mid" aria-hidden="true"></i>$50–150: <b>30.8%</b> (287)</span><span><i class="md-high" aria-hidden="true"></i>$150+: <b>4.4%</b> (41)</span></div>
+    </li>
+    <li><div class="md-row"><strong>Free Fire</strong><span>293 listings</span></div>
+      <div class="md-bar" aria-hidden="true"><span class="md-low" style="flex-grow:159"></span><span class="md-mid" style="flex-grow:101"></span><span class="md-high" style="flex-grow:33"></span></div>
+      <div class="md-values"><span><i class="md-low" aria-hidden="true"></i>$0–50: <b>54.3%</b> (159)</span><span><i class="md-mid" aria-hidden="true"></i>$50–150: <b>34.5%</b> (101)</span><span><i class="md-high" aria-hidden="true"></i>$150+: <b>11.3%</b> (33)</span></div>
+    </li>
+    <li><div class="md-row"><strong>Brawl Stars</strong><span>1,246 listings</span></div>
+      <div class="md-bar" aria-hidden="true"><span class="md-low" style="flex-grow:732"></span><span class="md-mid" style="flex-grow:384"></span><span class="md-high" style="flex-grow:130"></span></div>
+      <div class="md-values"><span><i class="md-low" aria-hidden="true"></i>$0–50: <b>58.7%</b> (732)</span><span><i class="md-mid" aria-hidden="true"></i>$50–150: <b>30.8%</b> (384)</span><span><i class="md-high" aria-hidden="true"></i>$150+: <b>10.4%</b> (130)</span></div>
+    </li>
+    <li><div class="md-row"><strong>Clash Royale</strong><span>852 listings</span></div>
+      <div class="md-bar" aria-hidden="true"><span class="md-low" style="flex-grow:383"></span><span class="md-mid" style="flex-grow:242"></span><span class="md-high" style="flex-grow:227"></span></div>
+      <div class="md-values"><span><i class="md-low" aria-hidden="true"></i>$0–50: <b>45.0%</b> (383)</span><span><i class="md-mid" aria-hidden="true"></i>$50–150: <b>28.4%</b> (242)</span><span><i class="md-high" aria-hidden="true"></i>$150+: <b>26.6%</b> (227)</span></div>
+    </li>
+    <li><div class="md-row"><strong>PUBG Mobile</strong><span>446 listings</span></div>
+      <div class="md-bar" aria-hidden="true"><span class="md-low" style="flex-grow:85"></span><span class="md-mid" style="flex-grow:196"></span><span class="md-high" style="flex-grow:165"></span></div>
+      <div class="md-values"><span><i class="md-low" aria-hidden="true"></i>$0–50: <b>19.1%</b> (85)</span><span><i class="md-mid" aria-hidden="true"></i>$50–150: <b>43.9%</b> (196)</span><span><i class="md-high" aria-hidden="true"></i>$150+: <b>37.0%</b> (165)</span></div>
+    </li>
+    </ul>
+  </div>
   <div style="overflow-x:auto; margin:12px 0;" tabindex="0" role="region" aria-label="Historical price distribution table">
   <table style="border-collapse:collapse; width:100%; min-width:520px; text-align:left; font-size:13px;">
     <caption style="text-align:left; margin-bottom:8px;">Price bands containing the 25th, 50th and 75th percentiles (USD asking prices, not sales)</caption>
