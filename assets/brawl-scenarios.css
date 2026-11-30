@@ -1,0 +1,35 @@
+/* Keep the two inputs before the estimate in both reading and visual order. */
+#vc-brawl-stars .vc-sliders { order: 1; }
+#vc-brawl-stars .vc-subtitle { order: 0; }
+#vc-brawl-stars .vc-result { order: 3; }
+#brawl-lab {
+  order: 2;
+  margin: 12px 0 20px;
+  padding: clamp(14px, 2vw, 22px);
+  color: #f1f5f9;
+  background: #111827;
+  border: 1px solid #4e5765;
+  border-inline-start: 3px solid #e5be56;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#brawl-lab [hidden], #brawl-lab[hidden] { display: none; }
+#brawl-lab h2 { margin: 0; font-size: 1.22rem; line-height: 1.35; color: #f8e7ae; }
+#brawl-lab p { margin: 7px 0 12px; font-size: .94rem; line-height: 1.5; color: #d2dbe4; }
+#brawl-lab .dna-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-block: 10px; }
+#brawl-lab meter { width: 100%; height: 12px; grid-column: 1 / -1; accent-color: #2dd4bf; }
+#brawl-lab meter::-webkit-meter-optimum-value { background: #2dd4bf; }
+#brawl-lab strong { color: #fff2cc; }
+#brawl-lab .scenario { border-block-start: 1px solid #465166; padding-block-start: 14px; margin-block-start: 16px; }
+#brawl-lab dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 12px; margin: 12px 0 0; }
+#brawl-lab dt { font-size: .85rem; color: #b7c5d5; }
+#brawl-lab dd { margin: 2px 0; font-weight: 700; }
+#brawl-lab .scenario-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#brawl-lab button { min-height: 44px; padding: 6px 12px; border: 1px solid #76919c; border-radius: 9px; background: #183438; color: #edfffc; font: inherit; cursor: pointer; }
+#brawl-lab button:focus-visible, #brawl-lab a:focus-visible { outline: 3px solid #f7d165; outline-offset: 2px; }
+#brawl-lab a { color: #9ceae0; text-decoration: underline; }
+#brawl-lab .lab-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 360px) {
+  .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-nav a { min-width: 0; padding-inline: 4px; white-space: normal; }
+}
