@@ -1,0 +1,21 @@
+name: GAV source audit
+on:
+  push:
+    branches: [qa/gav-source-audit]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Auditor unit tests
+        run: python3 .github/gav_audit.py --self-test
+      - name: Audit tracked HTML and sitemap
+        run: python3 .github/gav_audit.py
