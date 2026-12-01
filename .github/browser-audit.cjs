@@ -1,6 +1,5 @@
 // Browser pilot: serve only tracked local files; never contact production.
 'use strict';
-const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
@@ -61,7 +60,7 @@ async function checkCalculator(page, game) {
   assert.deepEqual(after.actual,after.expected);
   assert.notDeepEqual(after.state,before.state);
   assert.notDeepEqual(after.actual,before.actual,'displayed price unchanged after input changes');
-  await calc.locator('.vc-btn-a').click();
+  await calc.locator('.g-reset').click();
   const reset=await verify(page,game);
   assert.deepEqual(reset.state,before.state,'reset state');
   assert.deepEqual(reset.actual,before.actual,'reset price');
@@ -99,7 +98,13 @@ async function runTask(browser,task){
       await page.waitForFunction(()=>document.querySelector('.vc-switcher')?.options.length===10);
       assert.deepEqual(await select.locator('option').evaluateAll(o=>o.map(x=>x.value)),games);
       for(const game of games){
-        try{await select.selectOption(game);const result=await checkCalculator(page,game);record({...task,game,pass:true,...result});}
+        try{
+          const tile=page.locator('.g-pick-btn[data-g="'+game+'"]');
+          if(task.mobile) await tile.tap(); else await tile.click();
+          assert.equal(await tile.getAttribute('aria-pressed'),'true','active game tile');
+          assert.equal(await select.inputValue(),game,'picker state');
+          const result=await checkCalculator(page,game);record({...task,game,pass:true,...result});
+        }
         catch(e){record({...task,game,pass:false,error:String(e).slice(0,600)});}
       }
     }
