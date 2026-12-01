@@ -46,3 +46,14 @@ jobs:
         run: |
           node --check .github/browser-audit.cjs
           node .github/browser-audit.cjs
+  link-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Link audit unit tests
+        run: python3 .github/link_audit.py --self-test
+      - name: Check internal links and news redirects
+        run: python3 .github/link_audit.py
