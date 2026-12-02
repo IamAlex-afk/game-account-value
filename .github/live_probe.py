@@ -17,6 +17,8 @@ URLS=[
  (BASE+'/pt/fortnite.html','pt/fortnite.html',200),
  (BASE+'/es/free-fire.html','es/free-fire.html',200),
  (BASE+'/methodology.html','methodology.html',200),
+ (BASE+'/trust.html','trust.html',200),
+ (BASE+'/ru/trust.html','ru/trust.html',200),
  (BASE+'/ru/fortnite-news.html','ru/fortnite-news.html',200),
  (BASE+'/ru/genshin-impact-news.html','ru/genshin-impact-news.html',200),
  (BASE+'/ru/news-fortnite-2026-08-chapter-7-season-4-override.html','ru/news-fortnite-2026-08-chapter-7-season-4-override.html',200),
