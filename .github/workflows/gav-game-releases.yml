@@ -1,0 +1,25 @@
+name: GAV game release observer
+on:
+  push:
+    branches: [main, qa/gav-game-releases]
+    paths: ['.github/game-release-observer.py', '.github/workflows/gav-game-releases.yml', '.github/game-source-policy.md']
+  schedule:
+    - cron: '43 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gav-game-releases-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test metadata boundaries
+        run: python3 .github/game-release-observer.py --self-test
+      - name: Observe public Mojang release metadata
+        run: python3 .github/game-release-observer.py
