@@ -29,3 +29,61 @@ for e in doc['events']:
     require('id="'+a.fragment+'"' in html and 'href="'+e['source_url']+'"' in html,key+': missing visible source or analysis anchor')
 require(bool(seen),'no events')
 print(json.dumps(dict(kind='market-events-audit',events=len(seen),unmeasured_price_effects=len(seen),errors=0)))
+
+
+# Require every existing language page to expose the same reviewed events.
+from html.parser import HTMLParser
+import xml.etree.ElementTree as ET
+
+class EventPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.language = None
+        self.canonical = []
+        self.alternates = {}
+        self.ids = []
+        self.links = []
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='html':
+            self.language=a.get('lang')
+        if tag=='link' and a.get('rel')=='canonical':
+            self.canonical.append(a.get('href'))
+        if tag=='link' and a.get('rel')=='alternate' and 'hreflang' in a:
+            self.alternates[a['hreflang']]=a.get('href')
+        if 'id' in a:
+            self.ids.append(a['id'])
+        if tag=='a' and 'href' in a:
+            self.links.append(a['href'])
+
+languages='en ru es pt id tr ar de fr vi hi it ja ko zh pl th tl sw ms uz kk tk ky'.split()
+def page_url(lang):
+    return 'https://gameaccountvalue.com/'+('' if lang=='en' else lang+'/')+'fortnite.html'
+cluster={lang:page_url(lang) for lang in languages}
+cluster['x-default']=page_url('en')
+def sitemap_date(path,url):
+    ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    nodes=[e for e in ET.parse(path).findall('s:url',ns) if e.findtext('s:loc',namespaces=ns)==url]
+    require(len(nodes)==1,str(path)+': missing or duplicate URL '+url)
+    return nodes[0].findtext('s:lastmod',namespaces=ns)
+
+for lang in languages:
+    path=Path('fortnite.html' if lang=='en' else lang+'/fortnite.html')
+    text=path.read_text(encoding='utf-8')
+    p=EventPage()
+    p.feed(text)
+    require(p.language==lang,str(path)+': language')
+    require(p.canonical==[page_url(lang)],str(path)+': canonical')
+    require(p.alternates==cluster,str(path)+': hreflang')
+    require(p.ids.count('market-impact')==1 and p.ids.count('event-reward-impact')==1,str(path)+': event anchors')
+    require('#market-impact' in p.links and './fortnite-news.html' in p.links,str(path)+': navigation')
+    require(('./' if lang=='en' else '../')+'data/market-events.json' in p.links,str(path)+': event data link')
+    for e in doc['events']:
+        require(e['source_url'] in p.links,str(path)+': missing official event source')
+    revisions=re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"',text)
+    require(len(revisions)==1,str(path)+': dateModified')
+    modified=date.fromisoformat(revisions[0])
+    require(modified>=max(date.fromisoformat(e['checked_date']) for e in doc['events']),str(path)+': outdated revision')
+    require(sitemap_date('sitemap.xml',page_url(lang))==revisions[0],str(path)+': main sitemap date')
+    require(sitemap_date('sitemaps/sitemap-'+lang+'.xml',page_url(lang))==revisions[0],str(path)+': language sitemap date')
+print(json.dumps(dict(kind='market-event-localization',languages=len(languages),events=len(seen),errors=0)))
