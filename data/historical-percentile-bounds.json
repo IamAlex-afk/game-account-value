@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "method": "nearest-rank percentile bounds from historical grouped counts",
+  "price_basis": "asking prices, not completed sales",
+  "source_file": "price-brackets-historical.csv",
+  "verification_status": "historical site transcription; original listing snapshot unavailable",
+  "games": [
+    {
+      "game": "Fortnite",
+      "report_period": "2026-09",
+      "reported_listings": 932,
+      "source_url": "https://igitems.com/fnite-account",
+      "repository_snapshot": "9104d545772d97d0266f378d21b069abcdbd437e",
+      "q1": {
+        "rank": 233,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "median": {
+        "rank": 466,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "q3": {
+        "rank": 699,
+        "lower_usd": 50,
+        "upper_usd": 150
+      }
+    },
+    {
+      "game": "Free Fire",
+      "report_period": "2026-09",
+      "reported_listings": 293,
+      "source_url": "https://igitems.com/free-fire-account",
+      "repository_snapshot": "9104d545772d97d0266f378d21b069abcdbd437e",
+      "q1": {
+        "rank": 74,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "median": {
+        "rank": 147,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "q3": {
+        "rank": 220,
+        "lower_usd": 50,
+        "upper_usd": 150
+      }
+    },
+    {
+      "game": "Brawl Stars",
+      "report_period": "2026-09",
+      "reported_listings": 1246,
+      "source_url": "https://igitems.com/brawl_stars-account",
+      "repository_snapshot": "9104d545772d97d0266f378d21b069abcdbd437e",
+      "q1": {
+        "rank": 312,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "median": {
+        "rank": 623,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "q3": {
+        "rank": 935,
+        "lower_usd": 50,
+        "upper_usd": 150
+      }
+    },
+    {
+      "game": "Clash Royale",
+      "report_period": "2026-09",
+      "reported_listings": 852,
+      "source_url": "https://igitems.com/clash-royale-account",
+      "repository_snapshot": "9104d545772d97d0266f378d21b069abcdbd437e",
+      "q1": {
+        "rank": 213,
+        "lower_usd": 15,
+        "upper_usd": 50
+      },
+      "median": {
+        "rank": 426,
+        "lower_usd": 50,
+        "upper_usd": 150
+      },
+      "q3": {
+        "rank": 639,
+        "lower_usd": 150,
+        "upper_usd": null
+      }
+    },
+    {
+      "game": "PUBG Mobile",
+      "report_period": "2026-10-13",
+      "reported_listings": 446,
+      "source_url": "https://igitems.com/pubgm-account",
+      "repository_snapshot": "9104d545772d97d0266f378d21b069abcdbd437e",
+      "q1": {
+        "rank": 112,
+        "lower_usd": 50,
+        "upper_usd": 150
+      },
+      "median": {
+        "rank": 223,
+        "lower_usd": 50,
+        "upper_usd": 150
+      },
+      "q3": {
+        "rank": 335,
+        "lower_usd": 150,
+        "upper_usd": 300
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "game": "Mobile Legends",
+      "reason": "published grouped counts sum to 1483, reported total 1147; no percentile calculated"
+    }
+  ]
+}

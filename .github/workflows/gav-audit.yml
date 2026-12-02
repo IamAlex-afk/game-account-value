@@ -21,6 +21,8 @@ jobs:
         run: python3 .github/gav_audit.py
       - name: Check all localized Trust Center pages against shared evidence
         run: node .github/trust-render.cjs --check
+      - name: Reproduce historical market statistics and compare published table
+        run: python3 .github/market-data-audit.py
   calculator-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5
