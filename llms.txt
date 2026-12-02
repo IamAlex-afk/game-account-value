@@ -12,6 +12,7 @@ The Trust Center is available in all 24 site languages (for example, https://gam
 - [Trust Center](https://gameaccountvalue.com/trust.html): dated public test results, scope and limitations; links to current GitHub runs.
 - [Research methodology](https://gameaccountvalue.com/methodology.html) and [market report](https://gameaccountvalue.com/market-report.html): sources and limits of asking-price estimates.
 - [Open CSV](https://gameaccountvalue.com/data/game-account-prices.csv): dated market summaries, CC BY 4.0.
+- [Publisher event evidence](https://gameaccountvalue.com/data/market-events.json): dated announcements, original sources, rarity hypotheses and explicit unmeasured price effects; not a live price feed.
 - [Privacy policy](https://gameaccountvalue.com/privacy.html): separate website and Telegram processing.
 - [Public source code and tests](https://github.com/IamAlex-afk/game-account-value): project-maintained automated checks, not independent certification.
 
