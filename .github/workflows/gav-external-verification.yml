@@ -1,0 +1,42 @@
+name: GAV external verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gav-external-verification.yml']
+  schedule:
+    - cron: '23 5 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mdn-observatory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Request independent HTTP header scan of GAV
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --request POST 'https://observatory-api.mdn.mozilla.net/api/v2/scan?host=gameaccountvalue.com' --output "$RUNNER_TEMP/observatory.json"
+          python3 - <<'PY'
+          import json, os, re
+          from datetime import datetime
+          from pathlib import Path
+          raw = json.loads((Path(os.environ['RUNNER_TEMP']) / 'observatory.json').read_text())
+          if raw.get('error') or not re.fullmatch(r'[A-F][+-]?', str(raw.get('grade', ''))):
+              raise SystemExit('External scan did not return a valid grade.')
+          fields = ('id', 'algorithm_version', 'scanned_at', 'grade', 'score', 'status_code', 'tests_failed', 'tests_passed', 'tests_quantity')
+          row = {key: raw[key] for key in fields}
+          for key in fields:
+              if key not in ('grade', 'scanned_at') and type(row[key]) is not int:
+                  raise SystemExit('Unexpected scanner response.')
+          datetime.fromisoformat(row['scanned_at'].replace('Z', '+00:00'))
+          row['kind'] = 'mdn-observatory-result'
+          row['host'] = 'gameaccountvalue.com'
+          row['report'] = 'https://developer.mozilla.org/en-US/observatory/analyze?host=gameaccountvalue.com'
+          print(json.dumps(row))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## External MDN HTTP Observatory result\n\n')
+              summary.write('Grade: **' + row['grade'] + '**; score: ' + str(row['score']) + '; scanned: ' + row['scanned_at'] + '\n\n')
+              summary.write('A successful job means a valid response was received, not that every security test passed. [External report](' + row['report'] + ')\n')
+          PY

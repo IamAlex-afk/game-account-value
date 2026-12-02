@@ -4,6 +4,8 @@
 
 ## Evidence and sources
 
+- [Machine-readable verification evidence](https://gameaccountvalue.com/verification.json): dated test metrics, scope, tested revision and public links to latest workflow runs. A historical result is not a current guarantee.
+
 - [Free calculator](https://gameaccountvalue.com/): local browser calculation.
 - [Trust Center](https://gameaccountvalue.com/trust.html): dated public test results, scope and limitations; links to current GitHub runs.
 - [Research methodology](https://gameaccountvalue.com/methodology.html) and [market report](https://gameaccountvalue.com/market-report.html): sources and limits of asking-price estimates.

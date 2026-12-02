@@ -30,6 +30,8 @@
 
 ## Public verification
 
+[Machine-readable verification evidence](https://gameaccountvalue.com/verification.json) — dated snapshot, exact test revisions, and public GitHub API links for checking current workflow status. [External MDN Observatory scans](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-external-verification.yml) report the external grade, not a security certificate.
+
 [**GAV Trust Center — privacy, source code and valuation evidence**](https://gameaccountvalue.com/trust.html) · [Русский](https://gameaccountvalue.com/ru/trust.html). The public website calculator does not require a game login, screenshots, registration or a payment card. The Telegram service is separate.
 
 [![Source and calculator tests](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml)
