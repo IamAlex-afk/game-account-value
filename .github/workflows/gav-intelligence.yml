@@ -1,0 +1,25 @@
+name: GAV Intelligence observer
+on:
+  push:
+    branches: [main, qa/gav-intelligence-pilot]
+    paths: ['.github/intelligence-observer.py', '.github/workflows/gav-intelligence.yml', '.github/intelligence-policy.md']
+  schedule:
+    - cron: '19 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gav-intelligence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test URL, dates, robots and XML boundaries
+        run: python3 .github/intelligence-observer.py --self-test
+      - name: Observe publisher RSS metadata
+        run: python3 .github/intelligence-observer.py
