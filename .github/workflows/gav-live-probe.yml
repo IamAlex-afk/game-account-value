@@ -1,8 +1,15 @@
 name: GAV public HTTP probe
 on:
-  push:
-    branches: [qa/gav-source-audit]
-    paths: ['.github/live_probe.py', '.github/workflows/gav-live-probe.yml']
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    branches: [main]
+    types: [completed]
+concurrency:
+  group: gav-public-verification
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -13,5 +20,43 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Read public HTTP responses
+      - name: Require successful deployment when triggered by Pages
+        env:
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_run ] && [ "$DEPLOY_CONCLUSION" != success ]; then exit 1; fi
+      - name: Read public HTTP responses and verify assertions
         run: python3 .github/live_probe.py
+  public-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Playwright Core
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gav-pw" --ignore-scripts --no-audit --no-fund --save-exact playwright-core@1.65.1
+          npm audit --prefix "$RUNNER_TEMP/gav-pw" --omit=dev --audit-level=high
+          node "$RUNNER_TEMP/gav-pw/node_modules/playwright-core/cli.js" install --with-deps --only-shell chromium
+      - name: Public browser privacy pilot
+        run: |
+          node --check .github/privacy-audit.cjs
+          node .github/privacy-audit.cjs
+  pwa-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Playwright Core
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gav-pw" --ignore-scripts --no-audit --no-fund --save-exact playwright-core@1.65.1
+          npm audit --prefix "$RUNNER_TEMP/gav-pw" --omit=dev --audit-level=high
+          node "$RUNNER_TEMP/gav-pw/node_modules/playwright-core/cli.js" install --with-deps --only-shell chromium
+      - name: Check normal animation, local storage and offline calculators
+        run: |
+          node --check .github/pwa-privacy-audit.cjs
+          node .github/pwa-privacy-audit.cjs

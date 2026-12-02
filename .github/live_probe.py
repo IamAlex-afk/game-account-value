@@ -73,3 +73,17 @@ for url,local,expected in URLS:
     rows.append(row)
     print(json.dumps(row,ensure_ascii=True),flush=True)
 print(json.dumps(dict(kind='http-summary',probes=len(rows),status_matches=sum(r.get('status')==r['expected'] for r in rows),errors=sum('error' in r for r in rows),byte_matches=sum(r.get('matches_source_bytes') is True for r in rows),byte_differences=sum(r.get('matches_source_bytes') is False for r in rows),meta_differences=sum(r.get('matches_source_meta') is False for r in rows)),ensure_ascii=True))
+
+# A successful workflow must mean more than a diagnostic script exiting normally.
+failures=[]
+for row in rows:
+    if 'error' in row or row.get('status') != row['expected'] or not row.get('final_url','').startswith(BASE+'/'):
+        failures.append((row['url'],'HTTP status, final HTTPS origin or transport'))
+    if row.get('matches_source_bytes') is False or row.get('matches_source_meta') is False:
+        failures.append((row['url'],'deployed content differs from checkout'))
+    if row.get('status')==200 and row.get('final_url','').endswith('/') and row.get('hops'):
+        headers=row['hops'][-1]['headers']
+        if not headers.get('strict-transport-security') or not any(v.lower()=='nosniff' for v in headers.get('x-content-type-options',[])) or not any(v.upper()=='DENY' for v in headers.get('x-frame-options',[])):
+            failures.append((row['url'],'required homepage security headers'))
+print(json.dumps({'kind':'http-assertions','failures':failures,'passed':not failures}))
+if failures: raise SystemExit(1)
