@@ -14,7 +14,8 @@ const cases=[
  {path:'ru/',mobile:true,games},
  {path:'ar/',mobile:true,games},
  {path:'fortnite.html',mobile:false,games:['fortnite']},
- {path:'es/free-fire.html',mobile:true,games:['free-fire']}
+ {path:'es/free-fire.html',mobile:true,games:['free-fire']},
+ ...'es pt id tr de fr vi hi it ja ko zh pl th tl sw ms uz kk tk ky'.split(' ').map((lang,i)=>({path:lang+'/',mobile:i%2===0,games:[games[i%games.length]]}))
 ];
 function fileFor(u){let p=decodeURIComponent(u.pathname).slice(1);if(!p||p.endsWith('/'))p+='index.html';return p}
 function sha(b){return crypto.createHash('sha256').update(b).digest('hex')}
@@ -57,7 +58,7 @@ async function check(browser,task){
  await context.routeWebSocket('**/*',ws=>{websockets++;ws.close()});
  context.on('response',r=>{
    if(r.status()>=400)failedResponses++;
-   pending.push(r.headersArray().then(h=>{setCookie+=h.filter(x=>x.name.toLowerCase()==='set-cookie').length}));
+   pending.push(r.headersArray().then(h=>{setCookie+=h.filter(x=>x.name.toLowerCase()==='set-cookie').length},()=>{errors++}));
  });
  const page=await context.newPage();
  page.setDefaultTimeout(6000);
@@ -113,5 +114,5 @@ async function check(browser,task){
  try{for(const task of cases)rows.push(await check(browser,task))}
  finally{await browser.close()}
  console.log(JSON.stringify({kind:'privacy-summary',mode:'live-chromium-service-workers-blocked',pages:rows.length,scenarios:rows.reduce((n,r)=>n+r.exercised,0),passed:rows.filter(r=>r.pass).length,failed:rows.filter(r=>!r.pass).length,externalAttempts:rows.reduce((n,r)=>n+r.external+r.cspExternal,0),dynamicAttempts:rows.reduce((n,r)=>n+r.dynamic,0),cookies:rows.reduce((n,r)=>n+r.cookieCount,0),setCookieHeaders:rows.reduce((n,r)=>n+r.setCookie,0),sourceMatches:rows.filter(r=>r.sourceMatch).length}));
- if(rows.some(r=>!r.pass)||rows.reduce((n,r)=>n+r.exercised,0)!==32)process.exitCode=1;
+ if(rows.some(r=>!r.pass)||rows.reduce((n,r)=>n+r.exercised,0)!==cases.reduce((n,t)=>n+t.games.length,0))process.exitCode=1;
 })().catch(e=>{console.error(e.name);process.exitCode=1});
