@@ -100,6 +100,16 @@ The price ranges are published as a dataset: [`data/game-account-prices.csv`](da
 Citation metadata: [`CITATION.cff`](CITATION.cff) — GitHub shows a "Cite this repository" button.
 Human-readable summary: [market-report.html](https://gameaccountvalue.com/market-report.html).
 
+### Using the dataset responsibly
+
+The CSV is a compact historical reference, not a live price feed or a record of completed transactions. It contains one summary row per game, with the observation date (`checked`), listed-price range in USD, a high-end listing reference and the named source marketplaces. Use the dated row rather than the repository's last commit date when describing a price.
+
+For example, the PUBG Mobile row observed on 2026-10-14 records a usual asking-price range of USD 15–300 and a high-end asking-price reference of USD 4,960. The high-end figure is not a verified sale, a guaranteed valuation, or a prediction for a particular inventory. Do not treat the usual range as a statistical confidence interval.
+
+To estimate an individual account without providing credentials, use the [free browser calculator](https://gameaccountvalue.com/pubg-mobile.html) and consult the [research methodology](https://gameaccountvalue.com/methodology.html). To reproduce a published comparison, retain the original observation date, currency and price basis, and cite the specific CSV revision you used.
+
+The [citation metadata](CITATION.cff) supplies the dataset title, author and license (CC BY 4.0). If you redistribute an adapted table, identify your modifications and preserve attribution. Security test results are documented separately in the [Trust Center](https://gameaccountvalue.com/trust.html); they do not validate market prices.
+
 ## Languages
 
 English, Русский, Español, Português, Bahasa Indonesia, Türkçe, العربية, Tiếng Việt, हिन्दी, Français, Deutsch, Italiano, 日本語, 한국어, ภาษาไทย, Polski, 中文, Filipino, Kiswahili, Bahasa Melayu, Oʻzbekcha, Қазақша, Türkmençe, Кыргызча.
