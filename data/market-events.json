@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "editorial_status": "manually reviewed publisher announcements; actual outcomes not verified",
+  "price_basis": "not price observations",
+  "events": [
+    {
+      "id": "fortnite-2026-12-05-crew-change",
+      "game": "Fortnite",
+      "announcement_date": "2026-11-04",
+      "event_start": "2026-12-05",
+      "event_end": null,
+      "checked_date": "2026-12-02",
+      "status": "announced",
+      "source_url": "https://www.fortnite.com/news/big-changes-to-fortnite-crew-launching-december-5",
+      "fact": "Epic announced the end of new Crew Pack Outfits with the December pack and the grant of remaining Legacy Styles to existing owners.",
+      "potential_mechanism": "Additional styles may reduce scarcity among eligible existing owners; permanent exclusivity is not established.",
+      "observed_price_effect": null,
+      "matched_market_sample_size": 0,
+      "calculator_adjusted": false,
+      "analysis_url": "https://gameaccountvalue.com/fortnite.html#market-impact"
+    },
+    {
+      "id": "fortnite-2026-12-05-out-of-time-rewards",
+      "game": "Fortnite",
+      "announcement_date": "2026-11-28",
+      "event_start": "2026-12-05",
+      "event_end": "2026-12-07",
+      "checked_date": "2026-12-02",
+      "status": "announced",
+      "source_url": "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5?lang=en-US",
+      "fact": "Epic announced a random unowned Gold Captain outfit for event attendees on December 5 and a separate Solid Gold Jonesy Twitch reward window December 5–7.",
+      "potential_mechanism": "New distribution may increase ownership of the affected cosmetics. The duration of the reward window does not establish permanent rarity or a price premium.",
+      "observed_price_effect": null,
+      "matched_market_sample_size": 0,
+      "calculator_adjusted": false,
+      "analysis_url": "https://gameaccountvalue.com/fortnite.html#event-reward-impact"
+    }
+  ]
+}

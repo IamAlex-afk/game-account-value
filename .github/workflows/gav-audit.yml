@@ -23,6 +23,8 @@ jobs:
         run: node .github/trust-render.cjs --check
       - name: Reproduce historical market statistics and compare published table
         run: python3 .github/market-data-audit.py
+      - name: Validate publisher event evidence and visible source links
+        run: python3 .github/market-events-audit.py
   calculator-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5

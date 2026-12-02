@@ -36,3 +36,7 @@ To reproduce the percentile bands: sort bins by lower bound, confirm their count
 ## Reproducible percentile bounds
 
 `historical-percentile-bounds.json` is a derived, machine-readable version of the historical grouped counts, not an additional market sample. It preserves the source period, original report revision, reported count, nearest-rank positions and lower/upper bounds (null means open-ended). The original listing-level evidence is unavailable. The same figures are checked against the visible English Market Report by `python3 .github/market-data-audit.py` on every main-branch update. It validates internal consistency, not market representativeness or forecast accuracy.
+
+## Publisher event evidence
+
+`market-events.json` records manually checked publisher announcements, their announcement and scheduled event dates, original source URLs, original GAV hypotheses, and measurement status. Null price effect and zero matched observations mean **not measured**, not zero market impact. Publisher announcements are not price samples or proof of realized outcomes. No publisher article text or assets are redistributed. The CC BY 4.0 license applies only to GAV's own authored data and analysis, not third-party source content or trademarks. The source audit checks event chronology, required fields, source allowlist, unique IDs, measurement status and links in the visible analysis. Actual outcomes require another editorial check after the event; no automatic formula updates.
