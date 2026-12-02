@@ -4,6 +4,8 @@
 
 ## Evidence and sources
 
+The Trust Center is available in all 24 site languages (for example, https://gameaccountvalue.com/ja/trust.html). Each version is static HTML generated from the same dated evidence and localized text.
+
 - [Machine-readable verification evidence](https://gameaccountvalue.com/verification.json): dated test metrics, scope, tested revision and public links to latest workflow runs. A historical result is not a current guarantee.
 
 - [Free calculator](https://gameaccountvalue.com/): local browser calculation.

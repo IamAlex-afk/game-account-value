@@ -19,6 +19,8 @@ jobs:
         run: python3 .github/gav_audit.py --self-test
       - name: Audit tracked HTML and sitemap
         run: python3 .github/gav_audit.py
+      - name: Check all localized Trust Center pages against shared evidence
+        run: node .github/trust-render.cjs --check
   calculator-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -46,6 +48,8 @@ jobs:
         run: |
           node --check .github/browser-audit.cjs
           node .github/browser-audit.cjs
+      - name: Trust Center mobile and desktop smoke test
+        run: node .github/trust-browser-audit.cjs
   link-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -3,8 +3,8 @@
   "service": "GameAccountValue",
   "website": "https://gameaccountvalue.com/",
   "snapshot": {
-    "tested_revision": "b7fd8be791f2c3e00b4296c0ac2b3350743719e4",
-    "observed_at_utc": "2026-12-02T03:25:57Z",
+    "tested_revision": "027d6b0c234ec58d901e3af1ae333066cd4bd0f4",
+    "observed_at_utc": "2026-12-02T03:30:18Z",
     "kind": "historical_observation",
     "privacy": {
       "browser": "Chromium",
@@ -61,32 +61,32 @@
   "workflows": [
     {
       "workflow": "gav-live-probe.yml",
-      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558822",
-      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46801558822",
+      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46802639012",
+      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46802639012",
       "latest_runs_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml/runs?branch=main&per_page=1",
       "current_status_page": "https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml",
       "snapshot_conclusion": "success"
     },
     {
       "workflow": "gav-audit.yml",
-      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558790",
-      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46801558790",
+      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46802639107",
+      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46802639107",
       "latest_runs_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/runs?branch=main&per_page=1",
       "current_status_page": "https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml",
       "snapshot_conclusion": "success"
     },
     {
       "workflow": "gav-secrets.yml",
-      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558689",
-      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46801558689",
+      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46802639110",
+      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46802639110",
       "latest_runs_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml/runs?branch=main&per_page=1",
       "current_status_page": "https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml",
       "snapshot_conclusion": "success"
     },
     {
       "workflow": "gav-codeql.yml",
-      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558846",
-      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46801558846",
+      "snapshot_run": "https://github.com/IamAlex-afk/game-account-value/actions/runs/46802638960",
+      "snapshot_run_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/runs/46802638960",
       "latest_runs_api": "https://api.github.com/repos/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml/runs?branch=main&per_page=1",
       "current_status_page": "https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml",
       "snapshot_conclusion": "success"
