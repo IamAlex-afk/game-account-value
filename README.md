@@ -30,6 +30,8 @@
 
 ## Public verification
 
+[**GAV Trust Center — privacy, source code and valuation evidence**](https://gameaccountvalue.com/trust.html) · [Русский](https://gameaccountvalue.com/ru/trust.html). The public website calculator does not require a game login, screenshots, registration or a payment card. The Telegram service is separate.
+
 [![Source and calculator tests](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml)
 [![Live HTTP and privacy checks](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml)
 

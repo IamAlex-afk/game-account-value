@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0C14">
+<title>GAV Trust Center — privacy and valuation evidence</title>
+<meta name="description" content="Public GameAccountValue calculator tests, source code, privacy scope and market valuation evidence.">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
+<link rel="canonical" href="https://gameaccountvalue.com/trust.html">
+<link rel="alternate" hreflang="en" href="https://gameaccountvalue.com/trust.html">
+<link rel="alternate" hreflang="ru" href="https://gameaccountvalue.com/ru/trust.html">
+<link rel="alternate" hreflang="x-default" href="https://gameaccountvalue.com/trust.html">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+<link rel="stylesheet" href="./assets/style.css?v=20261008a">
+<style>html{background:#0A0C14;color-scheme:dark}body{background:var(--bg,#0A0C14);color:var(--text,#eee);font-family:system-ui,sans-serif;line-height:1.65}main{max-width:780px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:24px 0 16px}h2{font-size:22px;margin:32px 0 12px}p,li{margin:10px 0}ul{padding-inline-start:24px}main a{color:var(--gold,#e0bb55);text-decoration:underline;overflow-wrap:anywhere}main a:focus-visible{outline:2px solid currentColor} .trust-nav{display:flex;gap:18px;flex-wrap:wrap}</style>
+</head>
+<body><main id="main-content"><div class="trust-nav"><a href="./">Free calculator</a><a href="./ru/trust.html" hreflang="ru">Русский</a></div>
+<h1>GAV Trust Center</h1><p>GameAccountValue is an independent, free game account valuation service. We do not buy, sell or broker accounts. The website calculator requires no registration, game password, screenshots or payment card. Calculation runs in your browser.</p>
+<h2>Public verification results</h2><p>Evidence snapshot: December 2, 2026; tested revision <a href="https://github.com/IamAlex-afk/game-account-value/commit/5be2eae32f47540e18c80c1a3ffbc2477d956ac9"><code>5be2eae</code></a>. These are project-maintained tests executed by GitHub Actions, not independent certification.</p>
+<ul><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825741">Privacy: 26 pages, 53 scenarios</a> — zero detected cookies, external or dynamic requests in the tested Chromium scenarios with service workers blocked.</li><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825741">Offline: 2 pages</a> — both passed offline calculator checks; zero detected cookies or external requests.</li><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825741">HTTP: 15 of 15 probes</a> — 14 source-content comparisons matched.</li><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825585">Browser: 262 of 262 scenarios</a> — calculator and navigation behavior.</li><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825719">Gitleaks</a> — no matching secrets detected in fetched Git history.</li><li><a href="https://github.com/IamAlex-afk/game-account-value/actions/runs/46798825724">CodeQL</a> — JavaScript and Python analysis completed; a successful run does not establish zero vulnerabilities.</li></ul>
+<h2>Current verification</h2><p><a href="https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml">Live privacy and HTTP</a> · <a href="https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml">Source and calculators</a> · <a href="https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml">Secret scan</a> · <a href="https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml">Code analysis</a>. <a href="https://github.com/IamAlex-afk/game-account-value/tree/main/.github">Public test definitions</a>. The figures above are a dated snapshot, not live counters.</p>
+<h2>Valuation evidence</h2><p>Asking prices are not completed sales. Passing formula tests does not establish real-world price accuracy. Read our <a href="./methodology.html">research methodology</a>, <a href="./market-report.html">market report</a> and <a href="./data/game-account-prices.csv">open CSV</a> (CC BY 4.0).</p>
+<h2>Privacy scope</h2><p>Results apply to the tested website pages and scenarios. GitHub Pages and Cloudflare process technical request data; browser preferences and offline cache may be stored locally. The separate Telegram bot uses Gemini API for screenshot analysis and offers personalized collector cards; GAV does not request payment card details. See the <a href="./privacy.html">privacy policy</a> and <a href="./privacy.html#verification">test scope</a>.</p>
+</main></body></html>
