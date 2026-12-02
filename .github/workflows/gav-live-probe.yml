@@ -3,10 +3,8 @@ on:
   schedule:
     - cron: '37 3 * * *'
   workflow_dispatch:
-  workflow_run:
-    workflows: ['pages build and deployment']
+  push:
     branches: [main]
-    types: [completed]
 concurrency:
   group: gav-public-verification
   cancel-in-progress: true
@@ -15,20 +13,21 @@ permissions:
 jobs:
   public-http:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Require successful deployment when triggered by Pages
-        env:
-          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          EVENT_NAME: ${{ github.event_name }}
+      - name: Check deployed content and HTTP assertions
         run: |
-          if [ "$EVENT_NAME" = workflow_run ] && [ "$DEPLOY_CONCLUSION" != success ]; then exit 1; fi
-      - name: Read public HTTP responses and verify assertions
-        run: python3 .github/live_probe.py
+          # Pages and CDN updates may lag a push. Never pass on stale content.
+          for attempt in 1 2 3 4 5; do
+            if python3 .github/live_probe.py; then exit 0; fi
+            if [ "$attempt" -lt 5 ]; then sleep 40; fi
+          done
+          exit 1
   public-privacy:
+    needs: public-http
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -45,6 +44,7 @@ jobs:
           node --check .github/privacy-audit.cjs
           node .github/privacy-audit.cjs
   pwa-privacy:
+    needs: public-http
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:

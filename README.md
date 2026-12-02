@@ -33,7 +33,12 @@
 [![Source and calculator tests](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml)
 [![Live HTTP and privacy checks](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml)
 
-The live workflow checks public HTTP responses, browser network activity and cookies in 26 sampled pages, including all 24 homepage languages, and two PWA/offline scenarios. It runs daily and can be triggered manually; Pages workflow completion is also configured as a trigger. See the [test definitions](.github) and each run's dated logs. Passing tests are scoped evidence, not an independent security certification or proof of market-price accuracy. See the [website privacy evidence](https://gameaccountvalue.com/privacy.html#verification).
+[![Secret scan](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml)
+[![CodeQL analysis](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml)
+
+Gitleaks checks fetched Git history for potential secrets; no findings are printed to public logs. CodeQL analyzes JavaScript/TypeScript and Python; a successful analysis run means analysis completed, not that no vulnerabilities were found. Review code-scanning alerts separately.
+
+The live workflow checks public HTTP responses, browser network activity and cookies in 26 sampled pages, including all 24 homepage languages, and two PWA/offline scenarios. It runs daily, on pushes to main (with retries while deployed content catches up), and can be triggered manually. See the [test definitions](.github) and each run's dated logs. Passing tests are scoped evidence, not an independent security certification or proof of market-price accuracy. See the [website privacy evidence](https://gameaccountvalue.com/privacy.html#verification).
 
 ## In one minute
 
