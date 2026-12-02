@@ -16,3 +16,7 @@ Sources reviewed 2026-12-02:
 - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
 
 Public-feed availability is not a license to reproduce articles. Do not bypass blocks, terms or rate limits. Additional sources require individual review. Scheduled runs are best-effort and can be delayed or disabled by GitHub after repository inactivity. First acceptance: self-tests pass and a real feed fetch returns valid source metadata. No automatic publication in this phase.
+
+## Active source revision 2026-12-02
+
+Minecraft is disabled at the network allowlist after two robots.txt transport timeouts in the pilot. Do not bypass or retry indefinitely. Its parser remains covered by offline tests. The active source is now the Google Search Central documentation changelog RSS, which Google explicitly invites readers to subscribe to: https://developers.google.com/search/updates/search_docs_updates.rss. Robots reviewed at https://developers.google.com/robots.txt; the exact feed path was not disallowed. Google feed items share monthly anchor URLs, so deduplicate by hash of RSS GUID rather than URL. Output title, source date and link only; do not treat a changelog entry as a confirmed ranking change or apply rules automatically. The new source monitors SEO guidance, not game news. No game sources are enabled until separately reviewed and tested. Relevant official documentation: https://developers.google.com/search/docs/ranking/stay-informed and https://developers.google.com/terms/site-policies.

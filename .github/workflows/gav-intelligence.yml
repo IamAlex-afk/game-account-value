@@ -21,5 +21,5 @@ jobs:
           persist-credentials: false
       - name: Test URL, dates, robots and XML boundaries
         run: python3 .github/intelligence-observer.py --self-test
-      - name: Observe publisher RSS metadata
+      - name: Observe official Google Search documentation RSS metadata
         run: python3 .github/intelligence-observer.py

@@ -2,6 +2,7 @@
 No third-party packages, AI, publication, credentials or arbitrary URL fetches.
 """
 import json
+import hashlib
 import re
 import subprocess
 import sys
@@ -16,6 +17,9 @@ import xml.etree.ElementTree as ET
 ORIGIN = 'https://www.minecraft.net'
 FEED = ORIGIN + '/en-us/feeds/community-content/rss'
 ROBOTS = ORIGIN + '/robots.txt'
+GOOGLE = 'https://developers.google.com'
+GOOGLE_FEED = GOOGLE + '/search/updates/search_docs_updates.rss'
+GOOGLE_ROBOTS = GOOGLE + '/robots.txt'
 UA = 'GAV-Intelligence/0.1 (+https://gameaccountvalue.com/about.html)'
 ATOM = '{http://www.w3.org/2005/Atom}'
 FEED_TYPES = {'application/rss+xml', 'application/atom+xml', 'application/xml', 'text/xml'}
@@ -26,7 +30,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 def fetch(url, limit, types):
-    if url not in (FEED, ROBOTS):
+    if url not in (GOOGLE_FEED, GOOGLE_ROBOTS):
         raise ValueError('URL not allowlisted')
     opener = build_opener(ProxyHandler({}), NoRedirect())
     req = Request(url, headers={'User-Agent': UA, 'Accept-Encoding': 'identity'})
@@ -145,6 +149,50 @@ def observe():
         print(json.dumps(dict(kind='news-candidate',game='Minecraft',**row),ensure_ascii=True))
     print(json.dumps(dict(kind='intelligence-summary',source=FEED,checked_at_utc=now.isoformat(),mode='read-only',**counts,publication_count=0),ensure_ascii=True))
 
+def parse_google(text, now):
+    if re.search(r'<!\s*(DOCTYPE|ENTITY)\b', text, re.I):
+        raise ValueError('DTD and entities forbidden')
+    root = ET.fromstring(text)
+    items = root.findall('./channel/item') if root.tag == 'rss' else []
+    if not items or len(items) > 1000:
+        raise ValueError('Empty or unsupported Google feed')
+    seen, conflicts = {}, set()
+    invalid = older = future = 0
+    for item in items:
+        url = item.findtext('link', '').strip()
+        date = date_value(item.findtext('pubDate', ''))
+        title = clean_title(item.findtext('title', ''))
+        guid = item.findtext('guid', '').strip()
+        if not re.fullmatch(r'https://developers\.google\.com/search/updates(?:#[a-z0-9-]{1,100})?', url) or not date or not title or not guid or len(guid) > 512:
+            invalid += 1
+            continue
+        if date > now:
+            future += 1
+            continue
+        if date < now - timedelta(days=14):
+            older += 1
+            continue
+        key = hashlib.sha256(guid.encode('utf-8')).hexdigest()
+        row = dict(id=key, url=url, title=title, source_date_utc=date.isoformat())
+        if key in seen and seen[key] != row:
+            conflicts.add(key)
+        seen[key] = row
+    if invalid == len(items):
+        raise ValueError('No valid Google metadata')
+    candidates = sorted((r for key,r in seen.items() if key not in conflicts), key=lambda r:r['source_date_utc'], reverse=True)
+    return candidates[:20], dict(items=len(items),invalid=invalid,older=older,future=future,duplicate_conflicts=len(conflicts),recent_unique=len(candidates),reported=min(20,len(candidates)))
+
+def observe_google():
+    now = datetime.now(timezone.utc)
+    robots = fetch(GOOGLE_ROBOTS, 65536, {'text/plain'})
+    if not robots_permits(robots, urlsplit(GOOGLE_FEED).path):
+        raise RuntimeError('Google robots policy denied or unavailable')
+    text = fetch(GOOGLE_FEED, 1048576, FEED_TYPES | {'text/plain'})
+    candidates, counts = parse_google(text, now)
+    for row in candidates:
+        print(json.dumps(dict(kind='google-guidance-candidate',**row),ensure_ascii=True))
+    print(json.dumps(dict(kind='intelligence-summary',source=GOOGLE_FEED,checked_at_utc=now.isoformat(),mode='read-only',**counts,publication_count=0),ensure_ascii=True))
+
 class TestPilot(unittest.TestCase):
     now = datetime(2026,12,2,12,tzinfo=timezone.utc)
     def rss(self, title='Rare cape returns', link=ORIGIN+'/en-us/article/test', date='Tue, 01 Dec 2026 12:00:00 GMT'):
@@ -177,10 +225,26 @@ class TestPilot(unittest.TestCase):
         with self.assertRaises(ValueError):
             fetch('https://example.com',1000,FEED_TYPES)
 
+    def test_google_shared_month_link(self):
+        item = '<item><title>Update A</title><link>https://developers.google.com/search/updates#november-2026</link><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><guid>a</guid></item>'
+        both = item + item.replace('Update A','Update B').replace('<guid>a','<guid>b')
+        rows, counts = parse_google('<rss><channel>'+both+item+'</channel></rss>',self.now)
+        self.assertEqual(len(rows),2)
+        self.assertEqual(counts['reported'],2)
+    def test_google_external_link(self):
+        item = '<item><title>Update A</title><link>https://evil.test/search/updates</link><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><guid>a</guid></item>'
+        with self.assertRaises(ValueError):
+            parse_google('<rss><channel>'+item+'</channel></rss>',self.now)
+    def test_google_robots(self):
+        self.assertTrue(robots_permits('User-agent: *\nDisallow: /*?*authuser=\nDisallow: /youtube/partner/',urlsplit(GOOGLE_FEED).path))
+    def test_minecraft_network_disabled(self):
+        with self.assertRaises(ValueError):
+            fetch(ROBOTS,1000,{'text/plain'})
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--self-test']:
         unittest.main(argv=[sys.argv[0]])
     elif not sys.argv[1:]:
-        observe()
+        observe_google()
     else:
         raise SystemExit('Unsupported arguments')
