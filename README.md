@@ -30,6 +30,8 @@
 
 ## Public verification
 
+**Independent HTTP security-header assessment:** MDN HTTP Observatory A+, 110 points, 12/12 tests passed on 2026-12-02 (scan 138453767). [Recorded result](https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558699) · [External report](https://developer.mozilla.org/en-US/observatory/analyze?host=gameaccountvalue.com). Dated assessment, not a comprehensive security certificate.
+
 [Machine-readable verification evidence](https://gameaccountvalue.com/verification.json) — dated snapshot, exact test revisions, and public GitHub API links for checking current workflow status. [External MDN Observatory scans](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-external-verification.yml) report the external grade, not a security certificate.
 
 [**GAV Trust Center — privacy, source code and valuation evidence**](https://gameaccountvalue.com/trust.html) · [Русский](https://gameaccountvalue.com/ru/trust.html). The public website calculator does not require a game login, screenshots, registration or a payment card. The Telegram service is separate.
