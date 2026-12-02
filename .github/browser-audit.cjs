@@ -127,6 +127,37 @@ async function runTask(browser,task){
     await c.close();
   }
 }
+// Verify actual clicks, native history and a visible route back to the home page.
+async function checkNavigation(browser,lang,mobile){
+  const c=await context(browser,mobile);
+  const page=await c.newPage();
+  page.setDefaultTimeout(5000);
+  const home=url(lang), catalog=url(lang,'news'), hub=url(lang,'fortnite-news'), calc=url(lang,'fortnite');
+  const expectURL=async expected=>{
+    await page.waitForURL(expected);
+    assert.equal(page.url(),expected);
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+  };
+  const follow=async(selector,expected)=>{
+    const link=page.locator(selector).first();
+    assert.equal(await link.evaluate(a=>a.href),expected);
+    await Promise.all([page.waitForURL(expected),link.click()]);
+    await expectURL(expected);
+  };
+  try{
+    await page.goto(home,{waitUntil:'domcontentloaded',timeout:20000});
+    await follow('.foot-nav a[href="./news.html"]',catalog);
+    await follow('.news-links a[href="./fortnite-news.html"]',hub);
+    await follow('.news-links a[href="./fortnite.html"]',calc);
+    await page.goBack();await expectURL(hub);
+    await page.goBack();await expectURL(catalog);
+    await page.goForward();await expectURL(hub);
+    await page.goForward();await expectURL(calc);
+    await follow('nav.crumbs a[href="./"]',home);
+    record({kindOfTest:'navigation-history',lang,mobile,pass:true});
+  }catch(e){record({kindOfTest:'navigation-history',lang,mobile,pass:false,error:String(e).slice(0,600)});}
+  finally{await c.close();}
+}
 (async()=>{
   const browser=await chromium.launch({headless:true});
   const tasks=[
@@ -137,6 +168,7 @@ async function runTask(browser,task){
   try{
     let next=0;
     await Promise.all(Array.from({length:4},async()=>{while(next<tasks.length){const task=tasks[next++];await runTask(browser,task);}}));
+    for(const [lang,mobile] of [['en',false],['ru',true]]) await checkNavigation(browser,lang,mobile);
   }finally{await browser.close();}
   const failed=results.filter(x=>!x.pass);
   console.log(JSON.stringify({kind:'browser-summary',pages:tasks.length,expectedCalculatorCases:260,calculatorCases:results.filter(x=>['homepage','standalone'].includes(x.kindOfTest)).length,passed:results.filter(x=>x.pass).length,failed:failed.length,total:results.length,version:require(path.join(process.env.RUNNER_TEMP,'gav-pw','node_modules','playwright-core','package.json')).version}));
