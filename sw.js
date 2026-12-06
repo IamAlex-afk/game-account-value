@@ -24,6 +24,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
 
+  // Referral redirects must reach the network on every visit, including after revocation.
+  if (new URL(e.request.url).pathname.startsWith('/r/')) return;
+
   if (e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request).then(res => {

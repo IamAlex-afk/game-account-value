@@ -1,0 +1,6 @@
+name = "gav-partner-route"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+# No live route or origin is configured in source control.
