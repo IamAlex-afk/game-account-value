@@ -95,8 +95,6 @@ def audit(root):
     union = {}
     for lang in LANGS:
         p = 'sitemaps/sitemap-' + lang + '.xml'
-        if not (root / p).exists() and not any(url_path(u).split('/')[0] == lang for u, d in master):
-            continue  # no indexed pages in this language (.github/index-policy.json)
         try:
             rows = read_map(root / p)
         except Exception as e:
