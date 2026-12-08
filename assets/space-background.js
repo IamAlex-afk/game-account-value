@@ -41,7 +41,7 @@
   var EGGS = ["item-helmet.webp", "item-trophy.webp", "item-airdrop.webp", "item-potion.webp", "item-chest.webp", "item-headset.webp",
               "item-backpack.webp", "item-coins.webp", "item-gamepad.webp", "item-sword.webp", "item-crystal.webp", "item-lootcrate.webp"];
   // game pages (any language, the game page, its news hub and its articles) get that game's own loot set
-  var GAMES = { "roblox": 3, "brawl-stars": 6, "clash-of-clans": 6, "clash-royale": 6, "free-fire": 6,
+  var GAMES = { "roblox": 3, "brawl-stars": 6, "clash-of-clans": 5, "clash-royale": 6, "free-fire": 6,
                 "genshin-impact": 6, "mobile-legends": 6, "fortnite": 6, "minecraft": 5 };
   var GAME = null, GI = 0;
   Object.keys(GAMES).forEach(function (g, i) {
