@@ -43,6 +43,7 @@ class EventPage(HTMLParser):
         self.alternates = {}
         self.ids = []
         self.links = []
+        self.noindex = False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='html':
@@ -51,6 +52,8 @@ class EventPage(HTMLParser):
             self.canonical.append(a.get('href'))
         if tag=='link' and a.get('rel')=='alternate' and 'hreflang' in a:
             self.alternates[a['hreflang']]=a.get('href')
+        if tag=='meta' and (a.get('name') or '').lower()=='robots':
+            self.noindex='noindex' in (a.get('content') or '').lower()
         if 'id' in a:
             self.ids.append(a['id'])
         if tag=='a' and 'href' in a:
@@ -59,7 +62,10 @@ class EventPage(HTMLParser):
 languages='en ru es pt id tr ar de fr vi hi it ja ko zh pl th tl sw ms uz kk tk ky'.split()
 def page_url(lang):
     return 'https://gameaccountvalue.com/'+('' if lang=='en' else lang+'/')+'fortnite.html'
-cluster={lang:page_url(lang) for lang in languages}
+policy=json.loads(Path('.github/index-policy.json').read_text(encoding='utf-8'))
+def indexed(lang):
+    return lang in policy['index_languages'] or 'fortnite.html' in policy['index_pages'].get(lang,[])
+cluster={lang:page_url(lang) for lang in languages if indexed(lang)}
 cluster['x-default']=page_url('en')
 def sitemap_date(path,url):
     ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -74,7 +80,8 @@ for lang in languages:
     p.feed(text)
     require(p.language==lang,str(path)+': language')
     require(p.canonical==[page_url(lang)],str(path)+': canonical')
-    require(p.alternates==cluster,str(path)+': hreflang')
+    require(p.alternates==(cluster if indexed(lang) else {}),str(path)+': hreflang')
+    require(p.noindex==(not indexed(lang)),str(path)+': robots policy')
     require(p.ids.count('market-impact')==1 and p.ids.count('event-reward-impact')==1,str(path)+': event anchors')
     require('#market-impact' in p.links and './fortnite-news.html' in p.links,str(path)+': navigation')
     require(('./' if lang=='en' else '../')+'data/market-events.json' in p.links,str(path)+': event data link')
@@ -84,6 +91,7 @@ for lang in languages:
     require(len(revisions)==1,str(path)+': dateModified')
     modified=date.fromisoformat(revisions[0])
     require(modified>=max(date.fromisoformat(e['checked_date']) for e in doc['events']),str(path)+': outdated revision')
-    require(sitemap_date('sitemap.xml',page_url(lang))==revisions[0],str(path)+': main sitemap date')
-    require(sitemap_date('sitemaps/sitemap-'+lang+'.xml',page_url(lang))==revisions[0],str(path)+': language sitemap date')
+    if indexed(lang):
+        require(sitemap_date('sitemap.xml',page_url(lang))==revisions[0],str(path)+': main sitemap date')
+        require(sitemap_date('sitemaps/sitemap-'+lang+'.xml',page_url(lang))==revisions[0],str(path)+': language sitemap date')
 print(json.dumps(dict(kind='market-event-localization',languages=len(languages),events=len(seen),errors=0)))

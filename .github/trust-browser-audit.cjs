@@ -28,7 +28,7 @@ const files=new Set(execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).spli
     assert.equal(await page.locator('html').getAttribute('lang'),l,p);
     if(l==='ar')assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
     assert.equal(await page.locator('h1').count(),1,p);
-    assert.equal(await page.locator('head link[hreflang]').count(),25,p);
+    const pol=JSON.parse(require('node:fs').readFileSync(path.join(__dirname,'index-policy.json'),'utf8'));const ix=x=>pol.index_languages.includes(x)||(pol.index_pages[x]||[]).includes('trust.html');assert.equal(await page.locator('head link[hreflang]').count(),ix(l)?langs.filter(ix).length+1:0,p);assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),ix(l)?'index, follow':'noindex, follow',p);
     assert.equal(await page.locator('.trust-langs a').count(),23,p);
     assert.ok(await page.locator('h1').isVisible(),p);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);

@@ -2,6 +2,8 @@
 'use strict';
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
+const indexPolicy=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'index-policy.json'),'utf8'));
+const isIndexed=(l,f)=>indexPolicy.index_languages.includes(l)||(indexPolicy.index_pages[l]||[]).includes(f);
 function renderTrust(lang,locales,e){
   const t=locales[lang],s=e.snapshot,m=e.external.mdn_observatory,root=e.website,gh="https://github.com/IamAlex-afk/game-account-value",p=lang==="en"?"./":"../";
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -22,12 +24,10 @@ function renderTrust(lang,locales,e){
 <meta name="theme-color" content="#0A0C14">
 <title>${esc(t.title)} | GameAccountValue</title>
 <meta name="description" content="${esc(t.intro)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${isIndexed(lang,"trust.html")?"index, follow":"noindex, follow"}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
 <link rel="canonical" href="${url(lang)}">
-${names.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join("\n")}
-<link rel="alternate" hreflang="x-default" href="${url("en")}">
-<link rel="icon" href="${p}favicon.ico" sizes="16x16 32x32 48x48">
+${isIndexed(lang,"trust.html")?names.filter(l=>isIndexed(l,"trust.html")).map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l)}">\n`).join("")+`<link rel="alternate" hreflang="x-default" href="${url("en")}">\n`:""}<link rel="icon" href="${p}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="${p}favicon-192.png">
 <link rel="stylesheet" href="${p}assets/style.css?v=20261008a">
 <style>html{background:#0A0C14;color-scheme:dark}body{background:var(--bg,#0A0C14);color:var(--text,#eee);font-family:system-ui,sans-serif;line-height:1.65}main{max-width:780px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:24px 0 16px}h2{font-size:22px;margin:32px 0 12px}p,li{margin:10px 0}ul{padding-inline-start:24px}main a{color:var(--gold,#e0bb55);text-decoration:underline;overflow-wrap:anywhere}main a:focus-visible{outline:2px solid currentColor}.trust-langs{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:16px;font-size:14px}.trust-langs span{font-weight:700}</style>
@@ -64,5 +64,5 @@ assert.match(evidence.snapshot.tested_revision,/^[a-f0-9]{40}$/);
 assert.ok(Number.isFinite(Date.parse(evidence.snapshot.observed_at_utc)));
 const check=process.argv.includes('--check');
 const master=fs.readFileSync('sitemap.xml','utf8');
-for(const lang of langs){const prefix=lang==='en'?'':lang+'/';const file=prefix+'trust.html';const html=renderTrust(lang,locales,evidence);if(check){assert.equal(fs.readFileSync(file,'utf8'),html,file+' differs from shared evidence or translations');const home=fs.readFileSync(prefix+'index.html','utf8');assert.ok(home.includes('href="./trust.html"'),prefix+'missing local Trust Center link');const loc='<loc>'+evidence.website+file+'</loc>';assert.equal(master.split(loc).length,2,file+' master sitemap');assert.equal(fs.readFileSync('sitemaps/sitemap-'+lang+'.xml','utf8').split(loc).length,2,file+' local sitemap');}else fs.writeFileSync(file,html);}
+for(const lang of langs){const prefix=lang==='en'?'':lang+'/';const file=prefix+'trust.html';const html=renderTrust(lang,locales,evidence);if(check){assert.equal(fs.readFileSync(file,'utf8'),html,file+' differs from shared evidence or translations');const home=fs.readFileSync(prefix+'index.html','utf8');assert.ok(home.includes('href="./trust.html"'),prefix+'missing local Trust Center link');const loc='<loc>'+evidence.website+file+'</loc>';if(isIndexed(lang,'trust.html')){assert.equal(master.split(loc).length,2,file+' master sitemap');assert.equal(fs.readFileSync('sitemaps/sitemap-'+lang+'.xml','utf8').split(loc).length,2,file+' local sitemap');}else assert.equal(master.split(loc).length,1,file+' noindex page must stay out of the sitemap');}else fs.writeFileSync(file,html);}
 console.log(JSON.stringify({kind:'trust-localization',pages:langs.length,mode:check?'check':'render',revision:evidence.snapshot.tested_revision}));
