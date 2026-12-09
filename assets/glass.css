@@ -978,9 +978,9 @@ h1 { view-transition-name: page-title; }
    nav.js reveals each one when it enters the screen, with a sweep as a safety net. Without JS, with reduced
    motion or in a browser where anything goes wrong, the content is simply visible. (Until 2026-10-08 this was a
    scroll-driven CSS animation: in browsers that claim support but do not run it, blocks stayed invisible.) */
-.rv { opacity: 0; }
+.rv { opacity: 1; }
 .rv.rv-in { opacity: 1; animation: vis-reveal .7s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes vis-reveal { 0% { opacity:0; transform: translateY(40px); filter: hue-rotate(90deg) blur(4px); } 60% { opacity:1; filter:none; } 100% { opacity:1; transform:none; } }
+@keyframes vis-reveal { 0% { opacity:1; transform: translateY(12px); } 100% { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; animation: none !important; } }
 @media (max-width:860px) { .vis-cables { height: 110px; } }
 @media (prefers-reduced-motion: reduce) { html body .g-exact .btn-primary, html body .g-exact .btn-secondary, .g-cyborg::before, .vis-cables .p, .game-card::after, .vc-result-value.vis-roll *, .section *, .hub-card { animation: none !important; } }
