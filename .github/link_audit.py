@@ -70,6 +70,16 @@ def language(p):
     first=p.split('/')[0]
     return first if first in LANGS else 'en'
 
+def reachable(start, graph):
+    seen = {start}
+    pending = [start]
+    while pending:
+        for dest in graph.get(pending.pop(), ()):
+            if dest not in seen:
+                seen.add(dest)
+                pending.append(dest)
+    return seen
+
 def audit():
     files = set(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')) - {''}
     docs = {p:Document(Path(p).read_text(encoding='utf-8-sig')) for p in sorted(files) if p.endswith('.html')}
@@ -79,6 +89,8 @@ def audit():
         findings.append(dict(kind='link-finding',level=level,code=code,source=source,**extra))
     redirects = {}
     incoming=defaultdict(set)
+    outgoing=defaultdict(set)
+    local_incoming=defaultdict(set)
     for p,d in docs.items():
         base=urljoin(page_url(p),d.base or '')
         if d.refresh:
@@ -139,6 +151,9 @@ def audit():
                 continue
             if dest!=p and not d.refresh:
                 incoming[dest].add(p)
+                if dest in docs and not docs[dest].refresh and language(p)==language(dest):
+                    outgoing[p].add(dest)
+                    local_incoming[dest].add(p)
             if dest in docs and anchor and anchor not in docs[dest].ids:
                 issue('error','missing-internal-anchor',p,line=line,href=href,target=dest)
             if dest in docs and docs[dest].refresh and not d.refresh:
@@ -157,6 +172,25 @@ def audit():
     for p in sorted(docs):
         if not docs[p].refresh and not docs[p].noindex and not incoming[p] and p!='index.html':
             issue('warning','no-static-incoming',p)
+    # A page can have incoming links and still be isolated in a disconnected cluster.
+    # Follow real same-language HTML links, in both directions, from each locale home.
+    for lang in sorted(LANGS | {'en'}):
+        home = 'index.html' if lang=='en' else lang+'/index.html'
+        if home not in docs:
+            issue('error','missing-language-home',home)
+            continue
+        from_home = reachable(home,outgoing)
+        to_home = reachable(home,local_incoming)
+        for p,d in docs.items():
+            if language(p)!=lang or d.noindex or d.refresh or p==home:
+                continue
+            counts['navigation_pages_checked']+=1
+            if p not in from_home:
+                issue('warning','unreachable-from-language-home',p,home=home)
+            if p not in to_home:
+                issue('warning','no-route-to-language-home',p,home=home)
+            if p in from_home and p in to_home:
+                counts['navigation_roundtrip_pages']+=1
     for f in findings:
         print(json.dumps(f,ensure_ascii=True))
     errors=sum(f['level']=='error' for f in findings)
@@ -175,6 +209,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(d.ids,{'a'})
         self.assertEqual(d.links,[(1,'#a')])
         self.assertEqual(parse_refresh(d.refresh[0]),(0,'./x#z'))
+    def test_reachable(self):
+        graph={'home':{'a'}, 'a':{'b'}, 'b':{'home'}, 'isolated':{'other'}, 'other':{'isolated'}}
+        self.assertEqual(reachable('home',graph),{'home','a','b'})
+        self.assertEqual(reachable('isolated',graph),{'isolated','other'})
+        self.assertEqual(reachable('missing',graph),{'missing'})
     def test_refresh(self):
         self.assertEqual(parse_refresh('0; URL="https://gameaccountvalue.com/x"'),(0,ORIGIN+'/x'))
         with self.assertRaises(ValueError):
