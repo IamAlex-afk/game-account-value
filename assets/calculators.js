@@ -618,7 +618,7 @@
       },
       compute: function (v, score) {
         if (v.fivestars < 3) return [5, 60];
-        return interpBrackets(score, [[30, 200], [300, 1000], [1000, 4200], [8400, 8995]]);
+        return interpBrackets(score, [[30, 200], [300, 1000], [1000, 4200], [8400, 16000]]);
       }
     },
     "mobile-legends": {
