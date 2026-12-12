@@ -1131,7 +1131,7 @@ html:not(.gav-ld) .g-cyborg .cy-ico, html:not(.gav-ld) .g-cyborg .cy-beam { anim
 .g-quick a:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.6); }
 .g-quick a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 #games, #hub { scroll-margin-top: 90px; }
-@media (min-width: 861px) { .g-quick { max-width: 760px; } }   /* stay left of the cyborg; opaque tiles sit above its cables on narrower screens */
+@media (min-width: 861px) { .g-quick { display: none; } }   /* the header menu already shows Games / Guides / News on wide screens; the tiles are the phone menu */
 @media (max-width: 560px) { .g-quick { gap: 8px; } .g-quick a { min-height: 72px; font-size: 13px; padding: 8px 4px; } .g-quick a span { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .g-quick a { transition: none; } .g-quick a:hover { transform: none; } }
 /* ---- 2026-10-05: "machine / code" display font + hero cyborg that dissolves into space ----
