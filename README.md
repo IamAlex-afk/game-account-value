@@ -197,4 +197,6 @@ Every change follows the project's site standard: full translation in all 24 lan
 ## Author and license
 
 Made by **Aleksei Bitkin** ([ORCID 0009-0002-7986-3812](https://orcid.org/0009-0002-7986-3812)). Code under **GPL-3.0** — see [LICENSE](LICENSE); the price dataset under **CC BY 4.0** (see [CITATION.cff](CITATION.cff)). © 2026.
+A Russian patent application (No. 2025111730) was filed in relation to the technology developed for GameAccountValue.
+
 Game names and trademarks belong to their owners; GameAccountValue is not affiliated with any game publisher or marketplace.
