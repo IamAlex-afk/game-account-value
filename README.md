@@ -4,61 +4,65 @@
 
 <h1 align="center">GameAccountValue</h1>
 
-<p align="center"><strong>Independent AI estimate of what a game account is worth — in 24 languages.<br>Not a marketplace: we never buy, sell or broker accounts.</strong></p>
+<p align="center"><strong>Independent game account valuation — free browser-based calculators and AI-powered screenshot analysis. 10 games, 24 languages.<br>Not a marketplace: we never buy, sell or broker accounts.</strong></p>
 
 <p align="center">
   <a href="https://gameaccountvalue.com/"><img src="https://img.shields.io/badge/site-gameaccountvalue.com-0E7490" alt="Website"></a>
   <a href="https://t.me/GameAccountValue_Bot"><img src="https://img.shields.io/badge/Telegram-@GameAccountValue__Bot-26A5E4?logo=telegram&logoColor=white" alt="Telegram bot"></a>
   <img src="https://img.shields.io/badge/languages-24-brightgreen" alt="24 languages">
-  <img src="https://img.shields.io/badge/Lighthouse%20mobile%20(2026--09--30)-96%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-success" alt="Lighthouse 96/100/100/100 on 2026-09-30">
   <img src="https://img.shields.io/badge/stack-vanilla%20HTML%2FCSS%2FJS-yellow" alt="No framework">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-GPL--3.0-blue" alt="Code: GPL-3.0"></a>
+  <a href="data/game-account-prices.csv"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey" alt="Data: CC BY 4.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen" alt="Contributions welcome"></a>
+</p>
+
+<p align="center">
+  <a href="https://gameaccountvalue.com/">Website</a> ·
+  <a href="https://t.me/GameAccountValue_Bot">Telegram bot</a> ·
+  <a href="https://gameaccountvalue.com/methodology.html">Methodology</a> ·
+  <a href="data/game-account-prices.csv">Dataset</a> ·
+  <a href="https://gameaccountvalue.com/trust.html">Trust Center</a> ·
+  <a href="docs/ORIGIN-AND-TECHNOLOGY.md">Origin &amp; technology</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
 
-> **Short answer:** GameAccountValue estimates what a game account is worth from dated, sourced
-> asking-price ranges for 10 games. The website calculator is free and runs in your browser; the
-> Telegram bot [@GameAccountValue_Bot](https://t.me/GameAccountValue_Bot) reads 1–5 screenshots with
-> AI and returns a price range. It never buys, sells or brokers accounts and never asks for a login.
-> Estimates are approximate and not financial advice.
+> **In short:** GameAccountValue (GAV) estimates what a game account is worth, as a price **range**
+> based on dated public asking prices for 10 games. The website calculator is free and runs entirely
+> in your browser. The Telegram bot [@GameAccountValue_Bot](https://t.me/GameAccountValue_Bot) reads
+> screenshots with AI: one screenshot for the free preview; for the paid report, up to 2 (Mobile Legends,
+> Minecraft), 5 (PUBG Mobile) or 3 (the other seven games). GAV never buys, sells or brokers accounts and never asks for a login.
+> Estimates are indicative, not financial advice.
 
-**Our promise, the same on the site and in the bot:**
-- ✅ **We only value accounts** — we never buy, sell or broker them.
-- 🔒 **All we need are screenshots** — no login, password or sign-up. The website needs nothing at all: the calculator runs in your browser and sends nothing. The bot does not store screenshots.
-- 🧹 **We keep the minimum** — the full list is in the [privacy policy](https://gameaccountvalue.com/privacy.html); `/delete` in the bot erases it from our database.
+## Why it exists
 
-## Public verification
+*"How much is my Roblox / Fortnite / Genshin account actually worth?"* Marketplaces show asking prices,
+and some offer valuation tools alongside their listings. GAV estimates an asking-price range **independently of any
+transaction**. The website explains the sources, when prices were checked and the limits of the estimate.
 
-The Trust Center is localized into all 24 website languages. Static HTML pages are rendered from the same verification.json and localized text, with a deterministic consistency check in CI.
+## How it works
 
-**Independent HTTP security-header assessment:** MDN HTTP Observatory A+, 110 points, 12/12 tests passed on 2026-12-02 (scan 138453767). [Recorded result](https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558699) · [External report](https://developer.mozilla.org/en-US/observatory/analyze?host=gameaccountvalue.com). Dated assessment, not a comprehensive security certificate.
+| | Website | Telegram bot — free preview | Telegram bot — paid report |
+|---|---|---|---|
+| Input | a few answers in a per-game calculator | 1 screenshot (once a day) | start with one screenshot, send one at a time: up to 2 (Mobile Legends, Minecraft), 5 (PUBG Mobile) or 3 (other games) |
+| How | local JavaScript; calculator inputs stay in your browser | AI vision reads what is visible | AI vision + game-specific reference data |
+| Output | rough range | preliminary range | detailed range, rare items if detected, PDF report with a numbered collector card and QR check |
+| Cost | free | free | Telegram Stars ([terms](https://gameaccountvalue.com/terms.html)) |
 
-[Machine-readable verification evidence](https://gameaccountvalue.com/verification.json) — dated snapshot, exact test revisions, and public GitHub API links for checking current workflow status. [External MDN Observatory scans](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-external-verification.yml) report the external grade, not a security certificate.
+**What we don't do:** trade accounts, ask for game credentials, or scrape marketplaces.
 
-[**GAV Trust Center — privacy, source code and valuation evidence**](https://gameaccountvalue.com/trust.html) · [Русский](https://gameaccountvalue.com/ru/trust.html). The public website calculator does not require a game login, screenshots, registration or a payment card. The Telegram service is separate.
+GAV is intended for users aged 18 and over. Estimates are provided for informational purposes only. They do not establish account ownership, transferability or permission to trade. Always follow the applicable game publisher's terms.
 
-[![Source and calculator tests](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml)
-[![Live HTTP and privacy checks](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml)
+### Why is the detailed report paid?
 
-[![Secret scan](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml)
-[![CodeQL analysis](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml)
+The website calculators, the price dataset and the methodology are free. The detailed report runs a multimodal AI model on your screenshots for every request, which has a real cost; payments in Telegram Stars help cover AI processing, infrastructure and continued development. GAV has no ads, no trackers and no commission on any sale — we are not part of any transaction.
 
-Gitleaks checks fetched Git history for potential secrets; no findings are printed to public logs. CodeQL analyzes JavaScript/TypeScript and Python; a successful analysis run means analysis completed, not that no vulnerabilities were found. Review code-scanning alerts separately.
+## Supported games
 
-The live workflow checks public HTTP responses, browser network activity and cookies in 26 sampled pages, including all 24 homepage languages, and two PWA/offline scenarios. It runs daily, on pushes to main (with retries while deployed content catches up), and can be triggered manually. See the [test definitions](.github) and each run's dated logs. Passing tests are scoped evidence, not an independent security certification or proof of market-price accuracy. See the [website privacy evidence](https://gameaccountvalue.com/privacy.html#verification).
+Roblox · Brawl Stars · Clash of Clans · Clash Royale · Free Fire · Genshin Impact · PUBG Mobile · Mobile Legends · Fortnite · Minecraft
 
-## In one minute
-
-**The question:** *"How much is my Roblox / Fortnite / Genshin account actually worth?"*
-Marketplaces show asking prices, not what accounts sell for, and every seller's listing is optimistic.
-
-**What we do:**
-1. **On the site** — a free calculator per game gives a rough range right in the browser. Nothing is typed into a server, nothing is sent anywhere.
-2. **In the Telegram bot** — send 1–5 screenshots (depends on the game). AI vision reads the inventory (rare items, skins, levels), compares it with dated market reference points and returns a price range with the rare items it found.
-3. **Paid full audit** — adds a verifiable PDF **collector card** with a QR check and a short 3D tilt video. Paid in Telegram Stars; refunds and the EU/EEA/UK withdrawal right are explained in the [terms](https://gameaccountvalue.com/terms.html).
-
-**What we don't do:** trade accounts, ask for logins, store screenshots, or scrape marketplaces.
+Each game has its own page in every language: calculator, dated price ranges with sources, what raises or lowers value, scam risks and platform rules.
 
 ## The collector card
 
@@ -71,63 +75,100 @@ Marketplaces show asking prices, not what accounts sell for, and every seller's 
 </p>
 
 - **Numbered from #1**, one sequence for everyone. Cards **#1–100 are GENESIS**, **#101–1000 FOUNDER**.
-- **Tamper-evident:** the number, edition, tier and price are inside the checksummed card data, so an edited PDF no longer matches its QR verification page.
-- **Honest by design:** the tier is computed from the estimate — no random drops, no loot boxes. Cards are not transferable and have **no monetary value**; they are not an investment.
-
-## Supported games
-
-Roblox · Brawl Stars · Clash of Clans · Clash Royale · Free Fire · Genshin Impact · PUBG Mobile · Mobile Legends · Fortnite · Minecraft
-
-Each game has its own page: calculator, dated price ranges with sources, what raises or lowers value, scam risks and platform rules.
+- **QR-linked:** the QR code lets anyone compare the details shown on the card with the bot's stored record. It does not prove account ownership.
+- **Honest by design:** the tier is computed from the estimate — no random drops, no loot boxes. Cards are not transferable, have **no monetary value** and are not an investment.
 
 ## Where the prices come from
 
-Every range is an **asking-price** range from live public marketplace listings, checked by hand —
-not completed sales and not numbers copied from other value calculators. Each game page shows the
-date its data was last checked.
+GAV estimates **asking-price** ranges using dated public listings, checked by hand — not completed sales and
+not numbers copied from other calculators. For rare Minecraft usernames, the methodology also draws on community reports of sales. Each game page shows the date its data was last checked.
 
-- **Sources:** Eldorado.gg (live listings sorted by price), igitems.com (price-bracket distributions
-  with listing counts), MercadoLivre (Brazil cross-check, Free Fire), Tokopedia (Indonesia
-  cross-check, Mobile Legends). Minecraft rare usernames: documented community sales.
-- **Two-listing rule:** an item is named as a value driver only if it appears in two or more
-  independent top-price listings.
+- **Selected sources** (see the CSV for sources by game): Eldorado.gg (live listings sorted by price), igitems.com (price-bracket distributions with listing counts), MercadoLivre (Brazil cross-check, Free Fire), Tokopedia (Indonesia cross-check, Mobile Legends). Minecraft rare usernames: documented community sales.
+- **Two-listing rule:** an item is identified as a potential value factor only if it appears in two or more independent high-priced listings. This association does not establish its individual resale value or a causal price premium.
 - Full method: [methodology.html](https://gameaccountvalue.com/methodology.html).
 
 ## Data and how to cite
 
-The price ranges are published as a dataset: [`data/game-account-prices.csv`](data/game-account-prices.csv)
-(asking-price ranges for 10 games, with check dates and sources), licensed **CC BY 4.0**.
-Citation metadata: [`CITATION.cff`](CITATION.cff) — GitHub shows a "Cite this repository" button.
-Human-readable summary: [market-report.html](https://gameaccountvalue.com/market-report.html).
+[`data/game-account-prices.csv`](data/game-account-prices.csv) — one summary row per game: check date (`checked`), usual asking-price range in USD, a high-end listing reference and the source marketplaces. License **CC BY 4.0**; citation metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows "Cite this repository").
 
-### Using the dataset responsibly
+- It is a dated historical reference, **not a live price feed** and not a record of completed sales.
+- Cite the row's `checked` date and the CSV revision you used, not the repository's last commit date.
+- Example: the PUBG Mobile row checked on 2026-10-14 records a usual asking-price range of USD 15–300 and a high-end asking-price reference of USD 4,960. The high-end figure is not a verified sale or a prediction for a particular inventory, and the usual range is not a statistical confidence interval.
 
-The CSV is a compact historical reference, not a live price feed or a record of completed transactions. It contains one summary row per game, with the observation date (`checked`), listed-price range in USD, a high-end listing reference and the named source marketplaces. Use the dated row rather than the repository's last commit date when describing a price.
+Human-readable summary: [market report](https://gameaccountvalue.com/market-report.html). Publisher announcements with sources: [`data/market-events.json`](https://gameaccountvalue.com/data/market-events.json).
 
-For example, the PUBG Mobile row observed on 2026-10-14 records a usual asking-price range of USD 15–300 and a high-end asking-price reference of USD 4,960. The high-end figure is not a verified sale, a guaranteed valuation, or a prediction for a particular inventory. Do not treat the usual range as a statistical confidence interval.
+## Privacy in plain words
 
-To estimate an individual account without providing credentials, use the [free browser calculator](https://gameaccountvalue.com/pubg-mobile.html) and consult the [research methodology](https://gameaccountvalue.com/methodology.html). To reproduce a published comparison, retain the original observation date, currency and price basis, and cite the specific CSV revision you used.
+- Calculator inputs are processed **locally in your browser**. The website uses no advertising, analytics trackers or registration. GitHub Pages and Cloudflare process standard technical request data to deliver and protect the website.
+- The bot holds screenshots in session memory and sends them to **Google's Gemini API** for analysis; Google's retention rules apply. Telegram delivers the screenshots to the bot, subject to its own privacy policy. Copies remain in your Telegram chat unless you delete them there.
+- The bot uses **salted SHA-256 hashes** for Telegram user IDs in its main user table.
+- After a paid report, you can opt in to the `/top` leaderboard. You can remove your entry with `/delete` and by confirming the request.
+- After a paid report you can **optionally** publish your card on telegra.ph. Nothing is published automatically. `/delete` attempts to clear the contents of linked Telegraph pages; it does not delete their URLs.
 
-The [citation metadata](CITATION.cff) supplies the dataset title, author and license (CC BY 4.0). If you redistribute an adapted table, identify your modifications and preserve attribution. Security test results are documented separately in the [Trust Center](https://gameaccountvalue.com/trust.html); they do not validate market prices.
+Full text: [privacy policy](https://gameaccountvalue.com/privacy.html) · [terms](https://gameaccountvalue.com/terms.html)
+
+## For AI assistants and search engines
+
+- Plain-text summary: [`llms.txt`](https://gameaccountvalue.com/llms.txt) · [`ai.txt`](https://gameaccountvalue.com/ai.txt)
+- Machine-readable test evidence: [`verification.json`](https://gameaccountvalue.com/verification.json)
+- Pages carry JSON-LD structured data; language versions are linked with `hreflang`.
+- When citing a price, quote the **range**, the **check date** and that it is an **asking price**.
+
+## Verification
+
+[![Source and calculator tests](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-audit.yml)
+[![Live HTTP and privacy checks](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-live-probe.yml)
+[![Secret scan](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-secrets.yml)
+[![CodeQL analysis](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml/badge.svg?branch=main)](https://github.com/IamAlex-afk/game-account-value/actions/workflows/gav-codeql.yml)
+
+- **Live checks** (scheduled daily and triggered by pushes to main): HTTP responses, browser network activity and cookies on 26 sampled pages, including all 24 homepage languages, plus two PWA/offline scenarios.
+- **Security headers:** MDN HTTP Observatory A+, 110 points, 12/12 tests on 2026-12-02 ([recorded run](https://github.com/IamAlex-afk/game-account-value/actions/runs/46801558699)). Strict CSP (`script-src 'self'`), HSTS and related headers via Cloudflare — see [SECURITY.md](SECURITY.md).
+- **Secrets and code:** Gitleaks scans history; CodeQL analyses JavaScript and Python. A green run means the analysis completed, not that no issues exist.
+
+Passing tests are scoped, dated evidence — not a security certification and not proof of market-price accuracy. Details: [Trust Center](https://gameaccountvalue.com/trust.html).
 
 ## Languages
 
 English, Русский, Español, Português, Bahasa Indonesia, Türkçe, العربية, Tiếng Việt, हिन्दी, Français, Deutsch, Italiano, 日本語, 한국어, ภาษาไทย, Polski, 中文, Filipino, Kiswahili, Bahasa Melayu, Oʻzbekcha, Қазақша, Türkmençe, Кыргызча.
 
-Every language has the same **30 pages** (home, 10 game reports, market report, most-valuable-accounts comparison, trading safety guide, glossary, methodology, about, privacy policy, terms, plus the news section: an index and 10 game news pages, each official publisher announcement a section of its game's page), written as adapted translations with local number formats — not machine dumps. Language versions are linked with `hreflang` and a visible language switcher; there is no automatic redirect by IP.
+The site supports 24 languages, written as adapted translations with local number formats. No automatic redirect by IP; a visible language switcher on every page.
 
+## For developers
 
-## Privacy in plain words
+Plain HTML, CSS and JavaScript — no framework, no bundler, no build step. Static files on GitHub Pages behind Cloudflare; installable PWA with a service worker.
 
-- The site calculator runs **entirely in your browser**.
-- The bot processes screenshots **in memory only** and discards them after the analysis.
-- **How AI is used:** to produce a valuation, screenshots are sent to **Google's Gemini API** for image analysis at the moment you submit them; no other third party receives them. Google processes them under its own API terms.
-- Telegram user IDs are **stored as SHA-256 hashes**, never raw.
-- No cookies, no analytics or tracking, no ads, no registration; the `data-event` attributes on CTA buttons are inert markup that no script reads.
-- The bot's `/top` leaderboard is opt-in after a paid audit (name on the card or card number only) and removed by `/delete`.
-- A paid audit also creates a public telegra.ph page with the card and the name printed on it. Telegraph does not allow pages to be deleted, so `/delete` cannot remove it.
+```
+index.html, {game}.html          English homepage + 10 game reports
+market-report.html, methodology.html, glossary.html, trust.html,
+account-trading-safety.html, which-game-accounts-are-most-valuable.html
+news.html, {game}-news.html      news index + per-game news (official publisher announcements)
+{lang}/                          localized pages for each of the 23 other languages
+assets/glass.css                 design system
+assets/calculators.js            per-game calculators; every price anchor is sourced in a comment
+assets/cards/{lang}/             collector card samples rendered by the bot's card drawer
+data/game-account-prices.csv     price dataset (CC BY 4.0)
+data/market-events.json          dated publisher events with sources
+.github/                         CI: source, calculator, privacy, browser and live checks
+llms.txt, ai.txt                 plain-text summaries for AI assistants
+```
 
-Full text: [privacy.html](https://gameaccountvalue.com/privacy.html) · [terms.html](https://gameaccountvalue.com/terms.html)
+Start the local server in one terminal. Run the Node.js checks in another:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1   # open http://127.0.0.1:8000
+node --check assets/calculators.js
+node .github/calculator-audit.cjs
+node .github/trust-render.cjs --check
+```
+
+The Telegram bot is a separate, closed-source service; this repository is the public website.
+
+## Project
+
+- **Origin and technology:** [docs/ORIGIN-AND-TECHNOLOGY.md](docs/ORIGIN-AND-TECHNOLOGY.md) — milestones, how it works, earlier work.
+- **Roadmap:** [ROADMAP.md](ROADMAP.md) · **Changes:** [CHANGELOG.md](CHANGELOG.md)
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — translations, price corrections with a source and date, accessibility, bug reports. Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Help:** [SUPPORT.md](SUPPORT.md) · **Security:** [SECURITY.md](SECURITY.md)
 
 ## FAQ
 
@@ -135,68 +176,17 @@ Full text: [privacy.html](https://gameaccountvalue.com/privacy.html) · [terms.h
 No. It only estimates value; it never buys, sells, brokers or holds accounts, and is not affiliated with any marketplace or game publisher.
 
 ### Do I need to give my login or password?
-No. The bot works from 1–5 screenshots of your inventory and never asks for a login or password.
+No. The website does not require registration or game credentials — its calculators use only what you enter, locally; the bot works from screenshots and never asks for a login or password.
 
 ### Is it free?
-The website calculators are free. In the bot, the full audit with the PDF collector card is paid in Telegram Stars; see the [terms](https://gameaccountvalue.com/terms.html) for prices, refunds and the withdrawal right.
+The website calculators and one bot preview a day are free. The detailed report with the PDF collector card is paid in Telegram Stars; see the [terms](https://gameaccountvalue.com/terms.html) for prices, refunds and the EU/EEA/UK withdrawal right.
 
 ### How accurate is the estimate?
-It is an approximate range, not an appraisal or financial advice: it is based on asking prices (what sellers ask, not what buyers paid) on the check date shown on each page, and marketplace prices move.
-
-### Which games are covered?
-Roblox, Brawl Stars, Clash of Clans, Clash Royale, Free Fire, Genshin Impact, PUBG Mobile, Mobile Legends, Fortnite and Minecraft — each with its own page in 24 languages.
-
-## Quality, measured
-
-| Check | Result |
-|---|---|
-| Lighthouse mobile, live homepage | 2026-09-30: Performance 96 · Accessibility 100 · Best Practices 100 · SEO 100 (to re-measure after the 2026-10 visual update) |
-| Site check (maintainer's build tools) | 721 pages, 0 errors (links, JSON-LD, FAQ markup vs visible text, anchors, canonical, hreflang, required blocks) — 2026-10-16 |
-| `html-validate` (root pages, `.htmlvalidate.json`) | 0 errors — 2026-10-06 |
-| Layout | no horizontal scroll at 360 / 390 / 768 / 1280 px, including right-to-left Arabic |
-| Security headers | strict CSP (`script-src 'self'`); HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy via Cloudflare; [SECURITY.md](SECURITY.md) |
-
-## Tech
-
-Plain HTML, CSS and JavaScript — no framework, no bundler, no build step. Deployed as static files to GitHub Pages on the custom domain.
-Installable PWA with a service worker (shell precache, network-first for CSS/JS so updates arrive immediately).
-
-```
-index.html, {game}.html          English homepage + 10 game reports
-market-report.html, methodology.html, glossary.html,
-account-trading-safety.html, which-game-accounts-are-most-valuable.html
-news.html, {game}-news.html      news index + per-game news; old news-{game}-{yyyy-mm}-{slug}.html redirect to their section of {game}-news.html
-{lang}/                          the same 30 pages in each of the 23 other languages
-assets/glass.css                 design system
-assets/calculators.js            per-game calculators; every price anchor is sourced in a comment
-assets/space-background.js       decorative deep-space scene (per-game view and loot set), starts after load
-assets/space/                    scene images (sky, planets, objects, game items, phones; no logos)
-assets/cards/{lang}/             collector card samples rendered by the bot's own card drawer
-data/game-account-prices.csv     the price dataset (CC BY 4.0), cited by CITATION.cff
-sitemap.xml, robots.txt          SEO; sitemaps/sitemap-{lang}.xml per-language copies for Search Console
-llms.txt, ai.txt                 plain-text summary for AI assistants
-```
-
-## Run locally
-
-```bash
-python -m http.server 8080
-# open http://localhost:8080
-```
-
-## Publishing a new page
-
-The pages are generated and checked with the maintainer's build tools, which are not part of this repository. Before a page
-goes live: it is added to `sitemap.xml` (lastmod from git history), the site check must report **0 errors**, and after the
-GitHub Pages run it is submitted via IndexNow and URL Inspection in Google Search Console.
-
-## Working standard
-
-Every change follows the project's site standard: full translation in all 24 languages, primary sources only, screenshots at 390/1280 px, push → successful Pages run → live check, Lighthouse mobile ≥ 90.
+It is an indicative range. This estimate is not a guaranteed sale price or financial advice. It is based on asking prices (what sellers ask, not what buyers paid) on the date shown, and marketplace prices move. Many publishers forbid account transfers — check the rules of your game.
 
 ## Author and license
 
-Made by **Aleksei Bitkin** ([ORCID 0009-0002-7986-3812](https://orcid.org/0009-0002-7986-3812)). Code under **GPL-3.0** — see [LICENSE](LICENSE); the price dataset under **CC BY 4.0** (see [CITATION.cff](CITATION.cff)). © 2026.
-A Russian patent application (No. 2025111730) was filed in relation to the technology developed for GameAccountValue.
-
+Made by **Aleksei Bitkin** ([ORCID 0009-0002-7986-3812](https://orcid.org/0009-0002-7986-3812)). Development is AI-assisted. The project is maintained under the responsibility of its author. Code under **GPL-3.0** — see [LICENSE](LICENSE); the price dataset under **CC BY 4.0** (see [CITATION.cff](CITATION.cff)). © 2026.
 Game names and trademarks belong to their owners; GameAccountValue is not affiliated with any game publisher or marketplace.
+
+<p align="center">If GAV is useful to you, a ⭐ on GitHub helps others find it.</p>

@@ -1,0 +1,23 @@
+name: Feature or research proposal
+description: An idea for the website, the dataset or research (for example computer vision for games)
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: GAV only estimates value. Ideas that help buy, sell or transfer accounts, or bypass publisher rules, will be closed.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you propose?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help, and how?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources or prior work (optional)

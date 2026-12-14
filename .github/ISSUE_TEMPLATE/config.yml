@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about a report or payment
+    url: https://t.me/GameAccountValue_Bot
+    about: Use /support or /paysupport in the bot. Never post payment details here.
+  - name: Report a security vulnerability
+    url: https://github.com/IamAlex-afk/game-account-value/security/advisories/new
+    about: Please report security issues privately.

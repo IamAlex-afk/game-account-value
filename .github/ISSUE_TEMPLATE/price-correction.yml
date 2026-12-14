@@ -1,0 +1,43 @@
+name: Price correction
+description: A price range that looks out of date or wrong
+labels: [price-data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GAV uses dated public **asking prices**, not completed sales.
+        Marketplace links are accepted only as research evidence. Promotional, affiliate and referral links are not accepted.
+        Do not include personal data or unredacted screenshots.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [Roblox, Brawl Stars, Clash of Clans, Clash Royale, Free Fire, Genshin Impact, PUBG Mobile, Mobile Legends, Fortnite, Minecraft]
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the site says now (page URL and value)
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source link(s), marketplace and region
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the source
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My report contains no payment details, Telegram IDs, logins or unredacted screenshots
+          required: true
