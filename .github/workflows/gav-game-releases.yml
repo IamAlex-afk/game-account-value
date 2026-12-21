@@ -22,4 +22,6 @@ jobs:
       - name: Test metadata boundaries
         run: python3 .github/game-release-observer.py --self-test
       - name: Observe public Mojang release metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/game-release-observer.py

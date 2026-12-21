@@ -1,7 +1,9 @@
 """Read official Mojang release metadata via documented public GitHub API.
-No authentication, article bodies, assets, arbitrary requests or publication.
+Uses only the workflow's own read-only GITHUB_TOKEN (to avoid the shared
+anonymous rate limit); no article bodies, assets, arbitrary requests or publication.
 """
 import json
+import os
 import re
 import sys
 import unittest
@@ -18,9 +20,13 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 def fetch():
-    # Official documented API, not HTML scraping. No token or downloaded assets.
+    # Official documented API, not HTML scraping. No downloaded assets.
     opener = build_opener(ProxyHandler({}), NoRedirect())
-    req = Request(API, headers={'User-Agent': UA, 'Accept': 'application/vnd.github+json', 'Accept-Encoding': 'identity', 'X-GitHub-Api-Version': '2022-11-28'})
+    headers = {'User-Agent': UA, 'Accept': 'application/vnd.github+json', 'Accept-Encoding': 'identity', 'X-GitHub-Api-Version': '2022-11-28'}
+    token = os.environ.get('GITHUB_TOKEN', '').strip()
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    req = Request(API, headers=headers)
     with opener.open(req, timeout=20) as r:
         if r.status != 200 or r.geturl() != API or r.headers.get_content_type() != 'application/json':
             raise ValueError('Unexpected API response')
