@@ -14,6 +14,8 @@ The Trust Center is available in all 24 site languages (for example, https://gam
 - [Open CSV](https://gameaccountvalue.com/data/game-account-prices.csv): dated market summaries, CC BY 4.0.
 - [Publisher event evidence](https://gameaccountvalue.com/data/market-events.json): dated announcements, original sources, rarity hypotheses and explicit unmeasured price effects; not a live price feed.
 - [Privacy policy](https://gameaccountvalue.com/privacy.html): separate website and Telegram processing.
+- [Terms](https://gameaccountvalue.com/terms.html): terms of use of the website and the Telegram bot.
+- [About](https://gameaccountvalue.com/about.html): who runs the project and what it does.
 - [Public source code and tests](https://github.com/IamAlex-afk/game-account-value): project-maintained automated checks, not independent certification.
 
 ## What the separate Telegram bot does
