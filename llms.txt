@@ -72,7 +72,7 @@ English, Russian, Spanish, Portuguese, Turkish, Arabic, Indonesian, French, Germ
 
 ## Compliance
 
-- GDPR: the bot keeps only what a valuation needs (Telegram ID as a SHA-256 hash; for paid audits also the name printed on the card). /delete immediately removes the user's records from the bot's database, including partner/referral data. It cannot remove the public telegra.ph page created for a paid card (Telegraph does not allow deletion) or data already processed by Google's Gemini API under Google's terms
+- GDPR: the bot keeps only what a valuation needs (Telegram ID as a SHA-256 hash; for paid audits also the name printed on the card). /delete immediately removes the user's records from the bot's database, including partner/referral data. Telegraph does not allow pages to be deleted, so /delete overwrites a telegra.ph page the user chose to publish with an empty one. It cannot remove data already processed by Google's Gemini API under Google's terms
 - AI-generated PDF certificates include disclosure metadata (Producer, AIGenerated flag)
 - 18+ only; terms of service acceptance required before first interaction
 - Telegram ToS: compliant native Stars payment flow, /paysupport command available
