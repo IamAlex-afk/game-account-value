@@ -35,7 +35,7 @@ Two tiers: a free 1-screenshot rough estimate (once per day), and a paid full au
 - Free: 1-screenshot rough estimate, once per day, no payment
 - Full audit: 2-3 screenshots (5 for PUBG Mobile), PDF certificate with QR verification, one-time payment of 77 Telegram Stars — the same price in every country
 - Unlimited subscription: 7-day or 30-day pass for unlimited full audits, subject to a daily fair-use cap (higher cap on the 30-day tier)
-- Referral program: anyone can share a personal /ref link and earn 15% of what a referred friend pays, credited as free-audit balance (reversed if that payment is refunded); new paid partner slots are currently closed — existing partners keep their terms
+- Affiliate program: run by Telegram (Settings → My Stars → Earn Stars); 30% of the Stars a new user spends in the bot during the first three months, 18+. The earlier 15% referral credits are closed; credits already earned can still be used
 
 ## Supported Games
 
