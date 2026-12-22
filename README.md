@@ -93,7 +93,7 @@ not numbers copied from other calculators. For rare Minecraft usernames, the met
 
 - It is a dated historical reference, **not a live price feed** and not a record of completed sales.
 - Cite the row's `checked` date and the CSV revision you used, not the repository's last commit date.
-- Example: the PUBG Mobile row checked on 2026-10-14 records a usual asking-price range of USD 15–300 and a high-end asking-price reference of USD 4,960. The high-end figure is not a verified sale or a prediction for a particular inventory, and the usual range is not a statistical confidence interval.
+- Example: the PUBG Mobile row checked on 2026-12-11 records a usual asking-price range of USD 15–300 and a high-end asking-price reference of USD 18,000. The high-end figure is not a verified sale or a prediction for a particular inventory, and the usual range is not a statistical confidence interval.
 
 Human-readable summary: [market report](https://gameaccountvalue.com/market-report.html). Publisher announcements with sources: [`data/market-events.json`](https://gameaccountvalue.com/data/market-events.json).
 
