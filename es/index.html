@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "¿GameAccountValue es seguro y legítimo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue es un servicio independiente de valoración, no un marketplace: no compramos, vendemos ni intermediamos cuentas. La calculadora gratuita funciona en tu navegador sin registro ni límite diario. Si alguien pide tu contraseña del juego en nuestro nombre, no somos nosotros."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Necesitan la contraseña de mi cuenta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nunca. Solo envías capturas de pantalla — las mismas imágenes que compartirías en cualquier anuncio de Discord. Sin usuario, sin contraseñas, sin riesgo."
+            "text": "No. La calculadora web no requiere capturas ni iniciar sesión. El bot de Telegram necesita capturas, no tu usuario ni contraseña del juego. Oculta tus datos personales antes de enviarlas."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "¿Cuál es la diferencia entre la estimación gratis y la de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gratis (1 vez al día): envía 1 captura, recibe un rango rápido y aproximado — suficiente para ver que el bot realmente funciona. De pago: envía 2-3 capturas (la IA ve todo tu inventario, no solo una pantalla), recibe un rango de precio más un certificado PDF con código QR de verificación. El nivel gratuito es intencionalmente más aproximado — puede pasar por alto objetos raros que solo aparecen en la 2ª o 3ª captura."
+            "text": "La calculadora web es gratis y no tiene límite diario. En el bot de Telegram, puedes hacer una estimación aproximada gratis al día con 1 captura. Para una valoración de pago, envía las capturas que te pida el bot y recibe un rango de precio y un certificado PDF con código QR de verificación. Solo se analiza lo que aparece en las capturas."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "¿Cómo pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Con Telegram Stars (XTR) — el sistema de pago oficial de Telegram. Seguro, instantáneo, integrado en la app. El precio es el mismo en todos los países."
+            "text": "El pago se realiza con Telegram Stars (XTR). Consulta la tarifa vigente en el bot antes de pagar. El costo de comprar Stars en moneda local puede variar."
           }
         },
         {
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Envía 1 captura para una estimación gratuita, o 2-3 para un rango de precio + certificado PDF. Nuestro bot analiza tu inventario, personajes y objetos raros con visión de IA, y luego calcula el precio con nuestro propio motor de valoración y base de datos de reventa — algo que un simple chatbot de IA no puede hacer por sí solo.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cómo funciona</a></div></section>
+<section class="g-about"><p>En el bot de Telegram, puedes hacer una estimación aproximada gratis al día con 1 captura. Para una valoración de pago, envía las capturas que te pida el bot y recibe un rango de precio y un certificado PDF con código QR de verificación. Nuestro bot analiza tu inventario, personajes y objetos raros con visión de IA, y luego calcula el precio con nuestro propio motor de valoración y base de datos de reventa — algo que un simple chatbot de IA no puede hacer por sí solo.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cómo funciona</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Juegos soportados</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">anónimo en el sitio</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Sin registro</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Idiomas</div></div>
-  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">estimación al día</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">hasta el resultado</div></div>
+  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">Estimación/día en el bot</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Informe de pago</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -398,7 +406,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Elige tu juego</h3>
-      <p>Elige entre 10 juegos compatibles. El bot te dice exactamente qué capturas enviar: 1 para la valoración gratuita, o 2-3 para la auditoría completa de pago.</p>
+      <p>Elige entre 10 juegos compatibles. El bot te dice exactamente qué capturas enviar.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -422,7 +430,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Privacidad ante todo</h3><p>Las capturas se procesan solo en memoria RAM y se descartan tras el análisis. Los IDs de usuario se guardan con hash SHA-256, nunca en texto plano.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Nunca Vemos tu Tarjeta</h3><p>Los pagos se procesan mediante Telegram Stars — tu número de tarjeta y datos bancarios nunca llegan a nuestros servidores, ni por un segundo.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Suscripción ilimitada</h3><p>Consigue acceso ilimitado por 7 o 30 días en vez de pagar por cada auditoría — se aplica un límite diario de uso justo.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Programa de afiliados de Telegram</h3><p>Comparte tu enlace del programa oficial de afiliados de Telegram y recibe el 30% de las Stars que los nuevos usuarios gasten en el bot durante sus primeros 3 meses. +18</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Programa de afiliados de Telegram</h3><p>Comparte tu enlace oficial de afiliado de Telegram: recibe el 30% de las compras en Stars que cumplan las condiciones del programa en el bot durante los primeros 3 meses de cada usuario nuevo que abra por primera vez la Mini App desde tu enlace, según las condiciones de Telegram. +18</p></div></div>
   </div>
 </section>
 
@@ -432,8 +440,12 @@
   <h2 class="section-title">Preguntas frecuentes</h2>
   <div class="faq">
     <details>
+      <summary>¿GameAccountValue es seguro y legítimo?</summary>
+      <p>GameAccountValue es un servicio independiente de valoración, no un marketplace: no compramos, vendemos ni intermediamos cuentas. La calculadora gratuita funciona en tu navegador sin registro ni límite diario. Si alguien pide tu contraseña del juego en nuestro nombre, no somos nosotros.</p>
+    </details>
+    <details>
       <summary>¿Necesitan la contraseña de mi cuenta?</summary>
-      <p>Nunca. Solo envías capturas de pantalla — las mismas imágenes que compartirías en cualquier anuncio de Discord. Sin usuario, sin contraseñas, sin riesgo.</p>
+      <p>No. La calculadora web no requiere capturas ni iniciar sesión. El bot de Telegram necesita capturas, no tu usuario ni contraseña del juego. Oculta tus datos personales antes de enviarlas.</p>
     </details>
     <details>
       <summary>¿Qué tan precisa es la valoración?</summary>
@@ -441,11 +453,11 @@
     </details>
     <details>
       <summary>¿Cuál es la diferencia entre la estimación gratis y la de pago?</summary>
-      <p><strong>Gratis (1 vez al día):</strong> envía 1 captura, recibe un rango rápido y aproximado — suficiente para ver que el bot realmente funciona. <strong>De pago:</strong> envía 2-3 capturas (la IA ve todo tu inventario, no solo una pantalla), recibe un rango de precio más un certificado PDF con código QR de verificación. El nivel gratuito es intencionalmente más aproximado — puede pasar por alto objetos raros que solo aparecen en la 2ª o 3ª captura.</p>
+      <p>La calculadora web es gratis y no tiene límite diario. En el bot de Telegram, puedes hacer una estimación aproximada gratis al día con 1 captura. Para una valoración de pago, envía las capturas que te pida el bot y recibe un rango de precio y un certificado PDF con código QR de verificación. Solo se analiza lo que aparece en las capturas.</p>
     </details>
     <details>
       <summary>¿Cómo pago?</summary>
-      <p>Con Telegram Stars (XTR) — el sistema de pago oficial de Telegram. Seguro, instantáneo, integrado en la app. El precio es el mismo en todos los países.</p>
+      <p>El pago se realiza con Telegram Stars (XTR). Consulta la tarifa vigente en el bot antes de pagar. El costo de comprar Stars en moneda local puede variar.</p>
     </details>
     <details>
       <summary>¿Puedo pedir un reembolso?</summary>
@@ -459,7 +471,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">¿Listo para saber cuánto vale tu cuenta?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Toma menos de 60 segundos. Sin registro.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Prueba la calculadora web gratuita o el bot de Telegram.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=es" aria-label="Empezar en Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Empezar en Telegram

@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Apakah GameAccountValue aman dan tepercaya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue adalah layanan penilaian independen, bukan marketplace: kami tidak membeli, menjual, atau menjadi perantara akun. Kalkulator situs gratis bekerja di browser tanpa registrasi atau batas harian. Jika seseorang mengatasnamakan kami dan meminta password game, itu bukan kami."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Apakah kalian butuh password akun saya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tidak pernah. Kamu hanya mengirim screenshot — gambar yang sama seperti yang kamu bagikan di listing Discord manapun. Tanpa login, tanpa kredensial, tanpa risiko."
+            "text": "Tidak. Kalkulator web tidak memerlukan screenshot atau login. Bot Telegram memerlukan screenshot, bukan login atau password game. Sembunyikan informasi pribadi sebelum mengirimnya."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Apa bedanya estimasi gratis dan berbayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gratis (1x/hari): kirim 1 screenshot, dapatkan kisaran cepat dan kasar — cukup untuk melihat bahwa bot ini benar-benar bekerja. Berbayar: kirim 2-3 screenshot (AI melihat seluruh inventaris kamu, bukan cuma satu layar), dapatkan kisaran harga plus sertifikat PDF dengan kode QR verifikasi. Tingkat gratis sengaja dibuat lebih kasar — bisa melewatkan item langka yang hanya muncul di screenshot ke-2 atau ke-3."
+            "text": "Kalkulator web gratis tanpa batas harian. Di bot Telegram, satu estimasi kasar gratis per hari menggunakan 1 screenshot. Untuk penilaian berbayar, kirim screenshot yang diminta bot untuk mendapatkan rentang harga dan sertifikat PDF dengan kode QR verifikasi. Hanya informasi yang terlihat yang dianalisis."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Bagaimana cara membayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lewat Telegram Stars (XTR) — sistem pembayaran resmi Telegram. Aman, instan, terintegrasi di aplikasi. Harganya sama di semua negara."
+            "text": "Pembayaran menggunakan Telegram Stars (XTR). Periksa tarif terkini di bot sebelum membayar. Biaya membeli Stars dalam mata uang lokal dapat berbeda."
           }
         },
         {
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Kirim 1 screenshot untuk estimasi gratis, atau 2-3 untuk kisaran harga + sertifikat PDF. Bot kami memindai inventaris, hero, dan item langka kamu dengan AI vision, lalu menghitung harganya lewat mesin penilaian dan database harga pasar kami sendiri — sesuatu yang tidak bisa dilakukan chatbot AI biasa.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cara kerjanya</a></div></section>
+<section class="g-about"><p>Di bot Telegram, satu estimasi kasar gratis per hari menggunakan 1 screenshot. Untuk penilaian berbayar, kirim screenshot yang diminta bot untuk mendapatkan rentang harga dan sertifikat PDF dengan kode QR verifikasi. Bot kami memindai inventaris, hero, dan item langka kamu dengan AI vision, lalu menghitung harganya lewat mesin penilaian dan database harga pasar kami sendiri — sesuatu yang tidak bisa dilakukan chatbot AI biasa.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cara kerjanya</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Game didukung</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">anonim di situs</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Tanpa registrasi</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Bahasa</div></div>
-  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">estimasi/hari</div></div>
-  <div class="stat"><div class="stat-num">&lt;60d</div><div class="stat-lbl">sampai hasil</div></div>
+  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">Estimasi/hari di bot</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Laporan berbayar</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -398,7 +406,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Pilih Game Kamu</h3>
-      <p>Pilih dari 10 game yang didukung. Bot akan memberi tahu persis screenshot apa yang perlu dikirim — 1 untuk estimasi gratis, atau 2-3 untuk audit lengkap berbayar.</p>
+      <p>Pilih dari 10 game yang didukung. Bot akan memberi tahu persis screenshot apa yang perlu dikirim.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -422,7 +430,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Privasi Diutamakan</h3><p>Screenshot hanya diproses di RAM, dibuang setelah dianalisis. ID pengguna di-hash SHA-256, tidak pernah disimpan mentah.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Kami Tidak Pernah Melihat Kartu Anda</h3><p>Pembayaran dilakukan melalui Telegram Stars — nomor kartu dan data bank Anda tidak pernah sampai ke server kami, bahkan sedetik pun.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Langganan Tanpa Batas</h3><p>Dapatkan akses tanpa batas selama 7 atau 30 hari, bukannya bayar per audit — berlaku batas wajar penggunaan harian.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program Afiliasi Telegram</h3><p>Bagikan tautan dari program afiliasi resmi Telegram dan terima 30% dari Stars yang dibelanjakan pengguna baru di bot selama 3 bulan pertama mereka. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program Afiliasi Telegram</h3><p>Bagikan tautan afiliasi resmi Telegram: dapatkan 30% dari pembelian Stars yang memenuhi syarat di bot selama 3 bulan pertama pengguna baru yang membuka Mini App untuk pertama kali lewat tautan Anda, sesuai ketentuan Telegram. 18+</p></div></div>
   </div>
 </section>
 
@@ -432,8 +440,12 @@
   <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
   <div class="faq">
     <details>
+      <summary>Apakah GameAccountValue aman dan tepercaya?</summary>
+      <p>GameAccountValue adalah layanan penilaian independen, bukan marketplace: kami tidak membeli, menjual, atau menjadi perantara akun. Kalkulator situs gratis bekerja di browser tanpa registrasi atau batas harian. Jika seseorang mengatasnamakan kami dan meminta password game, itu bukan kami.</p>
+    </details>
+    <details>
       <summary>Apakah kalian butuh password akun saya?</summary>
-      <p>Tidak pernah. Kamu hanya mengirim screenshot — gambar yang sama seperti yang kamu bagikan di listing Discord manapun. Tanpa login, tanpa kredensial, tanpa risiko.</p>
+      <p>Tidak. Kalkulator web tidak memerlukan screenshot atau login. Bot Telegram memerlukan screenshot, bukan login atau password game. Sembunyikan informasi pribadi sebelum mengirimnya.</p>
     </details>
     <details>
       <summary>Seberapa akurat penilaiannya?</summary>
@@ -441,11 +453,11 @@
     </details>
     <details>
       <summary>Apa bedanya estimasi gratis dan berbayar?</summary>
-      <p><strong>Gratis (1x/hari):</strong> kirim 1 screenshot, dapatkan kisaran cepat dan kasar — cukup untuk melihat bahwa bot ini benar-benar bekerja. <strong>Berbayar:</strong> kirim 2-3 screenshot (AI melihat seluruh inventaris kamu, bukan cuma satu layar), dapatkan kisaran harga plus sertifikat PDF dengan kode QR verifikasi. Tingkat gratis sengaja dibuat lebih kasar — bisa melewatkan item langka yang hanya muncul di screenshot ke-2 atau ke-3.</p>
+      <p>Kalkulator web gratis tanpa batas harian. Di bot Telegram, satu estimasi kasar gratis per hari menggunakan 1 screenshot. Untuk penilaian berbayar, kirim screenshot yang diminta bot untuk mendapatkan rentang harga dan sertifikat PDF dengan kode QR verifikasi. Hanya informasi yang terlihat yang dianalisis.</p>
     </details>
     <details>
       <summary>Bagaimana cara membayar?</summary>
-      <p>Lewat Telegram Stars (XTR) — sistem pembayaran resmi Telegram. Aman, instan, terintegrasi di aplikasi. Harganya sama di semua negara.</p>
+      <p>Pembayaran menggunakan Telegram Stars (XTR). Periksa tarif terkini di bot sebelum membayar. Biaya membeli Stars dalam mata uang lokal dapat berbeda.</p>
     </details>
     <details>
       <summary>Apakah saya bisa dapat pengembalian dana?</summary>
@@ -459,7 +471,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Siap Tahu Berapa Nilai Akun Kamu?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Cuma butuh kurang dari 60 detik. Tanpa registrasi.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Coba kalkulator web gratis atau bot Telegram yang terpisah.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=id" aria-label="Mulai di Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Mulai di Telegram

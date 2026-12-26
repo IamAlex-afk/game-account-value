@@ -128,6 +128,27 @@ def audit(root):
             digits = re.findall(r'\d+', value)
             if not value or (digits and all(int(x) == 0 for x in digits)):
                 issue('error', 'zero-stat', p, repr(value))
+        # Each localized home FAQ is both visible and available as structured data.
+        # Match normalized text, not just a count of Question nodes.
+        def plain(value):
+            return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]*>', '', value))).strip()
+        try:
+            section = re.search(r'<div class="faq">(.*?)</div>\s*</section>', source, re.S)
+            if section is None:
+                raise ValueError('visible FAQ not found')
+            visible = [(plain(q), plain(a)) for q, a in re.findall(
+                r'<details(?:\s[^>]*)?>\s*<summary>(.*?)</summary>\s*(.*?)</details>', section[1], re.S)]
+            documents = [json.loads(x) for x in html[p].jsonld]
+            faq = [node for doc in documents if isinstance(doc, dict)
+                   for node in doc.get('@graph', [doc]) if node.get('@type') == 'FAQPage']
+            if len(faq) != 1:
+                raise ValueError('expected exactly one FAQPage')
+            structured = [(plain(q['name']), plain(q['acceptedAnswer']['text']))
+                          for q in faq[0]['mainEntity']]
+            if len(visible) != 6 or visible != structured:
+                raise ValueError('expected six matching visible/structured questions')
+        except (KeyError, TypeError, AttributeError, ValueError) as e:
+            issue('error', 'home-faq', p, str(e))
     master = read_map(root / 'sitemap.xml')
     m = dict(master)
     for u, n in Counter(u for u, d in master).items():

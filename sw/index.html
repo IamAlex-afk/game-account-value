@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Je, GameAccountValue ni salama na halali?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue ni huduma huru ya kukadiria thamani, si soko: hatununui, hatuuzi wala hatupatanishi biashara ya akaunti. Kikokotoo cha bure cha tovuti hufanya kazi kwenye kivinjari bila usajili au kikomo cha kila siku. Mtu akitumia jina letu kuomba nenosiri la mchezo, si sisi."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Je, mnahitaji nenosiri la akaunti yangu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kamwe. Unatuma picha za skrini tu — picha zile zile ambazo ungeshiriki kwenye tangazo lolote la Discord. Hakuna kuingia, hakuna nenosiri, hakuna hatari."
+            "text": "Hapana. Kikokotoo cha tovuti hakihitaji picha za skrini wala kuingia kwenye akaunti. Boti ya Telegram inahitaji picha za skrini, si taarifa za kuingia au nenosiri la mchezo. Ficha taarifa binafsi kabla ya kutuma."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Kuna tofauti gani kati ya makadirio ya bure na ya kulipia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bure (1/siku): tuma picha 1 ya skrini, upate daraja la haraka la jumla — inatosha kuona kwamba bot inafanya kazi kweli. Kulipia: tuma picha 2-3 za skrini (AI inaona mali zako zote, si skrini moja tu), upate kiwango cha bei pamoja na cheti cha PDF chenye msimbo wa QR wa uthibitisho. Daraja la bure kwa makusudi ni la jumla zaidi — linaweza kukosa vitu adimu vinavyoonekana tu kwenye picha ya 2 au ya 3."
+            "text": "Kikokotoo cha tovuti ni bure, bila kikomo cha kila siku. Katika boti ya Telegram, unapata kadirio moja la awali bila malipo kwa siku kwa picha 1 ya skrini. Kwa tathmini ya kulipia, tuma picha zinazoombwa na boti ili upate safu ya bei na cheti cha PDF chenye msimbo wa QR wa uthibitishaji. Taarifa zinazoonekana tu ndizo huchambuliwa."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Ninalipaje?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kupitia Telegram Stars (XTR) — mfumo rasmi wa malipo wa Telegram. Salama, papo hapo, umejengwa ndani ya programu. Bei ni ile ile katika kila nchi."
+            "text": "Malipo ni kwa Telegram Stars (XTR). Angalia ada ya sasa kwenye boti kabla ya kulipa. Gharama ya kununua Stars kwa sarafu ya eneo lako inaweza kutofautiana."
           }
         },
         {
@@ -314,13 +322,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Tuma picha 1 ya skrini kupata makadirio ya jumla bila malipo, au 2-3 kupata kiwango cha bei + cheti cha PDF. Bot yetu inachanganua mali zako, mashujaa na vitu adimu kwa AI vision, kisha inavipa bei kupitia injini yetu ya tathmini na hifadhidata ya soko la kuuza tena — jambo ambalo chatbot ya kawaida ya AI haiwezi kufanya.</p></section>
+<section class="g-about"><p>Katika boti ya Telegram, unapata kadirio moja la awali bila malipo kwa siku kwa picha 1 ya skrini. Kwa tathmini ya kulipia, tuma picha zinazoombwa na boti ili upate safu ya bei na cheti cha PDF chenye msimbo wa QR wa uthibitishaji. Bot yetu inachanganua mali zako, mashujaa na vitu adimu kwa AI vision, kisha inavipa bei kupitia injini yetu ya tathmini na hifadhidata ya soko la kuuza tena — jambo ambalo chatbot ya kawaida ya AI haiwezi kufanya.</p></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Michezo Inayosaidiwa</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">bila kujulikana kwenye tovuti</div></div>
+  <div class="stat"><div class="stat-num">Tovuti</div><div class="stat-lbl">Bila usajili</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Lugha</div></div>
-  <div class="stat"><div class="stat-num">1 bure</div><div class="stat-lbl">Makadirio ya Jumla/Siku</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">Hadi Matokeo</div></div>
+  <div class="stat"><div class="stat-num">1 bure</div><div class="stat-lbl">Kadirio/siku kwenye boti</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Ripoti ya kulipia</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -397,7 +405,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Chagua Mchezo Wako</h3>
-      <p>Chagua kati ya michezo 10 inayosaidiwa. Bot inakuambia hasa picha zipi za skrini upige — 1 kwa makadirio ya bure, au 2-3 kwa ukaguzi kamili wa kulipia.</p>
+      <p>Chagua kati ya michezo 10 inayosaidiwa. Bot inakuambia hasa picha zipi za skrini upige.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -421,7 +429,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Faragha Kwanza</h3><p>Picha za skrini zinachakatwa kwenye RAM pekee, na kufutwa baada ya uchambuzi. User ID zinabadilishwa kwa SHA-256, hazihifadhiwi kamwe katika hali ghafi.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Hatuoni Kadi Yako Kamwe</h3><p>Malipo yanapitia Telegram Stars — namba ya kadi yako na taarifa za benki hazifiki kwenye seva zetu kamwe, hata kwa sekunde moja.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Usajili Usio na Kikomo</h3><p>Tumia bila kikomo kwa siku 7 au 30 badala ya kulipia kila ukaguzi — kikomo cha matumizi ya haki kwa siku kinatumika.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Mpango wa Washirika wa Telegram</h3><p>Shiriki kiungo chako cha mpango rasmi wa washirika wa Telegram upate 30% ya Stars ambazo watumiaji wapya watatumia kwenye boti katika miezi 3 ya kwanza. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Mpango wa Washirika wa Telegram</h3><p>Shiriki kiungo chako rasmi cha mpango wa washirika wa Telegram: pata 30% ya matumizi ya Stars yanayostahiki kwenye boti katika miezi 3 ya kwanza ya mtumiaji mpya anayefungua Mini App kwa mara ya kwanza kupitia kiungo chako, kwa mujibu wa masharti ya Telegram. 18+</p></div></div>
   </div>
 </section>
 
@@ -431,8 +439,12 @@
   <h2 class="section-title">Maswali Yanayoulizwa Mara kwa Mara</h2>
   <div class="faq">
     <details>
+      <summary>Je, GameAccountValue ni salama na halali?</summary>
+      <p>GameAccountValue ni huduma huru ya kukadiria thamani, si soko: hatununui, hatuuzi wala hatupatanishi biashara ya akaunti. Kikokotoo cha bure cha tovuti hufanya kazi kwenye kivinjari bila usajili au kikomo cha kila siku. Mtu akitumia jina letu kuomba nenosiri la mchezo, si sisi.</p>
+    </details>
+    <details>
       <summary>Je, mnahitaji nenosiri la akaunti yangu?</summary>
-      <p>Kamwe. Unatuma picha za skrini tu — picha zile zile ambazo ungeshiriki kwenye tangazo lolote la Discord. Hakuna kuingia, hakuna nenosiri, hakuna hatari.</p>
+      <p>Hapana. Kikokotoo cha tovuti hakihitaji picha za skrini wala kuingia kwenye akaunti. Boti ya Telegram inahitaji picha za skrini, si taarifa za kuingia au nenosiri la mchezo. Ficha taarifa binafsi kabla ya kutuma.</p>
     </details>
     <details>
       <summary>Tathmini ni sahihi kwa kiasi gani?</summary>
@@ -440,11 +452,11 @@
     </details>
     <details>
       <summary>Kuna tofauti gani kati ya makadirio ya bure na ya kulipia?</summary>
-      <p><strong>Bure (1/siku):</strong> tuma picha 1 ya skrini, upate daraja la haraka la jumla — inatosha kuona kwamba bot inafanya kazi kweli. <strong>Kulipia:</strong> tuma picha 2-3 za skrini (AI inaona mali zako zote, si skrini moja tu), upate kiwango cha bei pamoja na cheti cha PDF chenye msimbo wa QR wa uthibitisho. Daraja la bure kwa makusudi ni la jumla zaidi — linaweza kukosa vitu adimu vinavyoonekana tu kwenye picha ya 2 au ya 3.</p>
+      <p>Kikokotoo cha tovuti ni bure, bila kikomo cha kila siku. Katika boti ya Telegram, unapata kadirio moja la awali bila malipo kwa siku kwa picha 1 ya skrini. Kwa tathmini ya kulipia, tuma picha zinazoombwa na boti ili upate safu ya bei na cheti cha PDF chenye msimbo wa QR wa uthibitishaji. Taarifa zinazoonekana tu ndizo huchambuliwa.</p>
     </details>
     <details>
       <summary>Ninalipaje?</summary>
-      <p>Kupitia Telegram Stars (XTR) — mfumo rasmi wa malipo wa Telegram. Salama, papo hapo, umejengwa ndani ya programu. Bei ni ile ile katika kila nchi.</p>
+      <p>Malipo ni kwa Telegram Stars (XTR). Angalia ada ya sasa kwenye boti kabla ya kulipa. Gharama ya kununua Stars kwa sarafu ya eneo lako inaweza kutofautiana.</p>
     </details>
     <details>
       <summary>Je, ninaweza kurudishiwa pesa?</summary>
@@ -457,7 +469,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Uko Tayari Kujua Akaunti Yako Ina Thamani Gani?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Inachukua chini ya sekunde 60. Hakuna usajili.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Jaribu kikokotoo cha bure cha tovuti au boti ya Telegram.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=sw" aria-label="Anza kwenye Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Anza kwenye Telegram
