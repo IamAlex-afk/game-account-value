@@ -56,9 +56,23 @@ for (const lang of languages) {
     const cfg = calc.GAMES[id];
     const ref = en.GAMES[id];
     assert.equal(JSON.stringify(dimensions(cfg, false)), JSON.stringify(dimensions(ref, false)), lang + ':' + id + ': control domain differs');
-    let cases = 0, invalid = 0, min = Infinity, max = -Infinity;
+    if (cfg.scope) {
+      const file = (lang === 'en' ? '' : lang + '/') + id + '.html';
+      const html = fs.readFileSync(file, 'utf8');
+      assert.ok(html.includes('id="vc-' + id + '-model-scope">' + cfg.scope + '</p>'), lang + ':' + id + ': missing or stale static scope');
+    }
+    assert.equal(JSON.stringify((cfg.sliders || []).map(s => s.maxFrom)), JSON.stringify((ref.sliders || []).map(s => s.maxFrom)), lang + ':' + id + ': dependent limits differ');
+    let cases = 0, excluded = 0, invalid = 0, min = Infinity, max = -Infinity;
     const examples = [];
     for (const state of combinations(dimensions(cfg, lang !== 'en'))) {
+      // A dependent slider cannot exceed its parent. Only reachable states
+      // should count toward the arithmetic test matrix.
+      if ((cfg.sliders || []).some(s => s.maxFrom && state[s.key] > state[s.maxFrom])) {
+        excluded++;
+        assert.throws(() => cfg.score(state), /C6 5-star count exceeds/);
+        assert.throws(() => cfg.compute(state, 0), /C6 5-star count exceeds/);
+        continue;
+      }
       cases++;
       try {
         const result = calculate(cfg, state);
@@ -71,16 +85,25 @@ for (const lang of languages) {
       }
     }
     failures += invalid;
-    reports.push({lang, game: id, cases, invalid, min, max, examples});
+    reports.push({lang, game: id, cases, excluded, invalid, min, max, examples});
   }
 }
 for (const r of reports) console.log(JSON.stringify({kind: 'calculator', ...r}));
 const g = en.GAMES['genshin-impact'];
+const cr = en.GAMES['clash-royale'];
+for (const state of [{kt:16,maxed:63},{kt:16,maxed:40},{kt:15,maxed:41},{kt:8,maxed:0}]) {
+  assert.throws(() => cr.score(state), /outside modeled bounds/);
+  assert.throws(() => cr.compute(state, 1), /outside modeled bounds/);
+}
+assert.deepEqual(calculate(cr,{kt:15,maxed:40}), [1,150,600]);
 const ml = en.GAMES['mobile-legends'];
 const f = en.GAMES.fortnite;
 const base = {skins: 0, ogItems: 0};
-console.log(JSON.stringify({kind: 'diagnostic', game: 'genshin-impact', state: {fivestars:3,c6:20}, result: calculate(g,{fivestars:3,c6:20}), comparison: calculate(g,{fivestars:3,c6:3}), note:'C6 field meaning needs product review; not a hard test failure'}));
+assert.throws(() => calculate(g,{fivestars:3,c6:20}), /C6 5-star count exceeds/);
+assert.deepEqual(calculate(g,{fivestars:20,c6:20}), [1,8400,16000]);
+assert.deepEqual(calculate(g,{fivestars:0,c6:0}), [0,5,60]);
+console.log(JSON.stringify({kind: 'diagnostic', game: 'genshin-impact', impossibleStateRejected: {fivestars:3,c6:20}, comparison: calculate(g,{fivestars:3,c6:3})}));
 console.log(JSON.stringify({kind:'diagnostic',game:'mobile-legends',state:{skins:800,rank:'1'},result:calculate(ml,{skins:800,rank:'1'})}));
 console.log(JSON.stringify({kind:'diagnostic',game:'fortnite',state:{...base,blackknight:true,ikonik:true},result:calculate(f,{...base,blackknight:true,ikonik:true}),note:'Checks current arithmetic only; not market calibration'}));
-console.log(JSON.stringify({kind:'summary',languages:languages.length,games:expected.length,fullEnglishCases:reports.filter(r=>r.lang==='en').reduce((s,r)=>s+r.cases,0),sampledOtherCases:reports.filter(r=>r.lang!=='en').reduce((s,r)=>s+r.cases,0),cases:reports.reduce((s,r)=>s+r.cases,0),failures}));
+console.log(JSON.stringify({kind:'summary',languages:languages.length,games:expected.length,fullEnglishCases:reports.filter(r=>r.lang==='en').reduce((s,r)=>s+r.cases,0),sampledOtherCases:reports.filter(r=>r.lang!=='en').reduce((s,r)=>s+r.cases,0),cases:reports.reduce((s,r)=>s+r.cases,0),excluded:reports.reduce((s,r)=>s+r.excluded,0),failures}));
 process.exitCode = failures ? 1 : 0;

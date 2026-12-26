@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unittest
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -24,6 +25,11 @@ class Head(HTMLParser):
         self.canonical = []
         self.alternates = []
         self.refresh = []
+        self.titles = []
+        self.descriptions = []
+        self.jsonld = []
+        self._title = None
+        self._jsonld = None
         self.feed(source)
         self.close()
 
@@ -33,9 +39,15 @@ class Head(HTMLParser):
             self.lang = a.get('lang', '')
         if tag == 'head':
             self.in_head = True
+        if tag == 'script' and a.get('type', '').lower() == 'application/ld+json':
+            self._jsonld = []
         if not self.in_head:
             return
+        if tag == 'title':
+            self._title = []
         if tag == 'meta':
+            if a.get('name', '').lower() == 'description':
+                self.descriptions.append(a.get('content', ''))
             if a.get('name', '').lower() in ('robots', 'googlebot'):
                 self.robots.extend(re.split(r'[,\s]+', a.get('content', '').lower()))
             if a.get('http-equiv', '').lower() == 'refresh':
@@ -47,7 +59,19 @@ class Head(HTMLParser):
             if 'alternate' in rel and 'hreflang' in a:
                 self.alternates.append((a['hreflang'], a.get('href', '')))
 
+    def handle_data(self, data):
+        if self._title is not None:
+            self._title.append(data)
+        if self._jsonld is not None:
+            self._jsonld.append(data)
+
     def handle_endtag(self, tag):
+        if tag == 'title' and self._title is not None:
+            self.titles.append(''.join(self._title))
+            self._title = None
+        if tag == 'script' and self._jsonld is not None:
+            self.jsonld.append(''.join(self._jsonld))
+            self._jsonld = None
         if tag == 'head':
             self.in_head = False
 
@@ -82,11 +106,28 @@ def audit(root):
         try:
             h = Head(raw.decode('utf-8-sig'))
             html[p] = h
+            for block in h.jsonld:
+                try:
+                    value = json.loads(block)
+                    if not isinstance(value, (dict, list)):
+                        raise ValueError('expected a JSON object or array')
+                except ValueError as e:
+                    issue('error', 'jsonld', p, str(e))
             print(json.dumps(dict(kind='html', path=p, sha256=hashlib.sha256(raw).hexdigest(),
                                   lang=h.lang, noindex=h.blocked, refresh=bool(h.refresh),
                                   canonical=h.canonical, hreflang=len(h.alternates)), ensure_ascii=True))
         except Exception as e:
             issue('error', 'parse', p, str(e))
+    for lang in LANGS:
+        p = 'index.html' if lang == 'en' else lang + '/index.html'
+        source = (root / p).read_text(encoding='utf-8-sig')
+        stats = [unescape(x).strip() for x in re.findall(r'<div class="stat-num">([^<]*)</div>', source)]
+        if len(stats) != 5 or stats[0] != '10' or stats[2] != '24':
+            issue('error', 'home-stats', p, repr(stats))
+        for value in stats:
+            digits = re.findall(r'\d+', value)
+            if not value or (digits and all(int(x) == 0 for x in digits)):
+                issue('error', 'zero-stat', p, repr(value))
     master = read_map(root / 'sitemap.xml')
     m = dict(master)
     for u, n in Counter(u for u, d in master).items():
@@ -130,6 +171,9 @@ def audit(root):
         if h is None:
             issue('error', 'missing-html', p, u)
             continue
+        for name, values in [('title', h.titles), ('description', h.descriptions)]:
+            if len(values) != 1 or not values[0].strip():
+                issue('error', 'missing-or-duplicate-' + name, p, repr(values))
         if h.blocked or h.refresh:
             issue('error', 'sitemap-excluded', p, 'noindex or meta refresh')
         if h.canonical != [u]:
@@ -177,6 +221,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(h.lang, 'ru')
         self.assertEqual(h.canonical, [BASE + '/ru/'])
         self.assertEqual(h.alternates, [('ru', BASE + '/ru/')])
+
+    def test_metadata(self):
+        h = Head('<head><title>GAV &amp; test</title><meta name="description" content="Real text">'
+                 '<script type="application/ld+json">{"@type":"WebPage"}</script></head>'
+                 '<body><script type="application/ld+json">{"@type":"Article"}</script></body>')
+        self.assertEqual(h.titles, ['GAV & test'])
+        self.assertEqual(h.descriptions, ['Real text'])
+        self.assertEqual([json.loads(x)['@type'] for x in h.jsonld], ['WebPage', 'Article'])
 
     def test_googlebot_none(self):
         self.assertTrue(Head('<head><meta name="googlebot" content="none"></head>').blocked)
