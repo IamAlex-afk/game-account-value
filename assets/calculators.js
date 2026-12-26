@@ -52,13 +52,14 @@
         "clash-of-clans": { th: "Town Hall level" },
         "clash-royale": { kt: "King Tower level", maxed: "Max-level cards" },
         "free-fire": { rank: "Rank", bundles: "Rare bundles/pets" },
-        "genshin-impact": { fivestars: "5★ characters", c6: "Characters with C6" },
+        "genshin-impact": { fivestars: "5★ characters", c6: "5★ characters at C6" },
         "mobile-legends": { skins: "Total skins", rank: "Rank" },
         "fortnite": { skins: "Total skins", ogItems: "Rare OG items" },
         "minecraft": { type: "Account type" },
         "roblox": { age: "Account age", robux: "Robux balance", limiteds: "Common Limited items (not named rares)" }
       },
       select: { "clash-of-clans": { label: "Upgrade type", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Count up to 20 distinct 5★ characters in total and, of those, how many are at C6. Do not count 4★ characters. Weapon refinements (R5) are outside this model.", "clash-royale": "This model covers King Tower levels 9–15 and 0–40 max-level cards only. KT16 or 41+ max-level cards are outside its range; do not enter lower values as a substitute."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "year" : "years"); },
       minecraftTypes: ["Regular account", "MVP+/Hypixel, rare cape", "Minecon cape holder", "2-char name (alphanumeric)"],
       checkboxHeading: "Named rare items (optional):",
@@ -71,13 +72,14 @@
         "clash-of-clans": { th: "Уровень Ратуши (Town Hall)" },
         "clash-royale": { kt: "Уровень King Tower", maxed: "Карт максимального уровня" },
         "free-fire": { rank: "Ранг", bundles: "Редких бандлов/питомцев" },
-        "genshin-impact": { fivestars: "5★ персонажей", c6: "Персонажей с C6" },
+        "genshin-impact": { fivestars: "5★ персонажей", c6: "5★ персонажей с C6" },
         "mobile-legends": { skins: "Всего скинов", rank: "Ранг" },
         "fortnite": { skins: "Всего скинов", ogItems: "Редких OG-предметов" },
         "minecraft": { type: "Тип аккаунта" },
         "roblox": { age: "Возраст аккаунта", robux: "Баланс Robux", limiteds: "Обычных Limited-предметов (не именных редких)" }
       },
       select: { "clash-of-clans": { label: "Тип прокачки", options: [["full", "Full Max"], ["standard", "Стандартный"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Укажите общее число разных 5★ персонажей (до 20), а затем сколько из них имеют C6. Не учитывайте 4★ персонажей. Пробуждение оружия (R5) в этой модели не учитывается.", "clash-royale": "Модель охватывает только уровни King Tower 9–15 и 0–40 карт максимального уровня. KT16 или 41+ таких карт выходят за её пределы; не вводите заниженные значения вместо реальных."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "год" : (v >= 2 && v <= 4 ? "года" : "лет")); },
       minecraftTypes: ["Обычный аккаунт", "MVP+/Hypixel, редкий скин плаща", "Держатель плаща Minecon", "2-симв. ник (алфавитно-цифровой)"],
       checkboxHeading: "Именные редкие предметы (опционально):",
@@ -90,13 +92,14 @@
         "clash-of-clans": { th: "Level Town Hall" },
         "clash-royale": { kt: "Level King Tower", maxed: "Kartu level maksimum" },
         "free-fire": { rank: "Rank", bundles: "Bundle/pet langka" },
-        "genshin-impact": { fivestars: "Karakter 5★", c6: "Karakter dengan C6" },
+        "genshin-impact": { fivestars: "Karakter 5★", c6: "Karakter 5★ dengan C6" },
         "mobile-legends": { skins: "Total skin", rank: "Rank" },
         "fortnite": { skins: "Total skin", ogItems: "Item OG langka" },
         "minecraft": { type: "Jenis akun" },
         "roblox": { age: "Usia akun", robux: "Saldo Robux", limiteds: "Item Limited biasa (bukan yang langka bernama)" }
       },
       select: { "clash-of-clans": { label: "Jenis upgrade", options: [["full", "Full Max"], ["standard", "Standar"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Masukkan jumlah karakter 5★ yang berbeda (maksimal 20), lalu berapa di antaranya yang mencapai C6. Jangan hitung karakter 4★. Refinement senjata (R5) tidak dihitung dalam model ini.", "clash-royale": "Model ini hanya mencakup level King Tower 9–15 dan 0–40 kartu level maksimum. KT16 atau 41+ kartu level maksimum di luar cakupan; jangan menggantinya dengan angka yang lebih rendah."},
       ageUnit: function (v) { return v + " tahun"; },
       minecraftTypes: ["Akun biasa", "MVP+/Hypixel, cape langka", "Pemilik cape Minecon", "Nama 2 karakter (alfanumerik)"],
       checkboxHeading: "Item langka bernama (opsional):",
@@ -109,13 +112,14 @@
         "clash-of-clans": { th: "Nível do Town Hall" },
         "clash-royale": { kt: "Nível da King Tower", maxed: "Cartas no nível máximo" },
         "free-fire": { rank: "Rank", bundles: "Bundles/pets raros" },
-        "genshin-impact": { fivestars: "Personagens 5★", c6: "Personagens com C6" },
+        "genshin-impact": { fivestars: "Personagens 5★", c6: "Personagens 5★ com C6" },
         "mobile-legends": { skins: "Total de skins", rank: "Rank" },
         "fortnite": { skins: "Total de skins", ogItems: "Itens OG raros" },
         "minecraft": { type: "Tipo de conta" },
         "roblox": { age: "Idade da conta", robux: "Saldo de Robux", limiteds: "Itens Limited comuns (não os raros nomeados)" }
       },
       select: { "clash-of-clans": { label: "Tipo de evolução", options: [["full", "Full Max"], ["standard", "Padrão"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Conte até 20 personagens 5★ distintos no total e, dentre eles, quantos estão no C6. Não conte personagens 4★. Refinamentos de armas (R5) não entram neste modelo.", "clash-royale": "Este modelo abrange apenas os níveis 9–15 da King Tower e 0–40 cartas no nível máximo. KT16 ou 41+ cartas no nível máximo ficam fora do intervalo; não use valores menores como substitutos."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "ano" : "anos"); },
       minecraftTypes: ["Conta comum", "MVP+/Hypixel, cape raro", "Dono de cape Minecon", "Nick de 2 caracteres (alfanumérico)"],
       checkboxHeading: "Itens raros nomeados (opcional):",
@@ -128,13 +132,14 @@
         "clash-of-clans": { th: "Nivel del Ayuntamiento (Town Hall)" },
         "clash-royale": { kt: "Nivel de la King Tower", maxed: "Cartas al nivel máximo" },
         "free-fire": { rank: "Rango", bundles: "Bundles/mascotas raras" },
-        "genshin-impact": { fivestars: "Personajes 5★", c6: "Personajes con C6" },
+        "genshin-impact": { fivestars: "Personajes 5★", c6: "Personajes 5★ con C6" },
         "mobile-legends": { skins: "Total de skins", rank: "Rango" },
         "fortnite": { skins: "Total de skins", ogItems: "Objetos OG raros" },
         "minecraft": { type: "Tipo de cuenta" },
         "roblox": { age: "Antigüedad de la cuenta", robux: "Saldo de Robux", limiteds: "Objetos Limited comunes (no los raros con nombre)" }
       },
       select: { "clash-of-clans": { label: "Tipo de mejora", options: [["full", "Full Max"], ["standard", "Estándar"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Cuenta hasta 20 personajes 5★ distintos en total y cuántos de ellos tienen C6. No cuentes personajes 4★. Los refinamientos de armas (R5) quedan fuera de este modelo.", "clash-royale": "Este modelo solo abarca los niveles 9–15 de la King Tower y 0–40 cartas al nivel máximo. KT16 o 41+ cartas al nivel máximo quedan fuera del rango; no los sustituyas por valores inferiores."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "año" : "años"); },
       minecraftTypes: ["Cuenta normal", "MVP+/Hypixel, capa rara", "Poseedor de la capa Minecon", "Nick de 2 caracteres (alfanumérico)"],
       checkboxHeading: "Objetos raros con nombre (opcional):",
@@ -147,13 +152,14 @@
         "clash-of-clans": { th: "Niveau de l'Hôtel de Ville" },
         "clash-royale": { kt: "Niveau de la King Tower", maxed: "Cartes au niveau maximum" },
         "free-fire": { rank: "Rang", bundles: "Bundles/familiers rares" },
-        "genshin-impact": { fivestars: "Personnages 5★", c6: "Personnages en C6" },
+        "genshin-impact": { fivestars: "Personnages 5★", c6: "Personnages 5★ en C6" },
         "mobile-legends": { skins: "Total de skins", rank: "Rang" },
         "fortnite": { skins: "Total de skins", ogItems: "Objets OG rares" },
         "minecraft": { type: "Type de compte" },
         "roblox": { age: "Ancienneté du compte", robux: "Solde de Robux", limiteds: "Objets Limited courants (pas les rares nommés)" }
       },
       select: { "clash-of-clans": { label: "Type de progression", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Comptez jusqu’à 20 personnages 5★ différents au total, puis combien d’entre eux sont en C6. Ne comptez pas les personnages 4★. Le raffinement des armes (R5) n’est pas pris en compte.", "clash-royale": "Ce modèle couvre uniquement les niveaux 9–15 de la King Tower et 0–40 cartes au niveau maximum. KT16 ou 41+ cartes au niveau maximum sont hors plage ; ne saisissez pas de valeurs inférieures à la place."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "an" : "ans"); },
       minecraftTypes: ["Compte standard", "MVP+/Hypixel, cape rare", "Détenteur de la cape Minecon", "Pseudo à 2 caractères (alphanumérique)"],
       checkboxHeading: "Objets rares nommés (facultatif) :",
@@ -166,13 +172,14 @@
         "clash-of-clans": { th: "مستوى قاعة البلدة" },
         "clash-royale": { kt: "مستوى برج الملك", maxed: "بطاقات بأقصى مستوى" },
         "free-fire": { rank: "الرتبة", bundles: "حزم/رفقاء نادرة" },
-        "genshin-impact": { fivestars: "شخصيات 5 نجوم", c6: "شخصيات بمستوى C6" },
+        "genshin-impact": { fivestars: "شخصيات 5 نجوم", c6: "شخصيات 5 نجوم بمستوى C6" },
         "mobile-legends": { skins: "إجمالي الأزياء", rank: "الرتبة" },
         "fortnite": { skins: "إجمالي الأزياء", ogItems: "عناصر OG نادرة" },
         "minecraft": { type: "نوع الحساب" },
         "roblox": { age: "عمر الحساب", robux: "رصيد Robux", limiteds: "عناصر Limited عادية (ليست النادرة المسماة)" }
       },
       select: { "clash-of-clans": { label: "نوع الترقية", options: [["full", "Full Max"], ["standard", "قياسي"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "احسب العدد الإجمالي للشخصيات المختلفة من فئة 5 نجوم حتى 20 شخصية، ثم عدد الشخصيات منها التي بلغت C6. لا تحسب شخصيات 4 نجوم. لا يشمل هذا النموذج تحسين الأسلحة (R5).", "clash-royale": "يغطي هذا النموذج مستويات برج الملك 9–15 و0–40 بطاقة بأقصى مستوى فقط. تقع KT16 أو 41+ بطاقة بأقصى مستوى خارج نطاقه؛ لا تُدخل قيماً أقل بدلاً منها."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "سنة" : "سنوات"); },
       minecraftTypes: ["حساب عادي", "MVP+/Hypixel، عباءة نادرة", "حامل عباءة Minecon", "اسم من حرفين (أرقام وحروف)"],
       checkboxHeading: "عناصر نادرة مسماة (اختياري):",
@@ -185,13 +192,14 @@
         "clash-of-clans": { th: "Rathaus-Level (Town Hall)" },
         "clash-royale": { kt: "King-Tower-Level", maxed: "Karten auf Höchststufe" },
         "free-fire": { rank: "Rang", bundles: "Seltene Bundles/Begleiter" },
-        "genshin-impact": { fivestars: "5★-Charaktere", c6: "Charaktere mit C6" },
+        "genshin-impact": { fivestars: "5★-Charaktere", c6: "5★-Charaktere mit C6" },
         "mobile-legends": { skins: "Skins insgesamt", rank: "Rang" },
         "fortnite": { skins: "Skins insgesamt", ogItems: "Seltene OG-Items" },
         "minecraft": { type: "Kontotyp" },
         "roblox": { age: "Kontoalter", robux: "Robux-Guthaben", limiteds: "Gewöhnliche Limited-Items (nicht die namhaften seltenen)" }
       },
       select: { "clash-of-clans": { label: "Ausbaustatus", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Zähle insgesamt bis zu 20 verschiedene 5★-Charaktere und davon die mit C6. Zähle keine 4★-Charaktere mit. Waffenverfeinerungen (R5) werden in diesem Modell nicht berücksichtigt.", "clash-royale": "Dieses Modell deckt nur King-Tower-Level 9–15 und 0–40 Karten auf Höchststufe ab. KT16 oder 41+ Karten auf Höchststufe liegen außerhalb des Bereichs; gib keinen niedrigeren Ersatzwert ein."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "Jahr" : "Jahre"); },
       minecraftTypes: ["Normaler Account", "MVP+/Hypixel, seltener Cape", "Minecon-Cape-Besitzer", "2-Zeichen-Name (alphanumerisch)"],
       checkboxHeading: "Namhafte seltene Items (optional):",
@@ -204,13 +212,14 @@
         "clash-of-clans": { th: "Köy Merkezi (Town Hall) seviyesi" },
         "clash-royale": { kt: "Kral Kulesi seviyesi", maxed: "Maksimum seviye kartlar" },
         "free-fire": { rank: "Rütbe", bundles: "Nadir bundle/evcil hayvanlar" },
-        "genshin-impact": { fivestars: "5★ karakter", c6: "C6 karakterler" },
+        "genshin-impact": { fivestars: "5★ karakter", c6: "C6 olan 5★ karakterler" },
         "mobile-legends": { skins: "Toplam skin", rank: "Rütbe" },
         "fortnite": { skins: "Toplam skin", ogItems: "Nadir OG eşyalar" },
         "minecraft": { type: "Hesap türü" },
         "roblox": { age: "Hesap yaşı", robux: "Robux bakiyesi", limiteds: "Sıradan Limited eşyalar (isimli nadirler değil)" }
       },
       select: { "clash-of-clans": { label: "Yükseltme türü", options: [["full", "Full Max"], ["standard", "Standart"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Toplamda en fazla 20 farklı 5★ karakteri ve bunlardan kaçının C6 olduğunu say. 4★ karakterleri dahil etme. Silah arıtma seviyeleri (R5) bu modelin dışında.", "clash-royale": "Bu model yalnızca Kral Kulesi seviye 9–15 ve maksimum seviyedeki 0–40 kartı kapsar. KT16 veya 41+ maksimum seviye kart kapsam dışıdır; bunların yerine daha düşük değerler girme."},
       ageUnit: function (v) { return v + " yıl"; },
       minecraftTypes: ["Normal hesap", "MVP+/Hypixel, nadir pelerin", "Minecon pelerini sahibi", "2 karakterli isim (alfanümerik)"],
       checkboxHeading: "İsimli nadir eşyalar (opsiyonel):",
@@ -223,13 +232,14 @@
         "clash-of-clans": { th: "Cấp Trụ sở chính (Town Hall)" },
         "clash-royale": { kt: "Cấp King Tower", maxed: "Thẻ cấp tối đa" },
         "free-fire": { rank: "Rank", bundles: "Bundle/thú cưng hiếm" },
-        "genshin-impact": { fivestars: "Nhân vật 5★", c6: "Nhân vật C6" },
+        "genshin-impact": { fivestars: "Nhân vật 5★", c6: "Nhân vật 5★ đạt C6" },
         "mobile-legends": { skins: "Tổng số skin", rank: "Rank" },
         "fortnite": { skins: "Tổng số skin", ogItems: "Vật phẩm OG hiếm" },
         "minecraft": { type: "Loại acc" },
         "roblox": { age: "Tuổi acc", robux: "Số dư Robux", limiteds: "Vật phẩm Limited thường (không phải hàng hiếm có tên)" }
       },
       select: { "clash-of-clans": { label: "Loại nâng cấp", options: [["full", "Full Max"], ["standard", "Tiêu chuẩn"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Đếm tối đa 20 nhân vật 5★ khác nhau và trong số đó có bao nhiêu nhân vật đạt C6. Không tính nhân vật 4★. Mô hình này không tính Tinh Luyện vũ khí (R5).", "clash-royale": "Mô hình này chỉ áp dụng cho King Tower cấp 9–15 và 0–40 thẻ cấp tối đa. KT16 hoặc 41+ thẻ cấp tối đa nằm ngoài phạm vi; đừng nhập giá trị thấp hơn để thay thế."},
       ageUnit: function (v) { return v + " năm"; },
       minecraftTypes: ["Acc thường", "MVP+/Hypixel, cape hiếm", "Sở hữu cape Minecon", "Tên 2 ký tự (chữ+số)"],
       checkboxHeading: "Vật phẩm hiếm có tên (tùy chọn):",
@@ -242,13 +252,14 @@
         "clash-of-clans": { th: "Town Hall लेवल" },
         "clash-royale": { kt: "King Tower लेवल", maxed: "मैक्स-लेवल कार्ड्स" },
         "free-fire": { rank: "रैंक", bundles: "रेयर बंडल/पेट्स" },
-        "genshin-impact": { fivestars: "5★ करैक्टर", c6: "C6 वाले करैक्टर" },
+        "genshin-impact": { fivestars: "5★ करैक्टर", c6: "C6 वाले 5★ कैरेक्टर" },
         "mobile-legends": { skins: "कुल स्किन्स", rank: "रैंक" },
         "fortnite": { skins: "कुल स्किन्स", ogItems: "रेयर OG आइटम्स" },
         "minecraft": { type: "अकाउंट टाइप" },
         "roblox": { age: "अकाउंट की उम्र", robux: "Robux बैलेंस", limiteds: "आम Limited आइटम्स (नामी रेयर नहीं)" }
       },
       select: { "clash-of-clans": { label: "अपग्रेड टाइप", options: [["full", "Full Max"], ["standard", "स्टैंडर्ड"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "कुल अधिकतम 20 अलग-अलग 5★ कैरेक्टर गिनें और उनमें से कितने C6 हैं, यह बताएं। 4★ कैरेक्टर न गिनें। इस मॉडल में हथियारों के रिफ़ाइनमेंट (R5) शामिल नहीं हैं।", "clash-royale": "यह मॉडल सिर्फ़ King Tower लेवल 9–15 और मैक्स-लेवल कार्ड्स 0–40 तक के लिए है। KT16 या 41+ मैक्स-लेवल कार्ड्स इसके दायरे से बाहर हैं; उनकी जगह कम संख्या न डालें।"},
       ageUnit: function (v) { return v + " साल"; },
       minecraftTypes: ["रेगुलर अकाउंट", "MVP+/Hypixel, रेयर केप", "Minecon केप होल्डर", "2-कैरेक्टर नाम (अल्फ़ान्यूमेरिक)"],
       checkboxHeading: "नामी रेयर आइटम्स (ऑप्शनल):",
@@ -261,13 +272,14 @@
         "clash-of-clans": { th: "Livello Municipio (Town Hall)" },
         "clash-royale": { kt: "Livello King Tower", maxed: "Carte al livello massimo" },
         "free-fire": { rank: "Rango", bundles: "Bundle/pet rari" },
-        "genshin-impact": { fivestars: "Personaggi 5★", c6: "Personaggi con C6" },
+        "genshin-impact": { fivestars: "Personaggi 5★", c6: "Personaggi 5★ con C6" },
         "mobile-legends": { skins: "Skin totali", rank: "Rango" },
         "fortnite": { skins: "Skin totali", ogItems: "Oggetti OG rari" },
         "minecraft": { type: "Tipo di account" },
         "roblox": { age: "Anzianità dell'account", robux: "Saldo Robux", limiteds: "Oggetti Limited comuni (non i rari con nome)" }
       },
       select: { "clash-of-clans": { label: "Tipo di potenziamento", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Conta fino a 20 personaggi 5★ distinti in totale e quanti di loro sono C6. Non contare i personaggi 4★. Il modello non considera i raffinamenti delle armi (R5).", "clash-royale": "Questo modello copre soltanto i livelli 9–15 della King Tower e 0–40 carte al livello massimo. KT16 o 41+ carte al livello massimo sono fuori intervallo; non inserire valori inferiori al loro posto."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "anno" : "anni"); },
       minecraftTypes: ["Account normale", "MVP+/Hypixel, cape raro", "Possessore cape Minecon", "Nome 2 caratteri (alfanumerico)"],
       checkboxHeading: "Oggetti rari con nome (opzionale):",
@@ -280,13 +292,14 @@
         "clash-of-clans": { th: "タウンホールレベル" },
         "clash-royale": { kt: "キングタワーレベル", maxed: "最大レベルのカード" },
         "free-fire": { rank: "ランク", bundles: "レアなバンドル/ペット" },
-        "genshin-impact": { fivestars: "★5キャラクター", c6: "凸6(C6)キャラクター" },
+        "genshin-impact": { fivestars: "★5キャラクター", c6: "完凸（C6）の★5キャラクター" },
         "mobile-legends": { skins: "スキン総数", rank: "ランク" },
         "fortnite": { skins: "スキン総数", ogItems: "レアなOGアイテム" },
         "minecraft": { type: "アカウントタイプ" },
         "roblox": { age: "アカウントの年数", robux: "Robux残高", limiteds: "一般的なLimitedアイテム(名前付きレアではない)" }
       },
       select: { "clash-of-clans": { label: "アップグレードタイプ", options: [["full", "フルマックス"], ["standard", "標準"], ["rushed", "ラッシュ"]] } },
+      modelScope: {"genshin-impact": "異なる★5キャラクターの総数（最大20人）と、そのうち完凸（C6）の人数を数えてください。★4キャラクターは含めません。武器の精錬ランク（R5）はこのモデルの対象外です。", "clash-royale": "このモデルの対象はキングタワーレベル9–15と最大レベルのカード0–40枚のみです。KT16や41枚以上（41+）の最大レベルカードは対象外です。代わりに低い数値を入力しないでください。"},
       ageUnit: function (v) { return v + "年"; },
       minecraftTypes: ["通常アカウント", "MVP+/Hypixel、レアなケープ", "Mineconケープ所持者", "2文字の名前(英数字)"],
       checkboxHeading: "名前付きレアアイテム(任意):",
@@ -299,13 +312,14 @@
         "clash-of-clans": { th: "Town Hall 레벨" },
         "clash-royale": { kt: "King Tower 레벨", maxed: "최대 레벨 카드" },
         "free-fire": { rank: "랭크", bundles: "희귀 번들/펫" },
-        "genshin-impact": { fivestars: "5성 캐릭터", c6: "C6 캐릭터" },
+        "genshin-impact": { fivestars: "5성 캐릭터", c6: "6돌(C6) 5성 캐릭터" },
         "mobile-legends": { skins: "전체 스킨 수", rank: "랭크" },
         "fortnite": { skins: "전체 스킨 수", ogItems: "희귀 OG 아이템" },
         "minecraft": { type: "계정 유형" },
         "roblox": { age: "계정 연식", robux: "Robux 잔액", limiteds: "일반 Limited 아이템(네임드 희귀 아님)" }
       },
       select: { "clash-of-clans": { label: "업그레이드 유형", options: [["full", "Full Max"], ["standard", "표준"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "서로 다른 5성 캐릭터를 최대 20명까지 세고, 그중 6돌(C6)인 수를 입력하세요. 4성 캐릭터는 포함하지 마세요. 무기 재련 단계(R5)는 이 모델에 반영하지 않습니다.", "clash-royale": "이 모델은 King Tower 레벨 9–15와 최대 레벨 카드 0–40장만 지원합니다. KT16 또는 최대 레벨 카드 41장 이상(41+)은 모델 범위를 벗어나므로 더 낮은 값으로 대체하지 마세요."},
       ageUnit: function (v) { return v + "년"; },
       minecraftTypes: ["일반 계정", "MVP+/Hypixel, 희귀 케이프", "Minecon 케이프 보유자", "2글자 이름(영숫자)"],
       checkboxHeading: "네임드 희귀 아이템(선택):",
@@ -318,13 +332,14 @@
         "clash-of-clans": { th: "大本营等级" },
         "clash-royale": { kt: "国王塔等级", maxed: "满级卡牌" },
         "free-fire": { rank: "段位", bundles: "稀有套装/宠物" },
-        "genshin-impact": { fivestars: "5星角色", c6: "满命(C6)角色" },
+        "genshin-impact": { fivestars: "5星角色", c6: "满命（C6）五星角色" },
         "mobile-legends": { skins: "皮肤总数", rank: "段位" },
         "fortnite": { skins: "皮肤总数", ogItems: "稀有OG道具" },
         "minecraft": { type: "账号类型" },
         "roblox": { age: "账号年龄", robux: "Robux余额", limiteds: "普通Limited道具(非知名稀有款)" }
       },
       select: { "clash-of-clans": { label: "升级类型", options: [["full", "满级"], ["standard", "标准"], ["rushed", "抢建(Rushed)"]] } },
+      modelScope: {"genshin-impact": "先计算不同五星角色的总数（最多20个），再填写其中满命（C6）的角色数。不要计入四星角色。本模型不计算武器精炼等级（R5）。", "clash-royale": "本模型仅覆盖国王塔等级9–15及0–40张满级卡牌。KT16或41+张满级卡牌超出模型范围，请勿用较低数值代替。"},
       ageUnit: function (v) { return v + "年"; },
       minecraftTypes: ["普通账号", "MVP+/Hypixel，稀有披风", "Minecon披风持有者", "2字符ID(字母数字)"],
       checkboxHeading: "知名稀有道具(可选)：",
@@ -337,13 +352,14 @@
         "clash-of-clans": { th: "Poziom Ratusza (Town Hall)" },
         "clash-royale": { kt: "Poziom King Tower", maxed: "Karty na max. poziomie" },
         "free-fire": { rank: "Ranga", bundles: "Rzadkie bundle/zwierzaki" },
-        "genshin-impact": { fivestars: "Postacie 5★", c6: "Postacie z C6" },
+        "genshin-impact": { fivestars: "Postacie 5★", c6: "Postacie 5★ z C6" },
         "mobile-legends": { skins: "Łączna liczba skórek", rank: "Ranga" },
         "fortnite": { skins: "Łączna liczba skórek", ogItems: "Rzadkie przedmioty OG" },
         "minecraft": { type: "Typ konta" },
         "roblox": { age: "Wiek konta", robux: "Saldo Robux", limiteds: "Zwykłe przedmioty Limited (nie rzadkie z nazwą)" }
       },
       select: { "clash-of-clans": { label: "Typ rozbudowy", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Policz łącznie do 20 różnych postaci 5★, a następnie ile z nich ma C6. Nie licz postaci 4★. Ten model nie uwzględnia poziomu ulepszenia broni (R5).", "clash-royale": "Model obejmuje wyłącznie poziomy King Tower 9–15 i 0–40 kart na maksymalnym poziomie. KT16 lub 41+ takich kart wykracza poza zakres modelu; nie wpisuj w zamian niższych wartości."},
       ageUnit: function (v) { return v + " " + (v === 1 ? "rok" : (v >= 2 && v <= 4 ? "lata" : "lat")); },
       minecraftTypes: ["Zwykłe konto", "MVP+/Hypixel, rzadki płaszcz", "Posiadacz płaszcza Minecon", "2-znakowa nazwa (alfanumeryczna)"],
       checkboxHeading: "Rzadkie przedmioty z nazwą (opcjonalnie):",
@@ -356,13 +372,14 @@
         "clash-of-clans": { th: "เลเวล Town Hall" },
         "clash-royale": { kt: "เลเวล King Tower", maxed: "การ์ดเลเวลสูงสุด" },
         "free-fire": { rank: "แรงค์", bundles: "บันเดิล/สัตว์เลี้ยงหายาก" },
-        "genshin-impact": { fivestars: "ตัวละคร 5★", c6: "ตัวละคร C6" },
+        "genshin-impact": { fivestars: "ตัวละคร 5★", c6: "ตัวละคร 5★ ที่ C6" },
         "mobile-legends": { skins: "สกินทั้งหมด", rank: "แรงค์" },
         "fortnite": { skins: "สกินทั้งหมด", ogItems: "ไอเทม OG หายาก" },
         "minecraft": { type: "ประเภทบัญชี" },
         "roblox": { age: "อายุบัญชี", robux: "ยอดคงเหลือ Robux", limiteds: "ไอเทม Limited ทั่วไป (ไม่ใช่ของหายากที่มีชื่อ)" }
       },
       select: { "clash-of-clans": { label: "ประเภทการอัปเกรด", options: [["full", "Full Max"], ["standard", "มาตรฐาน"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "นับตัวละคร 5★ ที่แตกต่างกันทั้งหมดไม่เกิน 20 ตัว แล้วนับว่าในจำนวนนั้นมีกี่ตัวที่ถึง C6 ไม่นับตัวละคร 4★ โมเดลนี้ไม่รวมระดับขัดเกลาอาวุธ (R5)", "clash-royale": "โมเดลนี้รองรับเฉพาะ King Tower เลเวล 9–15 และการ์ดเลเวลสูงสุด 0–40 ใบ KT16 หรือการ์ดเลเวลสูงสุด 41+ ใบอยู่นอกขอบเขตโมเดล อย่าใส่ค่าที่ต่ำกว่าแทน"},
       ageUnit: function (v) { return v + " ปี"; },
       minecraftTypes: ["บัญชีทั่วไป", "MVP+/Hypixel, เคปหายาก", "เจ้าของเคป Minecon", "ชื่อ 2 ตัวอักษร (ตัวอักษร+ตัวเลข)"],
       checkboxHeading: "ไอเทมหายากที่มีชื่อ (ไม่บังคับ):",
@@ -375,13 +392,14 @@
         "clash-of-clans": { th: "Tahap Town Hall" },
         "clash-royale": { kt: "Tahap King Tower", maxed: "Kad tahap maksimum" },
         "free-fire": { rank: "Rank", bundles: "Bundle/pet jarang" },
-        "genshin-impact": { fivestars: "Watak 5★", c6: "Watak dengan C6" },
+        "genshin-impact": { fivestars: "Watak 5★", c6: "Watak 5★ dengan C6" },
         "mobile-legends": { skins: "Jumlah skin", rank: "Rank" },
         "fortnite": { skins: "Jumlah skin", ogItems: "Item OG jarang" },
         "minecraft": { type: "Jenis akaun" },
         "roblox": { age: "Umur akaun", robux: "Baki Robux", limiteds: "Item Limited biasa (bukan item jarang bernama)" }
       },
       select: { "clash-of-clans": { label: "Jenis naik taraf", options: [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Kira sehingga 20 watak 5★ yang berbeza dan berapa daripadanya mencapai C6. Jangan kira watak 4★. Refinement senjata (R5) tidak termasuk dalam model ini.", "clash-royale": "Model ini hanya merangkumi King Tower tahap 9–15 dan 0–40 kad tahap maksimum. KT16 atau 41+ kad tahap maksimum di luar julat; jangan gantikannya dengan nilai lebih rendah."},
       ageUnit: function (v) { return v + " tahun"; },
       minecraftTypes: ["Akaun biasa", "MVP+/Hypixel, cape jarang", "Pemegang cape Minecon", "Nama 2 aksara (huruf+nombor)"],
       checkboxHeading: "Item jarang bernama (pilihan):",
@@ -394,13 +412,14 @@
         "clash-of-clans": { th: "Town Hall darajasi" },
         "clash-royale": { kt: "King Tower darajasi", maxed: "Maksimal darajadagi kartalar" },
         "free-fire": { rank: "Rank", bundles: "Noyob bundle/pet lar" },
-        "genshin-impact": { fivestars: "5★ personajlar", c6: "C6 personajlar" },
+        "genshin-impact": { fivestars: "5★ personajlar", c6: "C6 darajasidagi 5★ personajlar" },
         "mobile-legends": { skins: "Jami skinlar", rank: "Rank" },
         "fortnite": { skins: "Jami skinlar", ogItems: "Noyob OG buyumlar" },
         "minecraft": { type: "Akkaunt turi" },
         "roblox": { age: "Akkaunt yoshi", robux: "Robux balansi", limiteds: "Oddiy Limited buyumlar (nomli noyoblar emas)" }
       },
       select: { "clash-of-clans": { label: "Yaxshilash turi", options: [["full", "Full Max"], ["standard", "Standart"], ["rushed", "Rushed"]] } },
+      modelScope: {"genshin-impact": "Jami 20 tagacha turli 5★ personajni va ulardan nechtasi C6 ekanini hisoblang. 4★ personajlarni hisoblamang. Qurolni takomillashtirish (R5) bu modelda hisobga olinmaydi.", "clash-royale": "Bu model faqat King Tower 9–15 darajalari va maksimal darajadagi 0–40 ta kartani qamrab oladi. KT16 yoki maksimal darajadagi 41+ ta karta model doirasidan tashqarida; ularning o‘rniga pastroq qiymat kiritmang."},
       ageUnit: function (v) { return v + " yil"; },
       minecraftTypes: ["Oddiy akkaunt", "MVP+/Hypixel, noyob plash", "Minecon plashi egasi", "2 belgili nom (harf+raqam)"],
       checkboxHeading: "Nomli noyob buyumlar (ixtiyoriy):",
@@ -408,8 +427,9 @@
       gamepad: { up: "Oldingi maydon", down: "Keyingi maydon", left: "Kamaytirish", right: "Oshirish", a: "Barcha maydonlarni tiklash", b: "Natijani ulashish", resetCaption: "TIKLASH", shareCaption: "ULASHISH" }
     },
     kk: {
-      sliders: {"brawl-stars": {"trophies": "Кубоктар", "maxed": "Power Level 11-дегі бравлерлер"}, "clash-of-clans": {"th": "Town Hall деңгейі"}, "clash-royale": {"kt": "King Tower деңгейі", "maxed": "Максималды деңгейдегі карталар"}, "free-fire": {"rank": "Ранг", "bundles": "Сирек бандлдар/пет-тер"}, "genshin-impact": {"fivestars": "5★ кейіпкерлер", "c6": "C6 кейіпкерлер"}, "mobile-legends": {"skins": "Барлық скиндер", "rank": "Ранг"}, "fortnite": {"skins": "Барлық скиндер", "ogItems": "Сирек OG заттар"}, "minecraft": {"type": "Аккаунт түрі"}, "roblox": {"age": "Аккаунт жасы", "robux": "Robux балансы", "limiteds": "Қарапайым Limited заттар (аталған сирек заттар емес)"}},
+      sliders: {"brawl-stars": {"trophies": "Кубоктар", "maxed": "Power Level 11-дегі бравлерлер"}, "clash-of-clans": {"th": "Town Hall деңгейі"}, "clash-royale": {"kt": "King Tower деңгейі", "maxed": "Максималды деңгейдегі карталар"}, "free-fire": {"rank": "Ранг", "bundles": "Сирек бандлдар/пет-тер"}, "genshin-impact": {"fivestars": "5★ кейіпкерлер", "c6": "C6 деңгейіндегі 5★ кейіпкерлер"}, "mobile-legends": {"skins": "Барлық скиндер", "rank": "Ранг"}, "fortnite": {"skins": "Барлық скиндер", "ogItems": "Сирек OG заттар"}, "minecraft": {"type": "Аккаунт түрі"}, "roblox": {"age": "Аккаунт жасы", "robux": "Robux балансы", "limiteds": "Қарапайым Limited заттар (аталған сирек заттар емес)"}},
       select: {"clash-of-clans": {"label": "Жақсарту түрі", "options": [["full", "Full Max"], ["standard", "Стандарт"], ["rushed", "Rushed"]]}},
+      modelScope: {"genshin-impact": "Жалпы саны 20-ға дейінгі әртүрлі 5★ кейіпкерді, одан кейін солардың қаншасы C6 екенін санаңыз. 4★ кейіпкерлерді есептемеңіз. Қаруды жетілдіру деңгейі (R5) бұл модельде ескерілмейді.", "clash-royale": "Бұл модель тек King Tower 9–15 деңгейлерін және максималды деңгейдегі 0–40 картаны қамтиды. KT16 немесе максималды деңгейдегі 41+ карта модель аясынан тыс; орнына төмен мәндерді енгізбеңіз."},
       ageUnit: function (v) { return v + " жыл"; },
       minecraftTypes: ["Қарапайым аккаунт", "MVP+/Hypixel, сирек плащ", "Minecon плащының иесі", "2 таңбалы ат (әріп+цифр)"],
       checkboxHeading: "Аталған сирек заттар (міндетті емес):",
@@ -417,8 +437,9 @@
       gamepad: {"up": "Алдыңғы өріс", "down": "Келесі өріс", "left": "Азайту", "right": "Көбейту", "a": "Барлық өрістерді тазарту", "b": "Нәтижемен бөлісу", "resetCaption": "ТАЗАРТУ", "shareCaption": "БӨЛІСУ"}
     },
     ky: {
-      sliders: {"brawl-stars": {"trophies": "Кубоктор", "maxed": "Power Level 11деги бравлерлер"}, "clash-of-clans": {"th": "Town Hall деңгээли"}, "clash-royale": {"kt": "King Tower деңгээли", "maxed": "Максималдуу деңгээлдеги карталар"}, "free-fire": {"rank": "Ранг", "bundles": "Сейрек бандлдар/пет-тер"}, "genshin-impact": {"fivestars": "5★ каармандар", "c6": "C6 каармандар"}, "mobile-legends": {"skins": "Бардык скиндер", "rank": "Ранг"}, "fortnite": {"skins": "Бардык скиндер", "ogItems": "Сейрек OG буюмдар"}, "minecraft": {"type": "Аккаунттун түрү"}, "roblox": {"age": "Аккаунттун жашы", "robux": "Robux балансы", "limiteds": "Жөнөкөй Limited буюмдар (аталган сейректер эмес)"}},
+      sliders: {"brawl-stars": {"trophies": "Кубоктор", "maxed": "Power Level 11деги бравлерлер"}, "clash-of-clans": {"th": "Town Hall деңгээли"}, "clash-royale": {"kt": "King Tower деңгээли", "maxed": "Максималдуу деңгээлдеги карталар"}, "free-fire": {"rank": "Ранг", "bundles": "Сейрек бандлдар/пет-тер"}, "genshin-impact": {"fivestars": "5★ каармандар", "c6": "C6 деңгээлиндеги 5★ каармандар"}, "mobile-legends": {"skins": "Бардык скиндер", "rank": "Ранг"}, "fortnite": {"skins": "Бардык скиндер", "ogItems": "Сейрек OG буюмдар"}, "minecraft": {"type": "Аккаунттун түрү"}, "roblox": {"age": "Аккаунттун жашы", "robux": "Robux балансы", "limiteds": "Жөнөкөй Limited буюмдар (аталган сейректер эмес)"}},
       select: {"clash-of-clans": {"label": "Жакшыртуу түрү", "options": [["full", "Full Max"], ["standard", "Стандарт"], ["rushed", "Rushed"]]}},
+      modelScope: {"genshin-impact": "Жалпысынан 20га чейинки ар түрдүү 5★ каарманды, андан соң алардын канчасы C6 экенин санаңыз. 4★ каармандарды эсептебеңиз. Куралды өркүндөтүү (R5) бул моделде эсептелбейт.", "clash-royale": "Бул модель King Tower 9–15 деңгээлдерин жана максималдуу деңгээлдеги 0–40 картаны гана камтыйт. KT16 же максималдуу деңгээлдеги 41+ карта моделдин чегинен тышкары; алардын ордуна төмөн маанилерди киргизбеңиз."},
       ageUnit: function (v) { return v + " жыл"; },
       minecraftTypes: ["Жөнөкөй аккаунт", "MVP+/Hypixel, сейрек плащ", "Minecon плащынын ээси", "2 белгилүү ат (тамга+цифра)"],
       checkboxHeading: "Аталган сейрек буюмдар (милдеттүү эмес):",
@@ -426,8 +447,9 @@
       gamepad: {"up": "Мурунку талаа", "down": "Кийинки талаа", "left": "Азайтуу", "right": "Көбөйтүү", "a": "Бардык талааларды тазалоо", "b": "Жыйынтык менен бөлүшүү", "resetCaption": "ТАЗАЛОО", "shareCaption": "БӨЛҮШҮҮ"}
     },
     tk: {
-      sliders: {"brawl-stars": {"trophies": "Kuboklar", "maxed": "Power Level 11-däki brawlerler"}, "clash-of-clans": {"th": "Town Hall derejesi"}, "clash-royale": {"kt": "King Tower derejesi", "maxed": "Iň ýokary derejedäki kartlar"}, "free-fire": {"rank": "Rang", "bundles": "Seýrek bundle/pet-ler"}, "genshin-impact": {"fivestars": "5★ gahrymanlar", "c6": "C6 gahrymanlar"}, "mobile-legends": {"skins": "Jemi skinler", "rank": "Rang"}, "fortnite": {"skins": "Jemi skinler", "ogItems": "Seýrek OG zatlar"}, "minecraft": {"type": "Hasabyň görnüşi"}, "roblox": {"age": "Hasabyň ýaşy", "robux": "Robux balansy", "limiteds": "Adaty Limited zatlar (atly seýrekler däl)"}},
+      sliders: {"brawl-stars": {"trophies": "Kuboklar", "maxed": "Power Level 11-däki brawlerler"}, "clash-of-clans": {"th": "Town Hall derejesi"}, "clash-royale": {"kt": "King Tower derejesi", "maxed": "Iň ýokary derejedäki kartlar"}, "free-fire": {"rank": "Rang", "bundles": "Seýrek bundle/pet-ler"}, "genshin-impact": {"fivestars": "5★ gahrymanlar", "c6": "C6 derejesindäki 5★ gahrymanlar"}, "mobile-legends": {"skins": "Jemi skinler", "rank": "Rang"}, "fortnite": {"skins": "Jemi skinler", "ogItems": "Seýrek OG zatlar"}, "minecraft": {"type": "Hasabyň görnüşi"}, "roblox": {"age": "Hasabyň ýaşy", "robux": "Robux balansy", "limiteds": "Adaty Limited zatlar (atly seýrekler däl)"}},
       select: {"clash-of-clans": {"label": "Gowulandyryş görnüşi", "options": [["full", "Full Max"], ["standard", "Standart"], ["rushed", "Rushed"]]}},
+      modelScope: {"genshin-impact": "Jemi 20-ä çenli dürli 5★ gahrymany we olaryň näçesiniň C6 derejesindedigini sanaň. 4★ gahrymanlary hasaba almaň. Ýarag kämilleşdirmesi (R5) bu modelde hasaba alynmaýar.", "clash-royale": "Bu model diňe King Tower 9–15 derejelerini we iň ýokary derejeli 0–40 karty öz içine alýar. KT16 ýa-da iň ýokary derejeli 41+ kart modeliň çäginden daşarda; olaryň ýerine pes bahany girizmäň."},
       ageUnit: function (v) { return v + " ýyl"; },
       minecraftTypes: ["Adaty hasap", "MVP+/Hypixel, seýrek plaş", "Minecon plaşynyň eýesi", "2 nyşanly at (harp+san)"],
       checkboxHeading: "Atly seýrek zatlar (hökmany däl):",
@@ -435,8 +457,9 @@
       gamepad: {"up": "Öňki meýdan", "down": "Indiki meýdan", "left": "Azaltmak", "right": "Köpeltmek", "a": "Ähli meýdanlary arassalamak", "b": "Netije bilen paýlaşmak", "resetCaption": "ARASSALAMAK", "shareCaption": "PAÝLAŞMAK"}
     },
     tl: {
-      sliders: {"brawl-stars": {"trophies": "Trophies", "maxed": "Mga brawler sa Power Level 11"}, "clash-of-clans": {"th": "Town Hall level"}, "clash-royale": {"kt": "King Tower level", "maxed": "Mga card sa max level"}, "free-fire": {"rank": "Rank", "bundles": "Rare na bundle/pet"}, "genshin-impact": {"fivestars": "5★ na karakter", "c6": "C6 na karakter"}, "mobile-legends": {"skins": "Kabuuang skin", "rank": "Rank"}, "fortnite": {"skins": "Kabuuang skin", "ogItems": "Rare na OG item"}, "minecraft": {"type": "Uri ng account"}, "roblox": {"age": "Edad ng account", "robux": "Robux balance", "limiteds": "Karaniwang Limited item (hindi ang pinangalanang rare)"}},
+      sliders: {"brawl-stars": {"trophies": "Trophies", "maxed": "Mga brawler sa Power Level 11"}, "clash-of-clans": {"th": "Town Hall level"}, "clash-royale": {"kt": "King Tower level", "maxed": "Mga card sa max level"}, "free-fire": {"rank": "Rank", "bundles": "Rare na bundle/pet"}, "genshin-impact": {"fivestars": "5★ na karakter", "c6": "Mga 5★ na karakter na C6"}, "mobile-legends": {"skins": "Kabuuang skin", "rank": "Rank"}, "fortnite": {"skins": "Kabuuang skin", "ogItems": "Rare na OG item"}, "minecraft": {"type": "Uri ng account"}, "roblox": {"age": "Edad ng account", "robux": "Robux balance", "limiteds": "Karaniwang Limited item (hindi ang pinangalanang rare)"}},
       select: {"clash-of-clans": {"label": "Uri ng upgrade", "options": [["full", "Full Max"], ["standard", "Standard"], ["rushed", "Rushed"]]}},
+      modelScope: {"genshin-impact": "Bilangin ang hanggang 20 magkakaibang 5★ na karakter at kung ilan sa kanila ang nasa C6. Huwag isama ang mga 4★ na karakter. Hindi kasama sa modelong ito ang weapon refinement (R5).", "clash-royale": "Sakop lang ng modelong ito ang King Tower level 9–15 at 0–40 max-level na card. Labas sa saklaw ang KT16 o 41+ max-level na card; huwag gumamit ng mas mababang numero bilang kapalit."},
       ageUnit: function (v) { return v + " taon"; },
       minecraftTypes: ["Regular na account", "MVP+/Hypixel, rare na cape", "May Minecon cape", "2-character na pangalan (letra+numero)"],
       checkboxHeading: "Pinangalanang rare item (opsyonal):",
@@ -444,8 +467,9 @@
       gamepad: {"up": "Nakaraang field", "down": "Susunod na field", "left": "Bawasan", "right": "Dagdagan", "a": "I-reset ang lahat ng field", "b": "I-share ang resulta", "resetCaption": "I-RESET", "shareCaption": "I-SHARE"}
     },
     sw: {
-      sliders: {"brawl-stars": {"trophies": "Trophies", "maxed": "Brawlers wa Power Level 11"}, "clash-of-clans": {"th": "Kiwango cha Town Hall"}, "clash-royale": {"kt": "Kiwango cha King Tower", "maxed": "Kadi za kiwango cha juu"}, "free-fire": {"rank": "Rank", "bundles": "Bundles/pets adimu"}, "genshin-impact": {"fivestars": "Wahusika wa 5★", "c6": "Wahusika wa C6"}, "mobile-legends": {"skins": "Jumla ya skins", "rank": "Rank"}, "fortnite": {"skins": "Jumla ya skins", "ogItems": "Vitu adimu vya OG"}, "minecraft": {"type": "Aina ya akaunti"}, "roblox": {"age": "Umri wa akaunti", "robux": "Salio la Robux", "limiteds": "Vitu vya kawaida vya Limited (si vile adimu vyenye majina)"}},
+      sliders: {"brawl-stars": {"trophies": "Trophies", "maxed": "Brawlers wa Power Level 11"}, "clash-of-clans": {"th": "Kiwango cha Town Hall"}, "clash-royale": {"kt": "Kiwango cha King Tower", "maxed": "Kadi za kiwango cha juu"}, "free-fire": {"rank": "Rank", "bundles": "Bundles/pets adimu"}, "genshin-impact": {"fivestars": "Wahusika wa 5★", "c6": "Wahusika wa 5★ walio C6"}, "mobile-legends": {"skins": "Jumla ya skins", "rank": "Rank"}, "fortnite": {"skins": "Jumla ya skins", "ogItems": "Vitu adimu vya OG"}, "minecraft": {"type": "Aina ya akaunti"}, "roblox": {"age": "Umri wa akaunti", "robux": "Salio la Robux", "limiteds": "Vitu vya kawaida vya Limited (si vile adimu vyenye majina)"}},
       select: {"clash-of-clans": {"label": "Aina ya maboresho", "options": [["full", "Full Max"], ["standard", "Kawaida"], ["rushed", "Rushed"]]}},
+      modelScope: {"genshin-impact": "Hesabu hadi wahusika 20 tofauti wa 5★ na wangapi kati yao wamefikia C6. Usihesabu wahusika wa 4★. Uboreshaji wa silaha (R5) hauhesabiwi katika modeli hii.", "clash-royale": "Modeli hii inahusu tu King Tower ya kiwango cha 9–15 na kadi 0–40 za kiwango cha juu. KT16 au kadi 41+ za kiwango cha juu ziko nje ya upeo wake; usiweke thamani ndogo badala yake."},
       ageUnit: function (v) { return (v == 1 ? "mwaka " : "miaka ") + v; },
       minecraftTypes: ["Akaunti ya kawaida", "MVP+/Hypixel, cape adimu", "Mmiliki wa cape ya Minecon", "Jina la herufi 2 (herufi+namba)"],
       checkboxHeading: "Vitu adimu vyenye majina (si lazima):",
@@ -590,12 +614,19 @@
     },
     "clash-royale": {
       name: "Clash Royale",
+      scope: T.modelScope["clash-royale"],
       sliders: [
         { key: "kt", min: 9, max: 15, step: 1, fmt: function (v) { return "KT" + v; } },
         { key: "maxed", min: 0, max: 40, step: 1, fmt: function (v) { return v; } }
       ],
-      score: function (v) { return 0.5 * norm(v.kt, 9, 15) + 0.5 * norm(v.maxed, 0, 40); },
-      compute: function (v, score) { return interpBrackets(score, [[0.5, 15], [15, 50], [50, 150], [150, 600]]); }
+      score: function (v) {
+        if (v.kt < 9 || v.kt > 15 || v.maxed < 0 || v.maxed > 40) throw new RangeError("Clash Royale inputs outside modeled bounds");
+        return 0.5 * norm(v.kt, 9, 15) + 0.5 * norm(v.maxed, 0, 40);
+      },
+      compute: function (v, score) {
+        if (v.kt < 9 || v.kt > 15 || v.maxed < 0 || v.maxed > 40) throw new RangeError("Clash Royale inputs outside modeled bounds");
+        return interpBrackets(score, [[0.5, 15], [15, 50], [50, 150], [150, 600]]);
+      }
     },
     "free-fire": {
       name: "Free Fire",
@@ -608,15 +639,19 @@
     },
     "genshin-impact": {
       name: "Genshin Impact",
+      scope: T.modelScope["genshin-impact"],
       sliders: [
         { key: "fivestars", min: 0, max: 20, step: 1, fmt: function (v) { return v; } },
-        { key: "c6", min: 0, max: 20, step: 1, fmt: function (v) { return v; } }
+        // The published whale tiers use C6 5-star characters (a subset of the roster).
+        { key: "c6", min: 0, max: 20, maxFrom: "fivestars", step: 1, fmt: function (v) { return v; } }
       ],
       score: function (v) {
+        if (v.c6 > v.fivestars) throw new RangeError("C6 5-star count exceeds total 5-star count");
         if (v.fivestars < 3) return 0;
         return 0.5 * norm(v.fivestars, 3, 20) + 0.5 * norm(v.c6, 0, 20);
       },
       compute: function (v, score) {
+        if (v.c6 > v.fivestars) throw new RangeError("C6 5-star count exceeds total 5-star count");
         if (v.fivestars < 3) return [5, 60];
         return interpBrackets(score, [[30, 200], [300, 1000], [1000, 4200], [8400, 16000]]);
       }
@@ -786,7 +821,19 @@
     root.setAttribute("data-title", cfg.name);
 
     var slidersWrap = root.querySelector(".vc-sliders");
+    // Keep the static game-page scope note (readable without JS). On the
+    // game picker, render the scope for the selected game only.
+    var scopeNote = !root.hasAttribute("data-switcher") && slidersWrap.querySelector(".vc-model-scope");
     slidersWrap.innerHTML = "";
+    if (cfg.scope) {
+      if (!scopeNote) scopeNote = document.createElement("p");
+      scopeNote.className = "vc-subtitle vc-model-scope";
+      scopeNote.id = root.id + "-model-scope";
+      scopeNote.textContent = cfg.scope;
+      slidersWrap.appendChild(scopeNote);
+    } else {
+      scopeNote = null;
+    }
     var els = ensureResultShell(root);
     var resultNote = root.querySelector(".vc-result-note");
 
@@ -808,6 +855,23 @@
       els.tier.className = "vc-tier " + tier.cls;
     }
 
+    function sliderMax(s) {
+      return s.maxFrom ? Math.min(s.max, state[s.maxFrom]) : s.max;
+    }
+    function syncDependentSliders(key) {
+      controls.forEach(function (c) {
+        if (c.type !== "range" || c.spec.maxFrom !== key) return;
+        c.max = sliderMax(c.spec);
+        c.el.max = c.max;
+        // Reducing the total 5-star count also reduces the possible C6 count.
+        // Update model state and visible label together, before recomputing.
+        c.el.value = Math.min(state[c.spec.key], c.max);
+        state[c.spec.key] = Number(c.el.value);
+        c.valEl.textContent = c.spec.fmt(state[c.spec.key]);
+        c.el.style.setProperty("--p", (state[c.spec.key] - c.min) / ((c.max - c.min) || 1) * 100 + "%");
+      });
+    }
+
     (cfg.sliders || []).forEach(function (s) {
       var label = T.sliders[gameId][s.key];
       var field = document.createElement("div");
@@ -817,21 +881,23 @@
         '<label for="' + root.id + "-" + s.key + '" id="' + labelId + '">' +
         label + ': <strong class="vc-field-val"></strong></label>' +
         '<input type="range" id="' + root.id + "-" + s.key + '" min="' + s.min +
-        '" max="' + s.max + '" step="' + s.step + '" value="' + s.min +
+        '" max="' + sliderMax(s) + '" step="' + s.step + '" value="' + s.min +
         '" aria-labelledby="' + labelId + '">';
       slidersWrap.appendChild(field);
 
       var input = field.querySelector("input");
       var valEl = field.querySelector(".vc-field-val");
+      if (scopeNote) input.setAttribute("aria-describedby", scopeNote.id);
       state[s.key] = s.min;
       valEl.textContent = s.fmt(s.min);
       input.addEventListener("input", function () {
         var v = Number(input.value);
         state[s.key] = v;
         valEl.textContent = s.fmt(v);
+        syncDependentSliders(s.key);
         recompute();
       });
-      controls.push({ type: "range", field: field, el: input, step: s.step, min: s.min, max: s.max });
+      controls.push({ type: "range", field: field, el: input, step: s.step, min: s.min, max: sliderMax(s), spec: s, valEl: valEl });
     });
 
     (cfg.choices || []).forEach(function (choice) {
