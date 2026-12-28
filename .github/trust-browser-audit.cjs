@@ -6,6 +6,7 @@ const {execFileSync}=require('node:child_process');
 const {chromium}=require(path.join(process.env.RUNNER_TEMP,'gav-pw','node_modules','playwright-core'));
 const origin='https://gameaccountvalue.com';
 const langs='en ru es pt id tr ar de fr vi hi it ja ko zh pl th tl sw ms uz kk tk ky'.split(' ');
+const closed=new Set('tl hi kk sw uz ms ky tk'.split(' '));// noindex, no hreflang: see trust-render.cjs
 const files=new Set(execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0'));
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -28,7 +29,7 @@ const files=new Set(execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).spli
     assert.equal(await page.locator('html').getAttribute('lang'),l,p);
     if(l==='ar')assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
     assert.equal(await page.locator('h1').count(),1,p);
-    assert.equal(await page.locator('head link[hreflang]').count(),25,p);
+    assert.equal(await page.locator('head link[hreflang]').count(),closed.has(l)?0:17,p);
     assert.equal(await page.locator('.trust-langs a').count(),23,p);
     assert.ok(await page.locator('h1').isVisible(),p);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
