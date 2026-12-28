@@ -207,7 +207,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.4; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228e">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -394,24 +394,47 @@
 <!-- HOW IT WORKS -->
 <section class="section" id="how-it-works" style="background: rgba(15,18,32,0.5);">
   <h2 class="section-title">Cách hoạt động</h2>
-  <p class="section-sub">Ba bước. Không cần đăng nhập. Không cần truy cập tài khoản.</p>
-  <div class="steps">
+  <p class="section-sub">Lần kiểm tra thật một tài khoản PUBG Mobile ngày 28/12/2026. Tên và mã đã được ẩn.</p>
+  <div class="steps bot-example">
     <div class="step">
+      <div class="bot-shot"><div class="bot-msg"><span>📸 Ảnh chụp màn hình cần gửi:</span><span>📱 Ảnh 1 — Hồ sơ: phải đọc được ID người chơi, cấp tài khoản và rank.</span><span>🏆 Ảnh 2 — Bộ sưu tập: mở màn hình Bộ sưu tập để thấy cấp bộ sưu tập (ví dụ 74.5) — yếu tố ảnh hưởng giá lớn nhất.</span><span>🎽 Ảnh 3 — Kho đồ → Trang phục: phải thấy X-Suit và trang phục Mythic.</span><span>🔫 Ảnh 4 — Skin súng nâng cấp được, thấy rõ cấp (Lv.).</span><span>🚗 Ảnh 5 — Skin xe: siêu xe và các xe hiếm khác; số dư UC nếu hiển thị.</span></div></div>
       <div class="step-num">01</div>
       <h3>Chọn game của bạn</h3>
       <p>Chọn từ 10 game được hỗ trợ. Bot sẽ cho bạn biết chính xác ảnh chụp màn hình cần gửi.</p>
     </div>
     <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/collection.webp?v=20261228e" width="1085" height="576" loading="lazy" decoding="async" alt="Ví dụ màn hình Bộ sưu tập của PUBG Mobile. Cấp ở đây là 49."></div>
       <div class="step-num">02</div>
       <h3>Gửi ảnh chụp màn hình</h3>
-      <p>AI quét hồ sơ, kho đồ và vật phẩm hiếm của bạn. Không đăng nhập. Không thông tin xác thực.</p>
+      <p>Ví dụ màn hình Bộ sưu tập của PUBG Mobile. Cấp ở đây là 49.</p>
     </div>
     <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/vi-items.webp?v=20261228e" width="656" height="396" loading="lazy" decoding="async" alt="AI tìm ra món có giá trị"></div>
       <div class="step-num">03</div>
+      <h3>AI tìm ra món có giá trị</h3>
+      <p>Bot cho biết đã nhận ra vật phẩm nào và điều gì làm tăng mức ước tính.</p>
+    </div>
+    <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/vi-price.webp?v=20261228e" width="596" height="294" loading="lazy" decoding="async" alt="Mặt trước: khoảng giá và các phần tạo nên nó"></div>
+      <div class="step-num">04</div>
       <h3>Nhận chứng chỉ PDF</h3>
       <p>PDF với khoảng giá trị ước tính và mã QR xác minh.</p>
     </div>
   </div>
+  <h3 class="bot-report-title">Cách chụp màn hình cho PUBG Mobile</h3>
+  <ul class="bot-tips">
+    <li>Cấp bộ sưu tập ảnh hưởng đến giá nhiều nhất. Con số phải đọc được trọn vẹn.</li>
+    <li>Bật bộ lọc chỉ hiện đồ đã sở hữu ở mục súng và xe để không lọt món bạn không có.</li>
+    <li>Số năm chơi và điểm thành tích sẽ có trong báo cáo nếu nhìn thấy được. Chúng không làm thay đổi giá.</li>
+    <li>Mở khẩu súng được nâng cấp nhiều nhất: phải thấy tên và tiến độ, ví dụ 5/5.</li>
+    <li>Bật chế độ Không làm phiền để tin nhắn riêng không lọt vào ảnh.</li>
+  </ul>
+  <h3 class="bot-report-title">Báo cáo đầy đủ: hai mặt của thẻ PDF</h3>
+  <div class="bot-report">
+    <figure><a href="../assets/bot-example/vi-card-front.webp?v=20261228e"><img src="../assets/bot-example/vi-card-front.webp?v=20261228e" width="1080" height="720" loading="lazy" decoding="async" alt="Mặt trước: khoảng giá và các phần tạo nên nó"></a><figcaption>Mặt trước: khoảng giá và các phần tạo nên nó</figcaption></figure>
+    <figure><a href="../assets/bot-example/vi-card-back.webp?v=20261228e"><img src="../assets/bot-example/vi-card-back.webp?v=20261228e" width="1080" height="720" loading="lazy" decoding="async" alt="Mặt sau: vật phẩm tìm thấy và thông tin tài khoản"></a><figcaption>Mặt sau: vật phẩm tìm thấy và thông tin tài khoản</figcaption></figure>
+  </div>
+  <p class="section-sub bot-note">Đây là báo cáo đầy đủ giá 77 ⭐. Chúng tôi kiểm tra tài khoản này từ bản quay màn hình, cách này vẫn đang thử nghiệm. Bot nhận tối đa 5 ảnh nên báo cáo của bạn có thể ít vật phẩm hơn. Mỗi ngày một lần, bạn có thể xem miễn phí khoảng giá sơ bộ từ một ảnh. Đây là ước tính theo giá rao bán, không phải cam kết giá bán được.</p>
 </section>
 
 <!-- FEATURES -->
