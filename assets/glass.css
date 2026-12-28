@@ -1367,3 +1367,35 @@ html.gav-still *, html.gav-still *::before, html.gav-still *::after { animation-
 .bot-shot:has(.bot-msg) { align-items: stretch; aspect-ratio: auto; }
 .bot-example .step { display: flex; flex-direction: column; }
 .bot-example .bot-shot { flex: 1 0 auto; }
+/* ---- 2026-12-28: first screen = headline, then the calculator with big game icons; the trust lines moved below it ---- */
+.g-promise { list-style: none; margin: 18px 0 0; padding: 14px 18px; border: 1px solid rgba(212,175,55,.35); border-radius: 14px; background: rgba(9,13,26,.92); font-size: 15px; line-height: 1.5; position: relative; }
+.g-promise li { margin: 4px 0; }
+.g-pick-btn svg { width: 48px; height: 48px; }
+@media (min-width: 861px) {
+  html body .g-tool { padding-top: 12px !important; }
+  html body .g-head { align-items: center; margin-bottom: 14px !important; }
+  html body .g-head h1 { font-size: clamp(42px, 4.3vw, 68px) !important; line-height: 1.02 !important; max-width: 940px; }
+  .g-pick-wrap { position: relative; }
+  .g-pick-wrap .g-num { display: none; }
+  .g-intro .section-title::before { content: "1"; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-inline-end: 12px; border-radius: 9px; font: 800 15px var(--body-font); color: var(--cyan);
+    background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.4); vertical-align: 3px; -webkit-text-fill-color: currentColor; }
+  .g-pick-btn { min-height: 148px; gap: 12px; padding: 14px 6px; font-size: 15px; }
+  .g-pick-btn svg { width: 72px; height: 72px; }
+}
+@media (min-width: 861px) and (max-width: 1100px) { .g-pick-btn { min-height: 128px; } }
+@media (max-width: 860px) {
+  .g-quick { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 0 12px !important; }
+  .g-quick a { flex-direction: column !important; min-height: 60px !important; gap: 4px !important; padding: 6px 2px !important; font-size: 14px !important; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+  .g-pick-btn { min-height: 104px; }
+  .g-pick-btn svg { width: 52px; height: 52px; }
+}
+/* scripts JetBrains Mono covers only partly: one font per heading, no wide mono gaps between Inter letters */
+:root:lang(ru), :root:lang(kk), :root:lang(ky), :root:lang(ar), :root:lang(hi), :root:lang(ja), :root:lang(ko), :root:lang(zh), :root:lang(th) { --code-font: var(--body-font); }
+@media (min-width: 861px) {
+  .g-intro { padding-inline-end: 72px; }                                          /* the cyborg's cables end here */
+  html body .g-panel .value-calc .vc-result::before { position: absolute; top: -12px; inset-inline-start: -12px; margin: 0; background: #0B2430; }
+}
+@media (max-width: 760px) {
+  html body .g-intro .section-title { font-size: 22px !important; line-height: 1.25; }
+  .g-intro .section-sub { font-size: 16px !important; line-height: 1.45; margin-bottom: 4px; }
+}
