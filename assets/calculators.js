@@ -768,11 +768,14 @@
     "genshin-impact", "pubg-mobile", "mobile-legends", "fortnite", "minecraft"];
 
   var rafIds = new WeakMap();
+  var results = new WeakMap(); // calculator root -> its final [lo, hi], never a mid-animation number
 
   function animateNumber(el, fromVal, toVal) {
-    if (prefersReducedMotion || fromVal === toVal) { el.textContent = formatMoney(toVal); return; }
+    // Stop the previous animation first: after a quick game switch it used to
+    // keep running and overwrite the new game's price with the old one.
     var pending = rafIds.get(el);
-    if (pending) cancelAnimationFrame(pending);
+    if (pending) { cancelAnimationFrame(pending); rafIds.delete(el); }
+    if (prefersReducedMotion || fromVal === toVal) { el.textContent = formatMoney(toVal); return; }
     var start = null;
     var duration = 220;
     function tick(now) {
@@ -848,6 +851,7 @@
       animateNumber(els.lo, prevLo === null ? lo : prevLo, lo);
       animateNumber(els.hi, prevHi === null ? hi : prevHi, hi);
       prevLo = lo; prevHi = hi;
+      results.set(root, range);
 
       els.scaleFill.style.width = Math.round(score * 100) + "%";
       var tier = tierFromScore(score);
@@ -1034,8 +1038,9 @@
     var shareBtn = root.querySelector(".vc-share-btn");
     if (shareBtn && !shareBtn.dataset.bound) {
       shareBtn.dataset.bound = "1";
+      var copiedTimer = null, shareLabel = "";
       shareBtn.addEventListener("click", function () {
-        var text = els.lo.textContent + " – " + els.hi.textContent;
+        var text = results.get(root).map(formatMoney).join(" – ");
         var title = root.getAttribute("data-title") || "GameAccountValue";
         // Link to this site's page, not the bot: the page's canonical URL, or
         // from the homepage the chosen game's page in the same language.
@@ -1048,9 +1053,10 @@
           navigator.share({ text: title + ": " + text, url: url }).catch(function () {});
         } else if (navigator.clipboard) {
           navigator.clipboard.writeText(shareText).then(function () {
-            var original = shareBtn.textContent;
+            // A second tap restarts the timer; the label is remembered only once.
+            if (copiedTimer) clearTimeout(copiedTimer); else shareLabel = shareBtn.textContent;
             shareBtn.textContent = resultNote.getAttribute("data-copied") || T.copiedFallback;
-            setTimeout(function () { shareBtn.textContent = original; }, 1800);
+            copiedTimer = setTimeout(function () { shareBtn.textContent = shareLabel; copiedTimer = null; }, 1800);
           }).catch(function () {});
         }
       });

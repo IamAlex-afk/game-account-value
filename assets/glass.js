@@ -74,7 +74,8 @@
     var bar = document.createElement("div");
     bar.className = "g-mini";
     bar.setAttribute("aria-hidden", "true");
-    bar.innerHTML = '<span></span><a href="#' + root.id + '" tabindex="-1">↓</a>';
+    if (!result.id) result.id = root.id + "-result";
+    bar.innerHTML = '<span></span><a href="#' + result.id + '" tabindex="-1">↓</a>';
     document.body.appendChild(bar);
     var sync = function () { bar.firstChild.textContent = value.textContent; };
     new MutationObserver(sync).observe(value, { childList: true, subtree: true, characterData: true });

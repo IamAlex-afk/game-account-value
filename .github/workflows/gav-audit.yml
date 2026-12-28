@@ -56,6 +56,8 @@ jobs:
           node .github/browser-audit.cjs
       - name: Counter labels stay truthful in mobile and desktop browsers
         run: node .github/counter-browser-audit.cjs
+      - name: Quick switching, sharing, phone menus and offline screen
+        run: node .github/interaction-audit.cjs
       - name: Trust Center mobile and desktop smoke test
         run: node .github/trust-browser-audit.cjs
   link-audit:
