@@ -30,12 +30,29 @@ async function verify(page, game) {
 async function checkCalculator(page, game) {
   const calc = page.locator('.value-calc').first();
   await page.waitForFunction(() => window.GAVCalc && document.querySelector('.value-calc .vc-field input'));
+  const scope = calc.locator('.vc-model-scope');
+  const expectedScope = await page.evaluate(id => window.GAVCalc.GAMES[id].scope || '', game);
+  if (expectedScope) {
+    assert.equal(await scope.count(), 1, 'one localized model scope');
+    assert.equal(await scope.textContent(), expectedScope);
+    assert.ok(await scope.isVisible(), 'model scope visible');
+    const scopeId = await scope.getAttribute('id');
+    for (const input of await calc.locator('input[type=range]').all()) assert.equal(await input.getAttribute('aria-describedby'), scopeId);
+  } else {
+    assert.equal(await scope.count(), 0, 'no stale scope after switching games');
+  }
   const before = await verify(page,game);
   assert.equal(before.game,game);
   assert.deepEqual(before.actual,before.expected);
   assert.ok(before.controls > 0);
   const sliders = calc.locator('input[type=range]');
   let actions = 0;
+  if(game === 'genshin-impact') assert.equal(await sliders.nth(1).getAttribute('max'), '0', 'C6 cannot exceed the starting 5-star total');
+  if(game === 'clash-royale') {
+    assert.equal(await sliders.nth(0).getAttribute('min'), '9');
+    assert.equal(await sliders.nth(0).getAttribute('max'), '15');
+    assert.equal(await sliders.nth(1).getAttribute('max'), '40');
+  }
   for(let i=0; i<await sliders.count(); i++) {
     const s=sliders.nth(i);
     await s.press('End');
@@ -60,10 +77,28 @@ async function checkCalculator(page, game) {
   assert.deepEqual(after.actual,after.expected);
   assert.notDeepEqual(after.state,before.state);
   assert.notDeepEqual(after.actual,before.actual,'displayed price unchanged after input changes');
+  if(game === 'genshin-impact') {
+    // Lower the total from 20 to 3 while C6 is at 20. The browser range,
+    // visible value label and computed amount must all reflect the clamp.
+    await sliders.nth(0).evaluate(input => {input.value = '3'; input.dispatchEvent(new Event('input', {bubbles:true}));});
+    assert.equal(await sliders.nth(1).inputValue(), '3');
+    assert.equal(await sliders.nth(1).getAttribute('max'), '3');
+    assert.equal(await calc.locator('.vc-field-val').nth(1).textContent(), '3');
+    const limited = await verify(page,game);
+    assert.deepEqual(limited.state, {fivestars:3,c6:3});
+    assert.deepEqual(limited.actual, limited.expected);
+    await sliders.nth(1).press('End');
+    assert.equal(await sliders.nth(1).inputValue(), '3');
+    await sliders.nth(0).press('End');
+    assert.equal(await sliders.nth(1).getAttribute('max'), '20');
+    assert.equal(await sliders.nth(1).inputValue(), '3');
+    actions += 3;
+  }
   await calc.locator('.g-reset').click();
   const reset=await verify(page,game);
   assert.deepEqual(reset.state,before.state,'reset state');
   assert.deepEqual(reset.actual,before.actual,'reset price');
+  if(game === 'genshin-impact') assert.equal(await sliders.nth(1).getAttribute('max'), '0', 'dependent limit resets');
   return {actions:actions+1,before:before.actual,after:after.actual};
 }
 async function context(browser,mobile){

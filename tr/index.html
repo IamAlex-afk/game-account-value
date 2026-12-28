@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "GameAccountValue güvenli ve gerçek bir hizmet mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue bağımsız bir değerleme hizmetidir, pazar yeri değildir: hesap almaz, satmaz ve bunlara aracılık etmeyiz. Ücretsiz hesaplayıcı tarayıcınızda kayıt veya günlük sınır olmadan çalışır. Bizim adımıza oyun şifrenizi isteyen biri varsa biz değiliz."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Hesabımın şifresine ihtiyacınız var mı?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Asla. Sadece ekran görüntüsü gönderiyorsun — herhangi bir Discord ilanında paylaşacağın aynı görüntüler. Giriş yok, şifre yok, risk yok."
+            "text": "Hayır. Web hesaplayıcısı ekran görüntüsü veya giriş istemez. Telegram botu oyun giriş bilgilerini değil, ekran görüntülerini ister. Göndermeden önce kişisel bilgilerinizi gizleyin."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Ücretsiz ve ücretli tahmin arasındaki fark nedir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ücretsiz (günde 1x): 1 ekran görüntüsü gönder, hızlı ve kaba bir aralık al — botun gerçekten çalıştığını görmek için yeterli. Ücretli: 2-3 ekran görüntüsü gönder (yapay zeka tüm envanterini görür, sadece tek bir ekranı değil), bir fiyat aralığı artı doğrulama QR kodlu PDF sertifika al. Ücretsiz seviye kasıtlı olarak daha kabadır — yalnızca 2. veya 3. ekran görüntüsünde görünen nadir eşyaları kaçırabilir."
+            "text": "Web hesaplayıcısı ücretsizdir, günlük sınırı yoktur. Telegram botunda 1 ekran görüntüsüyle günde bir ücretsiz, yaklaşık tahmin alınır. Ücretli değerleme için botun istediği ekran görüntülerini gönderin; fiyat aralığı ve QR doğrulama kodlu PDF sertifikası alın. Yalnızca görüntülerde görünen bilgiler incelenir."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Nasıl ödeme yapıyorum?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Telegram'ın resmi ödeme sistemi olan Telegram Stars (XTR) ile. Güvenli, anında, uygulamaya entegre. Fiyat her ülkede aynıdır."
+            "text": "Ödeme Telegram Stars (XTR) ile yapılır. Ödemeden önce bottaki güncel ücreti kontrol edin. Stars satın almanın yerel para birimindeki maliyeti değişebilir."
           }
         },
         {
@@ -196,7 +204,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -207,7 +215,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.4; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Ücretsiz kaba tahmin için 1 ekran görüntüsü gönder, ya da fiyat aralığı + PDF sertifika için 2-3 ekran görüntüsü. Botumuz envanterini, kahramanlarını ve nadir eşyalarını yapay zeka görüşüyle tarar, ardından kendi değerleme motorumuz ve ikinci el piyasa veritabanımızla fiyatı hesaplar — sıradan bir yapay zeka sohbet botunun tek başına yapamayacağı bir şey.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Nasıl çalışır</a></div></section>
+<section class="g-about"><p>Telegram botunda 1 ekran görüntüsüyle günde bir ücretsiz, yaklaşık tahmin alınır. Ücretli değerleme için botun istediği ekran görüntülerini gönderin; fiyat aralığı ve QR doğrulama kodlu PDF sertifikası alın. Botumuz envanterini, kahramanlarını ve nadir eşyalarını yapay zeka görüşüyle tarar, ardından kendi değerleme motorumuz ve ikinci el piyasa veritabanımızla fiyatı hesaplar — sıradan bir yapay zeka sohbet botunun tek başına yapamayacağı bir şey.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Nasıl çalışır</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Desteklenen oyun</div></div>
-  <div class="stat"><div class="stat-num">%100</div><div class="stat-lbl">sitede anonim</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Kayıt gerekmez</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Dil</div></div>
-  <div class="stat"><div class="stat-num">1 ücretsiz</div><div class="stat-lbl">tahmin/gün</div></div>
-  <div class="stat"><div class="stat-num">&lt;60sn</div><div class="stat-lbl">sonuç süresi</div></div>
+  <div class="stat"><div class="stat-num">1 ücretsiz</div><div class="stat-lbl">Botta tahmin/gün</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Ücretli rapor</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -398,7 +406,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Oyununu seç</h3>
-      <p>10 desteklenen oyundan birini seç. Bot sana tam olarak hangi ekran görüntülerini göndermen gerektiğini söyler — ücretsiz tahmin için 1, tam ücretli denetim için 2-3.</p>
+      <p>10 desteklenen oyundan birini seç. Bot sana tam olarak hangi ekran görüntülerini göndermen gerektiğini söyler.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -422,7 +430,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Önce gizlilik</h3><p>Ekran görüntüleri yalnızca RAM'de işlenir, analizden sonra silinir. Kullanıcı kimlikleri SHA-256 ile hashlenir, asla ham olarak saklanmaz.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Kartını Asla Görmeyiz</h3><p>Ödemeler Telegram Stars üzerinden yapılır — kart numaran ve banka bilgilerin sunucularımıza asla ulaşmaz, bir saniye bile.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Sınırsız abonelik</h3><p>Her denetim için ödeme yapmak yerine 7 veya 30 gün sınırsız erişim al — günlük adil kullanım limiti uygulanır.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram Ortaklık Programı</h3><p>Telegram’ın resmî ortaklık programındaki bağlantını paylaş; yeni kullanıcıların ilk 3 ayda botta harcadığı Stars’ın %30’unu al. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram Ortaklık Programı</h3><p>Telegram resmî ortaklık bağlantınızı paylaşın: Mini App'i ilk kez bağlantınızla açan yeni kullanıcının ilk 3 ayında botta yaptığı uygun Stars harcamalarının %30'unu Telegram koşullarına göre alın. 18+</p></div></div>
   </div>
 </section>
 
@@ -432,8 +440,12 @@
   <h2 class="section-title">Sıkça sorulan sorular</h2>
   <div class="faq">
     <details>
+      <summary>GameAccountValue güvenli ve gerçek bir hizmet mi?</summary>
+      <p>GameAccountValue bağımsız bir değerleme hizmetidir, pazar yeri değildir: hesap almaz, satmaz ve bunlara aracılık etmeyiz. Ücretsiz hesaplayıcı tarayıcınızda kayıt veya günlük sınır olmadan çalışır. Bizim adımıza oyun şifrenizi isteyen biri varsa biz değiliz.</p>
+    </details>
+    <details>
       <summary>Hesabımın şifresine ihtiyacınız var mı?</summary>
-      <p>Asla. Sadece ekran görüntüsü gönderiyorsun — herhangi bir Discord ilanında paylaşacağın aynı görüntüler. Giriş yok, şifre yok, risk yok.</p>
+      <p>Hayır. Web hesaplayıcısı ekran görüntüsü veya giriş istemez. Telegram botu oyun giriş bilgilerini değil, ekran görüntülerini ister. Göndermeden önce kişisel bilgilerinizi gizleyin.</p>
     </details>
     <details>
       <summary>Değerleme ne kadar doğru?</summary>
@@ -441,11 +453,11 @@
     </details>
     <details>
       <summary>Ücretsiz ve ücretli tahmin arasındaki fark nedir?</summary>
-      <p><strong>Ücretsiz (günde 1x):</strong> 1 ekran görüntüsü gönder, hızlı ve kaba bir aralık al — botun gerçekten çalıştığını görmek için yeterli. <strong>Ücretli:</strong> 2-3 ekran görüntüsü gönder (yapay zeka tüm envanterini görür, sadece tek bir ekranı değil), bir fiyat aralığı artı doğrulama QR kodlu PDF sertifika al. Ücretsiz seviye kasıtlı olarak daha kabadır — yalnızca 2. veya 3. ekran görüntüsünde görünen nadir eşyaları kaçırabilir.</p>
+      <p>Web hesaplayıcısı ücretsizdir, günlük sınırı yoktur. Telegram botunda 1 ekran görüntüsüyle günde bir ücretsiz, yaklaşık tahmin alınır. Ücretli değerleme için botun istediği ekran görüntülerini gönderin; fiyat aralığı ve QR doğrulama kodlu PDF sertifikası alın. Yalnızca görüntülerde görünen bilgiler incelenir.</p>
     </details>
     <details>
       <summary>Nasıl ödeme yapıyorum?</summary>
-      <p>Telegram'ın resmi ödeme sistemi olan Telegram Stars (XTR) ile. Güvenli, anında, uygulamaya entegre. Fiyat her ülkede aynıdır.</p>
+      <p>Ödeme Telegram Stars (XTR) ile yapılır. Ödemeden önce bottaki güncel ücreti kontrol edin. Stars satın almanın yerel para birimindeki maliyeti değişebilir.</p>
     </details>
     <details>
       <summary>Para iadesi alabilir miyim?</summary>
@@ -459,7 +471,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Hesabının Ne Kadar Değerli Olduğunu Öğrenmeye Hazır mısın?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">60 saniyeden az sürer. Kayıt gerekmez.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Ücretsiz web hesaplayıcısını veya ayrı Telegram botunu deneyin.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=tr" aria-label="Telegram'da Başla" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Telegram'da Başla
@@ -497,16 +509,16 @@
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/space-background.js?v=20261014a" defer></script>
 </body>
 </html>

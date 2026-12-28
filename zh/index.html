@@ -134,10 +134,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "GameAccountValue 安全可靠吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue 是独立估值服务，并非交易平台：我们不买卖账号，也不充当交易中介。免费网页计算器在浏览器中运行，无需注册，也没有每日使用次数限制。如果有人冒用我们的名义索要游戏密码，那不是我们。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "你们需要我的账号密码吗?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "绝不需要。你只需发送截图——和你在Discord上分享的图片一样。无需登录,无需凭证,零风险。"
+            "text": "不需要。网页计算器无需截图或登录。Telegram 机器人需要截图，而不是游戏账号或密码。发送之前请遮盖个人信息。"
           }
         },
         {
@@ -153,7 +161,7 @@
           "name": "免费和付费估值有什么区别?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "免费(每天1次):发送1张截图,获得快速粗略等级——足以证明机器人真的有效。付费:发送2-3张截图(AI能看到你的完整库存,而不只是一个画面),获得价格区间加上带二维码验证的PDF证书。免费版本故意做得更粗略——可能会漏掉只在第2或第3张截图中才出现的稀有物品。"
+            "text": "网页计算器免费，没有每日次数限制。Telegram 机器人每天提供一次基于 1 张截图的免费粗略估值。付费估值时，按机器人提示发送截图，即可获得价格区间及带验证二维码的 PDF 证书。分析仅限于截图中可见的信息。"
           }
         },
         {
@@ -161,7 +169,7 @@
           "name": "我如何付款?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "通过Telegram Stars(XTR)——Telegram官方支付系统。安全、即时,内置于应用中。所有国家价格相同。"
+            "text": "使用 Telegram Stars（XTR）付款。付款前请在机器人内确认当前费用。使用当地货币购买 Stars 的价格可能有所不同。"
           }
         },
         {
@@ -196,7 +204,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -207,7 +215,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.55; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>发送1张截图获取免费粗略估值,或2-3张获取价格区间+PDF证书。我们的机器人用AI视觉扫描你的库存、英雄和稀有物品,然后通过我们自己的估值引擎和二手市场数据库定价——这是普通AI聊天机器人做不到的。</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">工作原理</a></div></section>
+<section class="g-about"><p>Telegram 机器人每天提供一次基于 1 张截图的免费粗略估值。付费估值时，按机器人提示发送截图，即可获得价格区间及带验证二维码的 PDF 证书。我们的机器人用AI视觉扫描你的库存、英雄和稀有物品,然后通过我们自己的估值引擎和二手市场数据库定价——这是普通AI聊天机器人做不到的。</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">工作原理</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">支持的游戏</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">网站匿名浏览</div></div>
+  <div class="stat"><div class="stat-num">网页</div><div class="stat-lbl">无需注册</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">种语言</div></div>
-  <div class="stat"><div class="stat-num">1次/天</div><div class="stat-lbl">免费估值</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">得出结果</div></div>
+  <div class="stat"><div class="stat-num">1次/天</div><div class="stat-lbl">机器人免费估值</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">付费报告</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -409,7 +417,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>选择你的游戏</h3>
-      <p>从10款支持的游戏中选择。机器人会准确告诉你需要发送哪些截图——1张用于免费估值,2-3张用于完整付费鉴定。</p>
+      <p>从10款支持的游戏中选择。机器人会准确告诉你需要发送哪些截图。</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -433,7 +441,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>隐私优先</h3><p>截图仅在内存中处理,分析后立即丢弃。用户ID经SHA-256哈希处理,绝不以明文存储。</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>我们从不接触您的银行卡</h3><p>支付通过Telegram Stars完成——您的卡号和银行信息永远不会到达我们的服务器，哪怕一秒钟。</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>无限订阅</h3><p>改为7天或30天无限访问,而不是每次单独付费——每日公平使用限额适用。</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram 联盟计划</h3><p>分享 Telegram 官方联盟计划中的专属链接，即可获得新用户前 3 个月在机器人中所花 Stars 的 30%。须年满 18 岁</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram 联盟计划</h3><p>分享 Telegram 官方联盟推广链接：新用户首次通过你的链接启动 Mini App 后，前 3 个月在机器人内符合条件的 Stars 消费，你可以获得 30% 的佣金，具体以 Telegram 条款为准。须年满 18 岁</p></div></div>
   </div>
 </section>
 
@@ -443,8 +451,12 @@
   <h2 class="section-title">常见问题</h2>
   <div class="faq">
     <details>
+      <summary>GameAccountValue 安全可靠吗？</summary>
+      <p>GameAccountValue 是独立估值服务，并非交易平台：我们不买卖账号，也不充当交易中介。免费网页计算器在浏览器中运行，无需注册，也没有每日使用次数限制。如果有人冒用我们的名义索要游戏密码，那不是我们。</p>
+    </details>
+    <details>
       <summary>你们需要我的账号密码吗?</summary>
-      <p>绝不需要。你只需发送截图——和你在Discord上分享的图片一样。无需登录,无需凭证,零风险。</p>
+      <p>不需要。网页计算器无需截图或登录。Telegram 机器人需要截图，而不是游戏账号或密码。发送之前请遮盖个人信息。</p>
     </details>
     <details>
       <summary>估值有多准确?</summary>
@@ -452,11 +464,11 @@
     </details>
     <details>
       <summary>免费和付费估值有什么区别?</summary>
-      <p>免费(每天1次):发送1张截图,获得快速粗略等级——足以证明机器人真的有效。付费:发送2-3张截图(AI能看到你的完整库存,而不只是一个画面),获得价格区间加上带二维码验证的PDF证书。免费版本故意做得更粗略——可能会漏掉只在第2或第3张截图中才出现的稀有物品。</p>
+      <p>网页计算器免费，没有每日次数限制。Telegram 机器人每天提供一次基于 1 张截图的免费粗略估值。付费估值时，按机器人提示发送截图，即可获得价格区间及带验证二维码的 PDF 证书。分析仅限于截图中可见的信息。</p>
     </details>
     <details>
       <summary>我如何付款?</summary>
-      <p>通过Telegram Stars(XTR)——Telegram官方支付系统。安全、即时,内置于应用中。所有国家价格相同。</p>
+      <p>使用 Telegram Stars（XTR）付款。付款前请在机器人内确认当前费用。使用当地货币购买 Stars 的价格可能有所不同。</p>
     </details>
     <details>
       <summary>我可以退款吗?</summary>
@@ -470,7 +482,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">准备好了解你的账号价值了吗?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">不到60秒即可完成。无需注册。</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">试用免费网页计算器或独立的 Telegram 机器人。</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=zh" aria-label="在Telegram上开始" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     在Telegram上开始
@@ -500,20 +512,20 @@
   </div>
   <p style="margin-top: 16px; font-size: 12px;">© 2026 GameAccountValue</p>
   <p id="pwa-install-wrap" style="display:none;margin-top: 16px;">
-    <button type="button" id="pwa-install-btn" style="cursor:pointer;font:inherit;background:transparent;border:1px solid #2a2f45;color:var(--text);padding:10px 20px;border-radius:8px;font-size:14px;">📲 Install App</button>
+    <button type="button" id="pwa-install-btn" style="cursor:pointer;font:inherit;background:transparent;border:1px solid #2a2f45;color:var(--text);padding:10px 20px;border-radius:8px;font-size:14px;">📲 安装应用</button>
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/space-background.js?v=20261014a" defer></script>
 </body>
 </html>

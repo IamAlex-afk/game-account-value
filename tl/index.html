@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Ligtas at lehitimo ba ang GameAccountValue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ang GameAccountValue ay independiyenteng serbisyo sa pagtataya, hindi marketplace: hindi kami bumibili, nagbebenta o namamagitan sa bentahan ng account. Gumagana ang libreng web calculator sa browser mo nang walang registration o limit kada araw. Kung may humingi ng game password gamit ang pangalan namin, hindi kami iyon."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Kailangan ba ninyo ang password ng aking account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hinding-hindi. Screenshot lang ang ipapadala mo — ang parehong larawan na ibabahagi mo sa kahit anong Discord listing. Walang login, walang credential, walang panganib."
+            "text": "Hindi. Hindi kailangan ng web calculator ang screenshot o login. Kailangan lang ng Telegram bot ang screenshot, hindi ang game login o password mo. Itago ang personal na impormasyon bago ipadala."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Ano ang pagkakaiba ng libre at bayad na tantiya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Libre (1/araw): magpadala ng 1 screenshot at makakuha ng mabilis na tantiyang tier — sapat para makitang talagang gumagana ang bot. Bayad: magpadala ng 2-3 screenshot (nakikita ng AI ang buo mong inventory, hindi lang iisang screen), makakuha ng price range at PDF certificate na may QR verification code. Sadyang mas magaspang ang libreng tier — maaaring makaligtaan nito ang mga rare item na lumalabas lang sa ika-2 o ika-3 screenshot."
+            "text": "Libre ang web calculator at walang limit kada araw. Sa Telegram bot, isang libreng tantiyang pagtataya kada araw gamit ang 1 screenshot. Para sa bayad na pagtataya, ipadala ang mga screenshot na hinihingi ng bot para makatanggap ng price range at PDF certificate na may QR verification code. Ang nakikitang impormasyon lang ang sinusuri."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Paano ako magbabayad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sa Telegram Stars (XTR) — ang opisyal na payment system ng Telegram. Ligtas, instant, nakabuilt-in sa app. Pareho ang presyo sa lahat ng bansa."
+            "text": "Ang bayad ay sa Telegram Stars (XTR). Tingnan ang kasalukuyang presyo sa bot bago magbayad. Maaaring mag-iba ang gastos sa pagbili ng Stars sa lokal na pera."
           }
         },
         {
@@ -195,7 +203,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -206,7 +214,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.55; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -314,13 +322,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Magpadala ng 1 screenshot para sa libreng tantiya, o 2-3 para sa price range + PDF certificate. Ini-scan ng aming bot ang iyong inventory, mga hero at rare item gamit ang AI vision, saka pinepresyuhan ang mga ito sa sarili naming valuation engine at resale-market database — isang bagay na hindi kaya ng karaniwang AI chatbot.</p></section>
+<section class="g-about"><p>Sa Telegram bot, isang libreng tantiyang pagtataya kada araw gamit ang 1 screenshot. Para sa bayad na pagtataya, ipadala ang mga screenshot na hinihingi ng bot para makatanggap ng price range at PDF certificate na may QR verification code. Ini-scan ng aming bot ang iyong inventory, mga hero at rare item gamit ang AI vision, saka pinepresyuhan ang mga ito sa sarili naming valuation engine at resale-market database — isang bagay na hindi kaya ng karaniwang AI chatbot.</p></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Suportadong Laro</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">anonymous sa site</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Walang registration</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Wika</div></div>
-  <div class="stat"><div class="stat-num">1 libre</div><div class="stat-lbl">Tantiya/Araw</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">Hanggang Resulta</div></div>
+  <div class="stat"><div class="stat-num">1 libre</div><div class="stat-lbl">Tantiya/araw sa bot</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Bayad na report</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -397,7 +405,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Piliin ang Iyong Laro</h3>
-      <p>Pumili mula sa 10 na suportadong laro. Sasabihin ng bot kung aling mga screenshot ang kukunin — 1 para sa libreng tantiya, o 2-3 para sa buong bayad na audit.</p>
+      <p>Pumili mula sa 10 na suportadong laro. Sasabihin ng bot kung aling mga screenshot ang kukunin.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -421,7 +429,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Privacy ang Una</h3><p>Sa RAM lang pinoproseso ang mga screenshot at itinatapon pagkatapos ng pagsusuri. Hina-hash sa SHA-256 ang mga user ID at hindi kailanman iniimbak nang raw.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Hindi Namin Nakikita ang Iyong Card</h3><p>Dumadaan ang bayad sa Telegram Stars — hindi kailanman umaabot sa aming mga server ang numero ng iyong card at mga detalye ng bangko, kahit isang segundo.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Unlimited na Subscription</h3><p>Mag-unlimited nang 7 o 30 araw sa halip na magbayad kada audit — may pang-araw-araw na fair-use limit.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram Affiliate Program</h3><p>I-share ang link mo mula sa opisyal na affiliate program ng Telegram at tumanggap ng 30% ng Stars na gagastusin ng mga bagong user sa bot sa unang 3 buwan nila. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Telegram Affiliate Program</h3><p>I-share ang opisyal na Telegram affiliate link mo: tumanggap ng 30% ng mga kwalipikadong gastos sa Stars sa bot sa unang 3 buwan ng bagong user na unang nagbukas ng Mini App sa link mo, ayon sa terms ng Telegram. 18+</p></div></div>
   </div>
 </section>
 
@@ -431,8 +439,12 @@
   <h2 class="section-title">Mga Madalas Itanong</h2>
   <div class="faq">
     <details>
+      <summary>Ligtas at lehitimo ba ang GameAccountValue?</summary>
+      <p>Ang GameAccountValue ay independiyenteng serbisyo sa pagtataya, hindi marketplace: hindi kami bumibili, nagbebenta o namamagitan sa bentahan ng account. Gumagana ang libreng web calculator sa browser mo nang walang registration o limit kada araw. Kung may humingi ng game password gamit ang pangalan namin, hindi kami iyon.</p>
+    </details>
+    <details>
       <summary>Kailangan ba ninyo ang password ng aking account?</summary>
-      <p>Hinding-hindi. Screenshot lang ang ipapadala mo — ang parehong larawan na ibabahagi mo sa kahit anong Discord listing. Walang login, walang credential, walang panganib.</p>
+      <p>Hindi. Hindi kailangan ng web calculator ang screenshot o login. Kailangan lang ng Telegram bot ang screenshot, hindi ang game login o password mo. Itago ang personal na impormasyon bago ipadala.</p>
     </details>
     <details>
       <summary>Gaano katumpak ang pagtataya?</summary>
@@ -440,11 +452,11 @@
     </details>
     <details>
       <summary>Ano ang pagkakaiba ng libre at bayad na tantiya?</summary>
-      <p><strong>Libre (1/araw):</strong> magpadala ng 1 screenshot at makakuha ng mabilis na tantiyang tier — sapat para makitang talagang gumagana ang bot. <strong>Bayad:</strong> magpadala ng 2-3 screenshot (nakikita ng AI ang buo mong inventory, hindi lang iisang screen), makakuha ng price range at PDF certificate na may QR verification code. Sadyang mas magaspang ang libreng tier — maaaring makaligtaan nito ang mga rare item na lumalabas lang sa ika-2 o ika-3 screenshot.</p>
+      <p>Libre ang web calculator at walang limit kada araw. Sa Telegram bot, isang libreng tantiyang pagtataya kada araw gamit ang 1 screenshot. Para sa bayad na pagtataya, ipadala ang mga screenshot na hinihingi ng bot para makatanggap ng price range at PDF certificate na may QR verification code. Ang nakikitang impormasyon lang ang sinusuri.</p>
     </details>
     <details>
       <summary>Paano ako magbabayad?</summary>
-      <p>Sa Telegram Stars (XTR) — ang opisyal na payment system ng Telegram. Ligtas, instant, nakabuilt-in sa app. Pareho ang presyo sa lahat ng bansa.</p>
+      <p>Ang bayad ay sa Telegram Stars (XTR). Tingnan ang kasalukuyang presyo sa bot bago magbayad. Maaaring mag-iba ang gastos sa pagbili ng Stars sa lokal na pera.</p>
     </details>
     <details>
       <summary>Puwede ba akong ma-refund?</summary>
@@ -457,7 +469,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Handa Ka Na Bang Alamin Kung Magkano ang Iyong Account?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Wala pang 60 segundo. Walang registration.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Subukan ang libreng web calculator o ang hiwalay na Telegram bot.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=tl" aria-label="Magsimula sa Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Magsimula sa Telegram
@@ -495,13 +507,13 @@
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>

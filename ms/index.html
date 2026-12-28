@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Adakah GameAccountValue selamat dan sah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue ialah perkhidmatan penilaian bebas, bukan pasaran: kami tidak membeli, menjual atau menjadi orang tengah bagi akaun. Kalkulator laman web percuma berfungsi dalam pelayar tanpa pendaftaran atau had harian. Jika seseorang menggunakan nama kami untuk meminta kata laluan permainan, itu bukan kami."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Adakah anda memerlukan kata laluan akaun saya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tidak sekali-kali. Anda hanya menghantar tangkapan skrin — imej yang sama yang anda kongsi dalam mana-mana iklan Discord. Tiada log masuk, tiada kelayakan akaun, tiada risiko."
+            "text": "Tidak. Kalkulator web tidak memerlukan tangkapan skrin atau log masuk. Bot Telegram memerlukan tangkapan skrin, bukan butiran log masuk atau kata laluan permainan. Sembunyikan maklumat peribadi sebelum menghantarnya."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Apakah perbezaan antara anggaran percuma dan berbayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Percuma (1/hari): hantar 1 tangkapan skrin, dapatkan peringkat kasar yang pantas — cukup untuk melihat bahawa bot benar-benar berfungsi. Berbayar: hantar 2-3 tangkapan skrin (AI melihat inventori penuh anda, bukan satu skrin sahaja), dapatkan julat harga serta sijil PDF dengan kod pengesahan QR. Peringkat percuma sengaja lebih kasar — ia mungkin terlepas item jarang yang hanya muncul dalam tangkapan skrin ke-2 atau ke-3."
+            "text": "Kalkulator web percuma tanpa had harian. Bot Telegram menawarkan satu anggaran kasar percuma sehari menggunakan 1 tangkapan skrin. Untuk penilaian berbayar, hantar tangkapan skrin yang diminta oleh bot untuk menerima julat harga dan sijil PDF dengan kod QR pengesahan. Hanya maklumat yang kelihatan dianalisis."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Bagaimana cara membayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Melalui Telegram Stars (XTR) — sistem pembayaran rasmi Telegram. Selamat, serta-merta, terbina dalam aplikasi. Harganya sama di semua negara."
+            "text": "Bayaran dibuat dengan Telegram Stars (XTR). Semak kadar semasa dalam bot sebelum membayar. Kos membeli Stars dalam mata wang tempatan mungkin berbeza."
           }
         },
         {
@@ -195,7 +203,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -206,7 +214,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.55; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -314,13 +322,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Hantar 1 tangkapan skrin untuk anggaran kasar percuma, atau 2-3 untuk julat harga + sijil PDF. Bot kami mengimbas inventori, wira dan item jarang anda menggunakan AI vision, kemudian menetapkan harga melalui enjin penilaian kami sendiri dan pangkalan data pasaran jual semula — sesuatu yang tidak mampu dilakukan oleh chatbot AI biasa.</p></section>
+<section class="g-about"><p>Bot Telegram menawarkan satu anggaran kasar percuma sehari menggunakan 1 tangkapan skrin. Untuk penilaian berbayar, hantar tangkapan skrin yang diminta oleh bot untuk menerima julat harga dan sijil PDF dengan kod QR pengesahan. Bot kami mengimbas inventori, wira dan item jarang anda menggunakan AI vision, kemudian menetapkan harga melalui enjin penilaian kami sendiri dan pangkalan data pasaran jual semula — sesuatu yang tidak mampu dilakukan oleh chatbot AI biasa.</p></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Permainan Disokong</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">tanpa nama di laman web</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Tanpa pendaftaran</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Bahasa</div></div>
-  <div class="stat"><div class="stat-num">1 percuma</div><div class="stat-lbl">Anggaran Kasar/Hari</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">Ke Keputusan</div></div>
+  <div class="stat"><div class="stat-num">1 percuma</div><div class="stat-lbl">Anggaran/hari dalam bot</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Laporan berbayar</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -397,7 +405,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Pilih Permainan Anda</h3>
-      <p>Pilih daripada 10 permainan yang disokong. Bot memberitahu tangkapan skrin yang perlu diambil — 1 untuk anggaran percuma, atau 2-3 untuk audit berbayar penuh.</p>
+      <p>Pilih daripada 10 permainan yang disokong. Bot memberitahu tangkapan skrin yang perlu diambil.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -421,7 +429,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Privasi Diutamakan</h3><p>Tangkapan skrin diproses dalam RAM sahaja dan dibuang selepas analisis. ID pengguna dicincang dengan SHA-256, tidak pernah disimpan dalam bentuk asal.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Kami Tidak Pernah Melihat Kad Anda</h3><p>Pembayaran melalui Telegram Stars — nombor kad dan butiran bank anda tidak pernah sampai ke pelayan kami, walau sesaat pun.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Langganan Tanpa Had</h3><p>Guna tanpa had selama 7 atau 30 hari dan bukannya membayar bagi setiap audit — had harian penggunaan wajar dikenakan.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program Ahli Gabungan Telegram</h3><p>Kongsi pautan anda daripada program ahli gabungan rasmi Telegram dan terima 30% daripada Stars yang dibelanjakan pengguna baharu dalam bot sepanjang 3 bulan pertama. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program Ahli Gabungan Telegram</h3><p>Kongsi pautan ahli gabungan rasmi Telegram: terima 30% daripada pembelian Stars yang layak dalam bot bagi 3 bulan pertama pengguna baharu yang membuka Mini App buat kali pertama melalui pautan anda, tertakluk pada syarat Telegram. 18+</p></div></div>
   </div>
 </section>
 
@@ -431,8 +439,12 @@
   <h2 class="section-title">Soalan Lazim</h2>
   <div class="faq">
     <details>
+      <summary>Adakah GameAccountValue selamat dan sah?</summary>
+      <p>GameAccountValue ialah perkhidmatan penilaian bebas, bukan pasaran: kami tidak membeli, menjual atau menjadi orang tengah bagi akaun. Kalkulator laman web percuma berfungsi dalam pelayar tanpa pendaftaran atau had harian. Jika seseorang menggunakan nama kami untuk meminta kata laluan permainan, itu bukan kami.</p>
+    </details>
+    <details>
       <summary>Adakah anda memerlukan kata laluan akaun saya?</summary>
-      <p>Tidak sekali-kali. Anda hanya menghantar tangkapan skrin — imej yang sama yang anda kongsi dalam mana-mana iklan Discord. Tiada log masuk, tiada kelayakan akaun, tiada risiko.</p>
+      <p>Tidak. Kalkulator web tidak memerlukan tangkapan skrin atau log masuk. Bot Telegram memerlukan tangkapan skrin, bukan butiran log masuk atau kata laluan permainan. Sembunyikan maklumat peribadi sebelum menghantarnya.</p>
     </details>
     <details>
       <summary>Sejauh mana ketepatan penilaian ini?</summary>
@@ -440,11 +452,11 @@
     </details>
     <details>
       <summary>Apakah perbezaan antara anggaran percuma dan berbayar?</summary>
-      <p><strong>Percuma (1/hari):</strong> hantar 1 tangkapan skrin, dapatkan peringkat kasar yang pantas — cukup untuk melihat bahawa bot benar-benar berfungsi. <strong>Berbayar:</strong> hantar 2-3 tangkapan skrin (AI melihat inventori penuh anda, bukan satu skrin sahaja), dapatkan julat harga serta sijil PDF dengan kod pengesahan QR. Peringkat percuma sengaja lebih kasar — ia mungkin terlepas item jarang yang hanya muncul dalam tangkapan skrin ke-2 atau ke-3.</p>
+      <p>Kalkulator web percuma tanpa had harian. Bot Telegram menawarkan satu anggaran kasar percuma sehari menggunakan 1 tangkapan skrin. Untuk penilaian berbayar, hantar tangkapan skrin yang diminta oleh bot untuk menerima julat harga dan sijil PDF dengan kod QR pengesahan. Hanya maklumat yang kelihatan dianalisis.</p>
     </details>
     <details>
       <summary>Bagaimana cara membayar?</summary>
-      <p>Melalui Telegram Stars (XTR) — sistem pembayaran rasmi Telegram. Selamat, serta-merta, terbina dalam aplikasi. Harganya sama di semua negara.</p>
+      <p>Bayaran dibuat dengan Telegram Stars (XTR). Semak kadar semasa dalam bot sebelum membayar. Kos membeli Stars dalam mata wang tempatan mungkin berbeza.</p>
     </details>
     <details>
       <summary>Bolehkah saya mendapat bayaran balik?</summary>
@@ -457,7 +469,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Bersedia Mengetahui Nilai Akaun Anda?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Mengambil masa kurang 60 saat. Tiada pendaftaran.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Cuba kalkulator web percuma atau bot Telegram.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=ms" aria-label="Mula di Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Mula di Telegram
@@ -495,13 +507,13 @@
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>

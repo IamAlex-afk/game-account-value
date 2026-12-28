@@ -1,6 +1,6 @@
 # GameAccountValue — Independent Game Account Valuation
 
-> Free browser-based game account value calculators for 10 games in 24 languages. No registration, game password, screenshots or payment card required for the website calculator. Not a marketplace: GAV never buys, sells or brokers accounts. Estimates are approximate and based on dated market evidence. The separate Telegram bot offers screenshot analysis and optional paid personalized collector cards.
+> Free browser-based game account value calculators for 10 games in 24 languages, without a daily limit. No registration, game password, screenshots or payment card required for the website calculator. Not a marketplace: GAV never buys, sells or brokers accounts. Estimates are approximate and based on dated market evidence. The separate Telegram bot offers screenshot analysis and optional paid personalized collector cards.
 
 ## Evidence and sources
 
@@ -28,14 +28,14 @@ GameAccountValue accepts screenshots of game accounts, analyzes them with Google
 - A procedurally generated PDF collector card with QR verification code: foil colour by value tier (matte WOOD to holographic WHALE), a sequential collection number from #1 (#1-100 GENESIS, #101-1000 FOUNDER editions), a 3D tilt video for paid audits, and clickable links to both the bot and the website. The number and edition are part of the checksummed card, so an edited PDF does not match the QR verification
 - A public Telegraph landing page for sharing
 
-Two tiers: a free 1-screenshot rough estimate (once per day), and a paid full audit (2-3 screenshots, 5 for PUBG Mobile) with a more precise (narrower) range and the PDF certificate, priced in Telegram Stars. No tier gives an exact price — every result is an estimated range.
+Two tiers: a free 1-screenshot rough estimate (once per day), and a paid full audit (screenshots requested by the bot) with additional visible information and the PDF certificate, priced in Telegram Stars. No tier gives an exact price — every result is an estimated range.
 
 ## Pricing Tiers
 
 - Free: 1-screenshot rough estimate, once per day, no payment
-- Full audit: 2-3 screenshots (5 for PUBG Mobile), PDF certificate with QR verification, one-time payment of 77 Telegram Stars — the same price in every country
+- Full audit: screenshots requested by the bot according to the game, PDF certificate with QR verification, one-time payment in Telegram Stars; check the current fee in the bot before paying. The cost of purchasing Stars in local currency may vary
 - Unlimited subscription: 7-day or 30-day pass for unlimited full audits, subject to a daily fair-use cap (higher cap on the 30-day tier)
-- Affiliate program: run by Telegram (Settings → My Stars → Earn Stars); 30% of the Stars a new user spends in the bot during the first three months, 18+. The earlier 15% referral credits are closed; credits already earned can still be used
+- Affiliate program: run by Telegram (Settings → My Stars → Earn Stars); 30% of eligible Stars purchases in the bot during the first three months for a new user who first launches the Mini App through the official affiliate link, subject to Telegram’s terms; 18+. The earlier 15% referral credits are closed; credits already earned can still be used
 
 ## Supported Games
 
@@ -59,7 +59,7 @@ English, Russian, Spanish, Portuguese, Turkish, Arabic, Indonesian, French, Germ
 1. Open Telegram and search @GameAccountValue_Bot
 2. Send /start and accept the 18+ terms of service
 3. Select a game from the menu
-4. Choose free preview (1 screenshot) or full paid audit (2-3 screenshots, 5 for PUBG Mobile; 77 Telegram Stars)
+4. Choose free preview (1 screenshot) or full paid audit (screenshots requested by the bot; current Stars fee displayed in the bot)
 5. Send the requested screenshots as prompted
 6. Receive the valuation result, or the PDF certificate for paid audits
 

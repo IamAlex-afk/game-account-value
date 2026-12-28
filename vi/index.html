@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "GameAccountValue có an toàn và đáng tin cậy không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue là dịch vụ định giá độc lập, không phải sàn giao dịch: chúng tôi không mua, bán hay môi giới tài khoản. Công cụ miễn phí chạy trong trình duyệt mà không cần đăng ký hay giới hạn theo ngày. Nếu ai đó mạo danh chúng tôi để hỏi mật khẩu game, đó không phải chúng tôi."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Các bạn có cần mật khẩu tài khoản của tôi không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Không bao giờ. Bạn chỉ gửi ảnh chụp màn hình — cùng những hình ảnh bạn có thể chia sẻ trong bất kỳ bài đăng nào trên Discord. Không đăng nhập, không thông tin xác thực, không rủi ro."
+            "text": "Không. Công cụ web không yêu cầu ảnh chụp màn hình hay đăng nhập. Bot Telegram cần ảnh chụp, không cần thông tin đăng nhập hay mật khẩu game. Hãy che thông tin cá nhân trước khi gửi."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "Sự khác biệt giữa ước tính miễn phí và trả phí là gì?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Miễn phí (1 lần/ngày): gửi 1 ảnh chụp màn hình, nhận khoảng giá nhanh và sơ bộ — đủ để thấy bot thực sự hoạt động. Trả phí: gửi 2-3 ảnh chụp màn hình (AI thấy toàn bộ kho đồ của bạn, không chỉ một màn hình), nhận khoảng giá cộng với chứng chỉ PDF kèm mã QR xác minh. Gói miễn phí cố tình sơ bộ hơn — có thể bỏ sót vật phẩm hiếm chỉ xuất hiện ở ảnh chụp màn hình thứ 2 hoặc thứ 3."
+            "text": "Công cụ web miễn phí, không giới hạn theo ngày. Bot Telegram có một lượt ước tính sơ bộ miễn phí mỗi ngày với 1 ảnh chụp màn hình. Để định giá trả phí, gửi ảnh theo yêu cầu của bot để nhận khoảng giá và chứng chỉ PDF có mã QR xác minh. Chỉ thông tin hiển thị trong ảnh được phân tích."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "Tôi thanh toán như thế nào?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Qua Telegram Stars (XTR) — hệ thống thanh toán chính thức của Telegram. An toàn, tức thì, tích hợp sẵn trong ứng dụng. Giá như nhau ở mọi quốc gia."
+            "text": "Thanh toán bằng Telegram Stars (XTR). Kiểm tra mức phí hiện tại trong bot trước khi trả tiền. Chi phí mua Stars bằng nội tệ có thể khác nhau."
           }
         },
         {
@@ -196,7 +204,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -207,7 +215,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.4; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Gửi 1 ảnh chụp màn hình để nhận ước tính miễn phí, hoặc 2-3 ảnh để có khoảng giá + chứng chỉ PDF. Bot của chúng tôi quét kho đồ, tướng và vật phẩm hiếm bằng AI vision, sau đó tính giá qua công cụ định giá riêng và cơ sở dữ liệu thị trường bán lại của chúng tôi — điều mà một chatbot AI thông thường không tự làm được.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cách hoạt động</a></div></section>
+<section class="g-about"><p>Bot Telegram có một lượt ước tính sơ bộ miễn phí mỗi ngày với 1 ảnh chụp màn hình. Để định giá trả phí, gửi ảnh theo yêu cầu của bot để nhận khoảng giá và chứng chỉ PDF có mã QR xác minh. Bot của chúng tôi quét kho đồ, tướng và vật phẩm hiếm bằng AI vision, sau đó tính giá qua công cụ định giá riêng và cơ sở dữ liệu thị trường bán lại của chúng tôi — điều mà một chatbot AI thông thường không tự làm được.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Cách hoạt động</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Game hỗ trợ</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">ẩn danh trên trang web</div></div>
+  <div class="stat"><div class="stat-num">Web</div><div class="stat-lbl">Không cần đăng ký</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Ngôn ngữ</div></div>
-  <div class="stat"><div class="stat-num">1 miễn phí</div><div class="stat-lbl">ước tính/ngày</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">có kết quả</div></div>
+  <div class="stat"><div class="stat-num">1 miễn phí</div><div class="stat-lbl">Ước tính/ngày trong bot</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Báo cáo trả phí</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -399,7 +407,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Chọn game của bạn</h3>
-      <p>Chọn từ 10 game được hỗ trợ. Bot sẽ cho bạn biết chính xác ảnh chụp màn hình cần gửi — 1 ảnh cho ước tính miễn phí, hoặc 2-3 ảnh cho audit đầy đủ có trả phí.</p>
+      <p>Chọn từ 10 game được hỗ trợ. Bot sẽ cho bạn biết chính xác ảnh chụp màn hình cần gửi.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -423,7 +431,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Ưu tiên quyền riêng tư</h3><p>Ảnh chụp màn hình chỉ được xử lý trong RAM, bị xóa sau khi phân tích. ID người dùng được băm SHA-256, không bao giờ lưu ở dạng thô.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Chúng Tôi Không Bao Giờ Thấy Thẻ Của Bạn</h3><p>Thanh toán được thực hiện qua Telegram Stars — số thẻ và thông tin ngân hàng của bạn không bao giờ đến máy chủ của chúng tôi, dù chỉ một giây.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Gói không giới hạn</h3><p>Đăng ký không giới hạn 7 hoặc 30 ngày thay vì trả tiền cho từng lần kiểm định — áp dụng giới hạn sử dụng hợp lý hàng ngày.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Chương trình liên kết Telegram</h3><p>Chia sẻ liên kết từ chương trình liên kết chính thức của Telegram và nhận 30% số Stars mà người dùng mới chi trong bot trong 3 tháng đầu. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Chương trình liên kết Telegram</h3><p>Chia sẻ liên kết tiếp thị liên kết chính thức của Telegram: nhận 30% khoản chi Stars đủ điều kiện trong bot trong 3 tháng đầu của người dùng mới lần đầu mở Mini App từ liên kết của bạn, theo điều khoản Telegram. 18+</p></div></div>
   </div>
 </section>
 
@@ -433,8 +441,12 @@
   <h2 class="section-title">Câu hỏi thường gặp</h2>
   <div class="faq">
     <details>
+      <summary>GameAccountValue có an toàn và đáng tin cậy không?</summary>
+      <p>GameAccountValue là dịch vụ định giá độc lập, không phải sàn giao dịch: chúng tôi không mua, bán hay môi giới tài khoản. Công cụ miễn phí chạy trong trình duyệt mà không cần đăng ký hay giới hạn theo ngày. Nếu ai đó mạo danh chúng tôi để hỏi mật khẩu game, đó không phải chúng tôi.</p>
+    </details>
+    <details>
       <summary>Các bạn có cần mật khẩu tài khoản của tôi không?</summary>
-      <p>Không bao giờ. Bạn chỉ gửi ảnh chụp màn hình — cùng những hình ảnh bạn có thể chia sẻ trong bất kỳ bài đăng nào trên Discord. Không đăng nhập, không thông tin xác thực, không rủi ro.</p>
+      <p>Không. Công cụ web không yêu cầu ảnh chụp màn hình hay đăng nhập. Bot Telegram cần ảnh chụp, không cần thông tin đăng nhập hay mật khẩu game. Hãy che thông tin cá nhân trước khi gửi.</p>
     </details>
     <details>
       <summary>Việc định giá chính xác đến mức nào?</summary>
@@ -442,11 +454,11 @@
     </details>
     <details>
       <summary>Sự khác biệt giữa ước tính miễn phí và trả phí là gì?</summary>
-      <p><strong>Miễn phí (1 lần/ngày):</strong> gửi 1 ảnh chụp màn hình, nhận khoảng giá nhanh và sơ bộ — đủ để thấy bot thực sự hoạt động. <strong>Trả phí:</strong> gửi 2-3 ảnh chụp màn hình (AI thấy toàn bộ kho đồ của bạn, không chỉ một màn hình), nhận khoảng giá cộng với chứng chỉ PDF kèm mã QR xác minh. Gói miễn phí cố tình sơ bộ hơn — có thể bỏ sót vật phẩm hiếm chỉ xuất hiện ở ảnh chụp màn hình thứ 2 hoặc thứ 3.</p>
+      <p>Công cụ web miễn phí, không giới hạn theo ngày. Bot Telegram có một lượt ước tính sơ bộ miễn phí mỗi ngày với 1 ảnh chụp màn hình. Để định giá trả phí, gửi ảnh theo yêu cầu của bot để nhận khoảng giá và chứng chỉ PDF có mã QR xác minh. Chỉ thông tin hiển thị trong ảnh được phân tích.</p>
     </details>
     <details>
       <summary>Tôi thanh toán như thế nào?</summary>
-      <p>Qua Telegram Stars (XTR) — hệ thống thanh toán chính thức của Telegram. An toàn, tức thì, tích hợp sẵn trong ứng dụng. Giá như nhau ở mọi quốc gia.</p>
+      <p>Thanh toán bằng Telegram Stars (XTR). Kiểm tra mức phí hiện tại trong bot trước khi trả tiền. Chi phí mua Stars bằng nội tệ có thể khác nhau.</p>
     </details>
     <details>
       <summary>Tôi có thể được hoàn tiền không?</summary>
@@ -460,7 +472,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Sẵn sàng tìm hiểu tài khoản của bạn đáng giá bao nhiêu chưa?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Chỉ mất chưa đến 60 giây. Không cần đăng ký.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Thử công cụ web miễn phí hoặc bot Telegram riêng.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=vi" aria-label="Bắt đầu trên Telegram" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Bắt đầu trên Telegram
@@ -498,16 +510,16 @@
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/space-background.js?v=20261014a" defer></script>
 </body>
 </html>

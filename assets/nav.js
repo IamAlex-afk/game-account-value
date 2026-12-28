@@ -19,12 +19,37 @@
   });
 })();
 
+// Keep an open menu inside the screen: on narrow phones a menu hung from its
+// button could start left of the edge or end right of it.
+function fitDropdown(sel) {
+  var menu = sel.querySelector('.lang-dropdown');
+  if (!menu) return;
+  menu.style.left = menu.style.right = '';
+  if (!sel.classList.contains('open')) return;
+  var r = menu.getBoundingClientRect(), width = document.documentElement.clientWidth, gap = 8;
+  var left = Math.max(gap, Math.min(r.left, width - gap - r.width));
+  if (Math.abs(left - r.left) < 1) return;
+  // left/right, not transform: the stylesheet animates this menu's transform
+  menu.style.right = 'auto';
+  menu.style.left = Math.round(left - sel.getBoundingClientRect().left) + 'px';
+}
+window.addEventListener('resize', function () {
+  document.querySelectorAll('.lang-selector.open').forEach(fitDropdown);
+});
+
 document.querySelectorAll('.lang-selector').forEach(function (sel) {
   var btn = sel.querySelector('.lang-btn');
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
+    // One menu at a time: open ones used to cover each other's links.
+    document.querySelectorAll('.lang-selector.open').forEach(function (other) {
+      if (other === sel) return;
+      other.classList.remove('open');
+      other.querySelector('.lang-btn').setAttribute('aria-expanded', 'false');
+    });
     var isOpen = sel.classList.toggle('open');
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    fitDropdown(sel);
   });
 });
 document.addEventListener('click', function (e) {

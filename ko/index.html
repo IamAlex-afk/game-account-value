@@ -133,10 +133,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "GameAccountValue는 안전하고 신뢰할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue는 독립적인 감정 서비스이며 거래 플랫폼이 아닙니다. 계정을 구매하거나 판매하거나 중개하지 않습니다. 무료 웹 계산기는 가입이나 일일 이용 제한 없이 브라우저에서 작동합니다. 저희 이름으로 게임 비밀번호를 요구한다면 저희가 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "계정 비밀번호가 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "전혀 필요 없습니다. 스크린샷만 보내면 됩니다 — Discord 거래 게시물에 공유하는 것과 같은 이미지입니다. 로그인 없음, 인증 정보 불필요, 위험 없음."
+            "text": "아니요. 웹 계산기에는 스크린샷이나 로그인이 필요하지 않습니다. 텔레그램 봇에는 스크린샷만 필요하며 게임 로그인 정보나 비밀번호는 필요하지 않습니다. 보내기 전에 개인 정보를 가려 주세요."
           }
         },
         {
@@ -152,7 +160,7 @@
           "name": "무료 감정과 유료 감정의 차이는 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "무료(하루 1회): 스크린샷 1장을 보내면 빠르고 대략적인 가격대를 받습니다 — 봇이 실제로 작동하는지 확인하기에 충분합니다. 유료: 스크린샷 2~3장을 보내면(AI가 한 화면이 아닌 인벤토리 전체를 확인) 가격대와 함께 검증용 QR코드가 포함된 PDF 인증서를 받습니다. 무료 등급은 의도적으로 더 대략적이며, 두 번째나 세 번째 스크린샷에서만 보이는 희귀 아이템을 놓칠 수 있습니다."
+            "text": "웹 계산기는 무료이며 일일 이용 제한이 없습니다. 텔레그램 봇에서는 스크린샷 1장으로 하루 한 번 무료 간이 감정을 받을 수 있습니다. 유료 감정은 봇이 요청한 스크린샷을 보내면 가격 범위와 QR 검증 코드가 포함된 PDF 증명서를 받습니다. 화면에 보이는 정보만 분석합니다."
           }
         },
         {
@@ -160,7 +168,7 @@
           "name": "결제는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Telegram의 공식 결제 시스템인 Telegram Stars(XTR)로 결제합니다. 안전하고 즉시 처리되며 앱에 내장되어 있습니다. 가격은 모든 국가에서 동일합니다."
+            "text": "결제는 Telegram Stars(XTR)로 이루어집니다. 결제 전에 봇에서 현재 요금을 확인하세요. 현지 통화로 Stars를 구매하는 비용은 다를 수 있습니다."
           }
         },
         {
@@ -196,7 +204,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', sans-serif; line-height: 1.7; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -207,7 +215,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.4; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>스크린샷 1장으로 무료 간이 감정을, 2~3장으로 가격대와 PDF 인증서를 받아보세요. 저희 봇이 AI 비전으로 인벤토리, 영웅, 희귀 아이템을 스캔한 뒤, 자체 가격 산정 엔진과 리셀 시장 데이터베이스로 가격을 계산합니다 — 일반 AI 챗봇 혼자서는 할 수 없는 일입니다.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">작동 방식 보기</a></div></section>
+<section class="g-about"><p>텔레그램 봇에서는 스크린샷 1장으로 하루 한 번 무료 간이 감정을 받을 수 있습니다. 유료 감정은 봇이 요청한 스크린샷을 보내면 가격 범위와 QR 검증 코드가 포함된 PDF 증명서를 받습니다. 저희 봇이 AI 비전으로 인벤토리, 영웅, 희귀 아이템을 스캔한 뒤, 자체 가격 산정 엔진과 리셀 시장 데이터베이스로 가격을 계산합니다 — 일반 AI 챗봇 혼자서는 할 수 없는 일입니다.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">작동 방식 보기</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">지원 게임</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">사이트에서 익명</div></div>
+  <div class="stat"><div class="stat-num">웹</div><div class="stat-lbl">회원가입 불필요</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">개 언어</div></div>
-  <div class="stat"><div class="stat-num">하루 1회</div><div class="stat-lbl">무료 감정</div></div>
-  <div class="stat"><div class="stat-num">60초 이내</div><div class="stat-lbl">결과 확인</div></div>
+  <div class="stat"><div class="stat-num">하루 1회</div><div class="stat-lbl">봇 무료 감정</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">유료 보고서</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -398,7 +406,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>게임 선택</h3>
-      <p>지원하는 10종 게임 중 선택하세요. 봇이 정확히 어떤 스크린샷을 보내야 하는지 알려줍니다 — 무료 견적은 1장, 전체 유료 감정은 2~3장.</p>
+      <p>지원하는 10종 게임 중 선택하세요. 봇이 정확히 어떤 스크린샷을 보내야 하는지 알려줍니다.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -422,7 +430,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>프라이버시 최우선</h3><p>스크린샷은 메모리에서만 처리되며 분석 후 즉시 폐기됩니다. 사용자 ID는 SHA-256으로 해시 처리되며 원문 그대로 저장되지 않습니다.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>카드 정보를 절대 보지 않습니다</h3><p>결제는 Telegram Stars를 통해 이루어집니다 — 카드 번호와 은행 정보는 단 1초도 저희 서버에 도달하지 않습니다.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>무제한 구독</h3><p>매번 감정 비용을 내는 대신 7일 또는 30일 무제한 이용권을 이용하세요 — 일일 공정 사용 한도가 적용됩니다.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>텔레그램 제휴 프로그램</h3><p>텔레그램 공식 제휴 프로그램의 링크를 공유하면 신규 이용자가 첫 3개월 동안 봇에서 사용한 스타의 30%를 받습니다. 18세 이상</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>텔레그램 제휴 프로그램</h3><p>텔레그램 공식 제휴 링크를 공유하세요. 링크로 Mini App을 처음 실행한 신규 이용자가 첫 3개월 동안 봇에서 사용한 적격 Stars 결제액의 30%를 텔레그램 약관에 따라 받습니다. 18세 이상</p></div></div>
   </div>
 </section>
 
@@ -432,8 +440,12 @@
   <h2 class="section-title">자주 묻는 질문</h2>
   <div class="faq">
     <details>
+      <summary>GameAccountValue는 안전하고 신뢰할 수 있나요?</summary>
+      <p>GameAccountValue는 독립적인 감정 서비스이며 거래 플랫폼이 아닙니다. 계정을 구매하거나 판매하거나 중개하지 않습니다. 무료 웹 계산기는 가입이나 일일 이용 제한 없이 브라우저에서 작동합니다. 저희 이름으로 게임 비밀번호를 요구한다면 저희가 아닙니다.</p>
+    </details>
+    <details>
       <summary>계정 비밀번호가 필요한가요?</summary>
-      <p>전혀 필요 없습니다. 스크린샷만 보내면 됩니다 — Discord 거래 게시물에 공유하는 것과 같은 이미지입니다. 로그인 없음, 인증 정보 불필요, 위험 없음.</p>
+      <p>아니요. 웹 계산기에는 스크린샷이나 로그인이 필요하지 않습니다. 텔레그램 봇에는 스크린샷만 필요하며 게임 로그인 정보나 비밀번호는 필요하지 않습니다. 보내기 전에 개인 정보를 가려 주세요.</p>
     </details>
     <details>
       <summary>감정 결과는 얼마나 정확한가요?</summary>
@@ -441,11 +453,11 @@
     </details>
     <details>
       <summary>무료 감정과 유료 감정의 차이는 무엇인가요?</summary>
-      <p><strong>무료(하루 1회):</strong> 스크린샷 1장을 보내면 빠르고 대략적인 가격대를 받습니다 — 봇이 실제로 작동하는지 확인하기에 충분합니다. <strong>유료:</strong> 스크린샷 2~3장을 보내면(AI가 한 화면이 아닌 인벤토리 전체를 확인) 가격대와 함께 검증용 QR코드가 포함된 PDF 인증서를 받습니다. 무료 등급은 의도적으로 더 대략적이며, 두 번째나 세 번째 스크린샷에서만 보이는 희귀 아이템을 놓칠 수 있습니다.</p>
+      <p>웹 계산기는 무료이며 일일 이용 제한이 없습니다. 텔레그램 봇에서는 스크린샷 1장으로 하루 한 번 무료 간이 감정을 받을 수 있습니다. 유료 감정은 봇이 요청한 스크린샷을 보내면 가격 범위와 QR 검증 코드가 포함된 PDF 증명서를 받습니다. 화면에 보이는 정보만 분석합니다.</p>
     </details>
     <details>
       <summary>결제는 어떻게 하나요?</summary>
-      <p>Telegram의 공식 결제 시스템인 Telegram Stars(XTR)로 결제합니다. 안전하고 즉시 처리되며 앱에 내장되어 있습니다. 가격은 모든 국가에서 동일합니다.</p>
+      <p>결제는 Telegram Stars(XTR)로 이루어집니다. 결제 전에 봇에서 현재 요금을 확인하세요. 현지 통화로 Stars를 구매하는 비용은 다를 수 있습니다.</p>
     </details>
     <details>
       <summary>환불이 가능한가요?</summary>
@@ -459,7 +471,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 30px; font-weight: 800; margin-bottom: 16px;">내 계정 가치를 확인해볼까요?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">60초도 채 걸리지 않습니다. 회원가입 불필요.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">무료 웹 계산기 또는 별도의 텔레그램 봇을 이용해 보세요.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=ko" aria-label="Telegram에서 시작하기" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Telegram에서 시작하기
@@ -497,16 +509,16 @@
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/space-background.js?v=20261014a" defer></script>
 </body>
 </html>

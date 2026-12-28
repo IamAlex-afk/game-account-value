@@ -134,10 +134,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Czy GameAccountValue jest bezpieczne i wiarygodne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GameAccountValue to niezależny serwis wycen, a nie platforma handlowa: nie kupujemy, nie sprzedajemy ani nie pośredniczymy w handlu kontami. Darmowy kalkulator działa w przeglądarce bez rejestracji i dziennego limitu. Jeśli ktoś, powołując się na nas, prosi o hasło do gry, to nie jesteśmy my."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Czy potrzebujecie hasła do mojego konta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nigdy. Wysyłasz tylko zrzuty ekranu — te same obrazy, którymi podzieliłbyś się na Discordzie. Bez logowania, bez danych uwierzytelniających, bez ryzyka."
+            "text": "Nie. Kalkulator na stronie nie wymaga zrzutów ekranu ani logowania. Bot Telegram potrzebuje zrzutów ekranu, nie loginu czy hasła do gry. Przed wysłaniem ukryj dane osobowe."
           }
         },
         {
@@ -153,7 +161,7 @@
           "name": "Jaka jest różnica między darmową a płatną wyceną?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Darmowa (1/dzień): wyślij 1 zrzut ekranu, otrzymaj szybki, przybliżony poziom — wystarczy, by zobaczyć, że bot naprawdę działa. Płatna: wyślij 2-3 zrzuty ekranu (AI widzi cały twój ekwipunek, nie tylko jeden ekran), otrzymaj przedział cenowy plus certyfikat PDF z kodem weryfikacyjnym QR. Darmowy poziom jest celowo mniej dokładny — może pominąć rzadkie przedmioty widoczne tylko na 2. lub 3. zrzucie."
+            "text": "Kalkulator na stronie jest darmowy, bez limitu dziennego. W bocie Telegram jedna orientacyjna wycena dziennie jest darmowa i wymaga 1 zrzutu ekranu. W przypadku płatnej wyceny wyślij zrzuty wskazane przez bota, aby otrzymać przedział cenowy i certyfikat PDF z kodem QR do weryfikacji. Analizowane są tylko widoczne informacje."
           }
         },
         {
@@ -161,7 +169,7 @@
           "name": "Jak mogę zapłacić?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Przez Telegram Stars (XTR) — oficjalny system płatności Telegram. Bezpieczny, natychmiastowy, wbudowany w aplikację. Cena jest taka sama w każdym kraju."
+            "text": "Płatność odbywa się w Telegram Stars (XTR). Przed zapłatą sprawdź aktualną cenę w bocie. Koszt zakupu Stars w lokalnej walucie może się różnić."
           }
         },
         {
@@ -196,7 +204,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261008a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <style>
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
   .lang-arrow { color: var(--gold); font-size: 10px; margin-left: 2px; display: inline-block; transition: transform 0.15s; }
@@ -207,7 +215,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.55; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261014a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -315,13 +323,13 @@
   </div>
 
 </section>
-<section class="g-about"><p>Wyślij 1 zrzut ekranu na darmową szacunkową wycenę, albo 2-3 na przedział cenowy + certyfikat PDF. Nasz bot skanuje ekwipunek, bohaterów i rzadkie przedmioty AI vision, a potem wycenia je przez własny silnik wyceny i bazę rynku wtórnego — czego zwykły chatbot AI nie potrafi.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Jak to działa</a></div></section>
+<section class="g-about"><p>W bocie Telegram jedna orientacyjna wycena dziennie jest darmowa i wymaga 1 zrzutu ekranu. W przypadku płatnej wyceny wyślij zrzuty wskazane przez bota, aby otrzymać przedział cenowy i certyfikat PDF z kodem QR do weryfikacji. Nasz bot skanuje ekwipunek, bohaterów i rzadkie przedmioty AI vision, a potem wycenia je przez własny silnik wyceny i bazę rynku wtórnego — czego zwykły chatbot AI nie potrafi.</p><div class="cta-group g-about-cta"><a href="#how-it-works" class="btn-secondary">Jak to działa</a></div></section>
 <div class="stats">
   <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Obsługiwanych gier</div></div>
-  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">anonimowo na stronie</div></div>
+  <div class="stat"><div class="stat-num">Strona</div><div class="stat-lbl">Bez rejestracji</div></div>
   <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">języki</div></div>
-  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">wycena/dzień</div></div>
-  <div class="stat"><div class="stat-num">&lt;60s</div><div class="stat-lbl">Do wyniku</div></div>
+  <div class="stat"><div class="stat-num">1 gratis</div><div class="stat-lbl">Wycena/dzień w bocie</div></div>
+  <div class="stat"><div class="stat-num">PDF</div><div class="stat-lbl">Raport płatny</div></div>
 </div>
 
 <!-- CARD COLLECTION -->
@@ -398,7 +406,7 @@
     <div class="step">
       <div class="step-num">01</div>
       <h3>Wybierz swoją grę</h3>
-      <p>Wybierz spośród 10 obsługiwanych gier. Bot dokładnie powie ci, jakie zrzuty ekranu zrobić — 1 na darmową wycenę lub 2-3 na pełny płatny audyt.</p>
+      <p>Wybierz spośród 10 obsługiwanych gier. Bot dokładnie powie ci, jakie zrzuty ekranu zrobić.</p>
     </div>
     <div class="step">
       <div class="step-num">02</div>
@@ -422,7 +430,7 @@
     <div class="feature"><div class="feature-icon">🔒</div><div><h3>Prywatność przede wszystkim</h3><p>Zrzuty ekranu przetwarzane wyłącznie w RAM, usuwane po analizie. Identyfikatory użytkowników są hashowane SHA-256, nigdy nie przechowywane w formie jawnej.</p></div></div>
     <div class="feature"><div class="feature-icon">💳</div><div><h3>Nigdy Nie Widzimy Twojej Karty</h3><p>Płatności przechodzą przez Telegram Stars — numer Twojej karty i dane bankowe nigdy nie trafiają na nasze serwery, nawet na sekundę.</p></div></div>
     <div class="feature"><div class="feature-icon">🔄</div><div><h3>Subskrypcja nielimitowana</h3><p>Przejdź na dostęp nielimitowany na 7 lub 30 dni, zamiast płacić za każdy audyt — obowiązuje dzienny limit uczciwego użytkowania.</p></div></div>
-    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program partnerski Telegrama</h3><p>Udostępnij swój link z oficjalnego programu partnerskiego Telegrama i otrzymuj 30% Stars, które nowi użytkownicy wydadzą w bocie w ciągu pierwszych 3 miesięcy. 18+</p></div></div>
+    <div class="feature"><div class="feature-icon">🤝</div><div><h3>Program partnerski Telegrama</h3><p>Udostępnij oficjalny link partnerski Telegrama: otrzymuj 30% kwalifikujących się wydatków w Stars w bocie w ciągu pierwszych 3 miesięcy nowego użytkownika, który po raz pierwszy uruchomi Mini App z Twojego linku, zgodnie z warunkami Telegrama. 18+</p></div></div>
   </div>
 </section>
 
@@ -432,8 +440,12 @@
   <h2 class="section-title">Najczęściej zadawane pytania</h2>
   <div class="faq">
     <details>
+      <summary>Czy GameAccountValue jest bezpieczne i wiarygodne?</summary>
+      <p>GameAccountValue to niezależny serwis wycen, a nie platforma handlowa: nie kupujemy, nie sprzedajemy ani nie pośredniczymy w handlu kontami. Darmowy kalkulator działa w przeglądarce bez rejestracji i dziennego limitu. Jeśli ktoś, powołując się na nas, prosi o hasło do gry, to nie jesteśmy my.</p>
+    </details>
+    <details>
       <summary>Czy potrzebujecie hasła do mojego konta?</summary>
-      <p>Nigdy. Wysyłasz tylko zrzuty ekranu — te same obrazy, którymi podzieliłbyś się na Discordzie. Bez logowania, bez danych uwierzytelniających, bez ryzyka.</p>
+      <p>Nie. Kalkulator na stronie nie wymaga zrzutów ekranu ani logowania. Bot Telegram potrzebuje zrzutów ekranu, nie loginu czy hasła do gry. Przed wysłaniem ukryj dane osobowe.</p>
     </details>
     <details>
       <summary>Jak dokładna jest wycena?</summary>
@@ -441,11 +453,11 @@
     </details>
     <details>
       <summary>Jaka jest różnica między darmową a płatną wyceną?</summary>
-      <p>Darmowa (1/dzień): wyślij 1 zrzut ekranu, otrzymaj szybki, przybliżony poziom — wystarczy, by zobaczyć, że bot naprawdę działa. Płatna: wyślij 2-3 zrzuty ekranu (AI widzi cały twój ekwipunek, nie tylko jeden ekran), otrzymaj przedział cenowy plus certyfikat PDF z kodem weryfikacyjnym QR. Darmowy poziom jest celowo mniej dokładny — może pominąć rzadkie przedmioty widoczne tylko na 2. lub 3. zrzucie.</p>
+      <p>Kalkulator na stronie jest darmowy, bez limitu dziennego. W bocie Telegram jedna orientacyjna wycena dziennie jest darmowa i wymaga 1 zrzutu ekranu. W przypadku płatnej wyceny wyślij zrzuty wskazane przez bota, aby otrzymać przedział cenowy i certyfikat PDF z kodem QR do weryfikacji. Analizowane są tylko widoczne informacje.</p>
     </details>
     <details>
       <summary>Jak mogę zapłacić?</summary>
-      <p>Przez Telegram Stars (XTR) — oficjalny system płatności Telegram. Bezpieczny, natychmiastowy, wbudowany w aplikację. Cena jest taka sama w każdym kraju.</p>
+      <p>Płatność odbywa się w Telegram Stars (XTR). Przed zapłatą sprawdź aktualną cenę w bocie. Koszt zakupu Stars w lokalnej walucie może się różnić.</p>
     </details>
     <details>
       <summary>Czy mogę otrzymać zwrot pieniędzy?</summary>
@@ -459,7 +471,7 @@
 <section style="text-align: center; padding: 80px 24px; background: linear-gradient(180deg, transparent, rgba(212,175,55,0.05));">
   <img class="g-joystick" src="../assets/joystick.webp" width="480" height="435" alt="" loading="lazy" decoding="async">
   <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px;">Gotowy, by poznać wartość swojego konta?</h2>
-  <p style="color: var(--muted); margin-bottom: 32px;">Zajmuje mniej niż 60 sekund. Bez rejestracji.</p>
+  <p style="color: var(--muted); margin-bottom: 32px;">Wypróbuj darmowy kalkulator na stronie lub osobnego bota Telegram.</p>
   <a href="https://t.me/GameAccountValue_Bot?start=landing_home&utm_source=website&utm_medium=landing&utm_campaign=homepage&utm_content=pl" aria-label="Zacznij na Telegramie" class="btn-primary" data-event="cta_to_bot" style="font-size: 18px; padding: 18px 40px;" rel="noopener noreferrer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
     Zacznij na Telegramie
@@ -489,20 +501,20 @@
   </div>
   <p style="margin-top: 16px; font-size: 12px;">© 2026 GameAccountValue</p>
   <p id="pwa-install-wrap" style="display:none;margin-top: 16px;">
-    <button type="button" id="pwa-install-btn" style="cursor:pointer;font:inherit;background:transparent;border:1px solid #2a2f45;color:var(--text);padding:10px 20px;border-radius:8px;font-size:14px;">📲 Install App</button>
+    <button type="button" id="pwa-install-btn" style="cursor:pointer;font:inherit;background:transparent;border:1px solid #2a2f45;color:var(--text);padding:10px 20px;border-radius:8px;font-size:14px;">📲 Zainstaluj aplikację</button>
   </p>
 </footer>
 
-<script type="module" src="../assets/nav.js?v=20261012a" defer></script>
+<script type="module" src="../assets/nav.js?v=20261228a" defer></script>
 <script src="../assets/cursor-trail.js" defer></script>
 <script src="../assets/tilt.js" defer></script>
 <script src="../assets/interactions.js" defer></script>
-<script src="../assets/counter.js" defer></script>
+<script src="../assets/counter.js?v=20261228a" defer></script>
 <script type="speculationrules">
 {"prerender":[{"where":{"selector_matches":".lang-dropdown a"},"eagerness":"moderate"}]}
 </script>
-<script src="../assets/calculators.js" defer></script>
-<script src="../assets/glass.js?v=20261006a" defer></script>
+<script src="../assets/calculators.js?v=20261228a" defer></script>
+<script src="../assets/glass.js?v=20261228a" defer></script>
 <script src="../assets/space-background.js?v=20261014a" defer></script>
 </body>
 </html>

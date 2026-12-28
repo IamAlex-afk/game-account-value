@@ -207,8 +207,8 @@ footer strong[style] { color: var(--cyan) !important; }
 }
 @media (max-width: 600px) {
   .g-hero .fact-box { grid-template-columns: 1fr; }
-  .section-nav { position: static; display: grid; grid-template-columns: repeat(2, 1fr); }
-  .section-nav a { justify-content: center; font-size: 15px; }
+  .section-nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-nav a { justify-content: center; font-size: 15px; min-width: 0; padding: 6px 8px; text-align: center; overflow-wrap: anywhere; }
   .section-nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1338,3 +1338,10 @@ html.gav-still *, html.gav-still *::before, html.gav-still *::after { animation-
 
 /* Japanese: wrap headings/links between phrases, not inside words (word-break:auto-phrase; ignored where unsupported) */
 :lang(ja) :is(h1, h2, h3, a, .price-range) { word-break: auto-phrase; }
+/* phones: the bars pinned to the bottom must not hide a field or link that gets keyboard focus */
+@media (max-width: 860px) { html { scroll-padding-bottom: 96px; } .vc-result { scroll-margin-top: 90px; } }
+/* phones: long labels wrap instead of being cut off */
+@media (max-width: 600px) {
+  html body .section-nav a { white-space: normal; line-height: 1.25; }
+  html body nav .lang-dropdown a { white-space: normal; overflow-wrap: anywhere; }
+}
