@@ -59,7 +59,13 @@ class EventPage(HTMLParser):
 languages='en ru es pt id tr ar de fr vi hi it ja ko zh pl th tl sw ms uz kk tk ky'.split()
 def page_url(lang):
     return 'https://gameaccountvalue.com/'+('' if lang=='en' else lang+'/')+'fortnite.html'
-cluster={lang:page_url(lang) for lang in languages}
+# Pages marked noindex are published for readers only: no hreflang, no sitemap entry.
+def is_open(lang):
+    text=Path('fortnite.html' if lang=='en' else lang+'/fortnite.html').read_text(encoding='utf-8')
+    return not re.search(r'<meta name="robots" content="noindex',text)
+open_languages=[lang for lang in languages if is_open(lang)]
+require('en' in open_languages,'fortnite.html: English page must stay open')
+cluster={lang:page_url(lang) for lang in open_languages}
 cluster['x-default']=page_url('en')
 def sitemap_date(path,url):
     ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -74,7 +80,7 @@ for lang in languages:
     p.feed(text)
     require(p.language==lang,str(path)+': language')
     require(p.canonical==[page_url(lang)],str(path)+': canonical')
-    require(p.alternates==cluster,str(path)+': hreflang')
+    require(p.alternates==(cluster if lang in open_languages else {}),str(path)+': hreflang')
     require(p.ids.count('market-impact')==1 and p.ids.count('event-reward-impact')==1,str(path)+': event anchors')
     require('#market-impact' in p.links and './fortnite-news.html' in p.links,str(path)+': navigation')
     require(('./' if lang=='en' else '../')+'data/market-events.json' in p.links,str(path)+': event data link')
@@ -84,6 +90,10 @@ for lang in languages:
     require(len(revisions)==1,str(path)+': dateModified')
     modified=date.fromisoformat(revisions[0])
     require(modified>=max(date.fromisoformat(e['checked_date']) for e in doc['events']),str(path)+': outdated revision')
+    if lang not in open_languages:
+        for f in ('sitemap.xml','sitemaps/sitemap-'+lang+'.xml'):
+            require(page_url(lang)+'<' not in Path(f).read_text(encoding='utf-8'),str(path)+': noindex page in '+f)
+        continue
     require(sitemap_date('sitemap.xml',page_url(lang))==revisions[0],str(path)+': main sitemap date')
     require(sitemap_date('sitemaps/sitemap-'+lang+'.xml',page_url(lang))==revisions[0],str(path)+': language sitemap date')
 print(json.dumps(dict(kind='market-event-localization',languages=len(languages),events=len(seen),errors=0)))

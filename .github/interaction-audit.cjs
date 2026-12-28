@@ -24,17 +24,17 @@ async function calculator(browser){
   await serve(c);const page=await c.newPage();await page.goto(home('en'));
   await page.waitForFunction(()=>window.GAVCalc&&document.querySelector('#vc-home .vc-field input'));
   const r=await page.evaluate(async()=>{
-    const wait=ms=>new Promise(f=>setTimeout(f,ms)),root=document.querySelector('#vc-home'),sw=root.querySelector('.vc-switcher');
+    const wait=ms=>new Promise(f=>setTimeout(f,ms)),frames=()=>new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(f)))),root=document.querySelector('#vc-home'),sw=root.querySelector('.vc-switcher');
     const shown=()=>['.vc-lo','.vc-hi'].map(s=>root.querySelector(s).textContent).join(' – ');
     const pick=g=>{sw.value=g;sw.dispatchEvent(new Event('change'));};
     const max=()=>root.querySelectorAll('.vc-sliders input[type=range]').forEach(i=>{i.value=i.max;i.dispatchEvent(new Event('input',{bubbles:true}));});
     let shared='';Object.defineProperty(navigator,'share',{configurable:true,value:d=>{shared=d.text;return Promise.resolve();}});
     const btn=root.querySelector('.vc-share-btn'),games=GAVCalc.GAME_ORDER,start={},rows=[];
-    for(const g of games){pick(g);await wait(300);start[g]=shown();}
+    for(const g of games){pick(g);await wait(300);await frames();start[g]=shown();}
     for(let i=0;i<games.length;i++){
       const from=games[i],to=games[(i+1)%games.length];
-      pick(from);max();btn.click();const quick=shared;await wait(700);const final=shown();
-      pick(from);max();await wait(40);pick(to);btn.click();const sharedTo=shared;await wait(600);
+      pick(from);max();btn.click();const quick=shared;await wait(700);await frames();const final=shown();
+      pick(from);max();await wait(40);pick(to);btn.click();const sharedTo=shared;await wait(600);await frames();
       rows.push({from,to,quickOk:quick.endsWith(': '+final),switchOk:shown()===start[to],sharedOk:sharedTo.endsWith(': '+start[to])});
     }
     Object.defineProperty(navigator,'share',{configurable:true,value:undefined});
