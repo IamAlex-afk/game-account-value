@@ -207,7 +207,7 @@
   .step-num { font-size: 36px; font-weight: 800; color: var(--gold); opacity: 0.4; margin-bottom: 12px; }
 </style>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/glass.css?v=20261228a">
+<link rel="stylesheet" href="../assets/glass.css?v=20261228e">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -393,24 +393,47 @@
 <!-- HOW IT WORKS -->
 <section class="section" id="how-it-works" style="background: rgba(15,18,32,0.5);">
   <h2 class="section-title">Nasıl çalışır</h2>
-  <p class="section-sub">Üç adım. Giriş yapmana gerek yok. Hesabına erişim gerekmez.</p>
-  <div class="steps">
+  <p class="section-sub">28 Aralık 2026 tarihli gerçek bir PUBG Mobile hesap incelemesi. İsim ve kodlar gizlendi.</p>
+  <div class="steps bot-example">
     <div class="step">
+      <div class="bot-shot"><div class="bot-msg"><span>📸 Göndermeniz gereken ekran görüntüleri:</span><span>📱 Ekran görüntüsü 1 — Profil: oyuncu ID'si, hesap seviyesi ve rütbe okunabilmeli.</span><span>🏆 Ekran görüntüsü 2 — Koleksiyon: koleksiyon seviyesi (örneğin 74.5) görünsün diye Koleksiyon ekranını açın — fiyatı en çok etkileyen budur.</span><span>🎽 Ekran görüntüsü 3 — Envanter → Kıyafetler: X-Suit'ler ve mitik kıyafetler görünmeli.</span><span>🔫 Ekran görüntüsü 4 — Geliştirilebilir silah kaplamaları, seviyesi (Lv.) görünür şekilde.</span><span>🚗 Ekran görüntüsü 5 — Araç kaplamaları: spor arabalar ve diğer nadir araçlar; görünüyorsa UC bakiyesi.</span></div></div>
       <div class="step-num">01</div>
       <h3>Oyununu seç</h3>
       <p>10 desteklenen oyundan birini seç. Bot sana tam olarak hangi ekran görüntülerini göndermen gerektiğini söyler.</p>
     </div>
     <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/collection.webp?v=20261228e" width="1085" height="576" loading="lazy" decoding="async" alt="Örneğin PUBG Mobile&#x27;ın Koleksiyon ekranı. Buradaki seviye 49."></div>
       <div class="step-num">02</div>
       <h3>Ekran görüntülerini gönder</h3>
-      <p>Yapay zeka profilini, envanterini ve nadir eşyalarını tarar. Giriş yok. Şifre yok.</p>
+      <p>Örneğin PUBG Mobile'ın Koleksiyon ekranı. Buradaki seviye 49.</p>
     </div>
     <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/tr-items.webp?v=20261228e" width="656" height="396" loading="lazy" decoding="async" alt="Yapay zeka değerli olanı bulur"></div>
       <div class="step-num">03</div>
+      <h3>Yapay zeka değerli olanı bulur</h3>
+      <p>Bot hangi eşyaları tanıdığını ve tahmine neyin eklendiğini gösterir.</p>
+    </div>
+    <div class="step">
+      <div class="bot-shot"><img src="../assets/bot-example/tr-price.webp?v=20261228e" width="596" height="294" loading="lazy" decoding="async" alt="Ön yüz: fiyat aralığı ve nelerden oluştuğu"></div>
+      <div class="step-num">04</div>
       <h3>PDF sertifikanı al</h3>
       <p>Tahmini değer aralığı ve doğrulama QR kodu içeren PDF.</p>
     </div>
   </div>
+  <h3 class="bot-report-title">PUBG Mobile ekran görüntüleri nasıl alınır</h3>
+  <ul class="bot-tips">
+    <li>Fiyatı en çok koleksiyon seviyesi etkiler. Sayının tamamı okunmalı.</li>
+    <li>Silahlarda ve araçlarda yalnızca sahip olunanlar filtresini aç; sende olmayan eşyalar görünmesin.</li>
+    <li>Oyundaki yıl sayısı ve başarı puanı görünüyorsa rapora girer. Fiyatı değiştirmez.</li>
+    <li>En çok geliştirdiğin silahı aç: adı ve ilerlemesi (örneğin 5/5) görünmeli.</li>
+    <li>Özel mesajlar ekran görüntüsüne girmesin diye Rahatsız Etmeyin modunu aç.</li>
+  </ul>
+  <h3 class="bot-report-title">Tam rapor: PDF kartın iki yüzü</h3>
+  <div class="bot-report">
+    <figure><a href="../assets/bot-example/tr-card-front.webp?v=20261228e"><img src="../assets/bot-example/tr-card-front.webp?v=20261228e" width="1080" height="720" loading="lazy" decoding="async" alt="Ön yüz: fiyat aralığı ve nelerden oluştuğu"></a><figcaption>Ön yüz: fiyat aralığı ve nelerden oluştuğu</figcaption></figure>
+    <figure><a href="../assets/bot-example/tr-card-back.webp?v=20261228e"><img src="../assets/bot-example/tr-card-back.webp?v=20261228e" width="1080" height="720" loading="lazy" decoding="async" alt="Arka yüz: bulunan eşyalar ve hesap bilgileri"></a><figcaption>Arka yüz: bulunan eşyalar ve hesap bilgileri</figcaption></figure>
+  </div>
+  <p class="section-sub bot-note">Bu, 77 ⭐ karşılığındaki tam rapor. Bu hesabı ekran kaydından inceledik; bu yöntem hâlâ test aşamasında. Bot en fazla 5 ekran görüntüsü kabul eder, bu yüzden raporunda daha az eşya olabilir. Günde bir kez tek ekran görüntüsüyle yaklaşık aralığı ücretsiz öğrenebilirsin. Bu, ilan fiyatlarına dayalı bir tahmindir; satış fiyatı garantisi değildir.</p>
 </section>
 
 <!-- FEATURES -->

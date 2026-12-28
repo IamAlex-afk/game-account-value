@@ -1345,3 +1345,25 @@ html.gav-still *, html.gav-still *::before, html.gav-still *::after { animation-
   html body .section-nav a { white-space: normal; line-height: 1.25; }
   html body nav .lang-dropdown a { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* how it works: real bot screens */
+.bot-example { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bot-shot { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; margin-bottom: 16px; padding: 10px; background: #0b1114; border-radius: 12px; }
+.bot-shot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; }
+.section-sub.bot-note { margin: 24px auto 0; }
+@media (max-width: 700px) { .bot-example { grid-template-columns: minmax(0, 1fr); } .bot-shot { aspect-ratio: auto; } }
+.bot-report-title { margin: 40px 0 16px; text-align: center; font-size: 22px; color: var(--white); }
+.bot-report { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bot-report figure { margin: 0; }
+.bot-report a { display: block; }
+.bot-report img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.bot-report figcaption { margin-top: 10px; text-align: center; color: var(--body); font-size: 16px; }
+@media (max-width: 700px) { .bot-report { grid-template-columns: minmax(0, 1fr); } }
+.bot-tips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 0; padding-inline-start: 20px; color: var(--body); font-size: 16px; line-height: 1.6; }
+.bot-tips strong { color: var(--white); }
+@media (max-width: 700px) { .bot-tips { grid-template-columns: minmax(0, 1fr); } }
+.bot-msg { width: 100%; height: 100%; overflow: auto; padding: 10px 12px; background: #fff; color: #111; border-radius: 8px; font-size: 14px; line-height: 1.4; text-align: start; }
+.bot-msg span { display: block; margin-bottom: 4px; }
+.bot-shot:has(.bot-msg) { align-items: stretch; aspect-ratio: auto; }
+.bot-example .step { display: flex; flex-direction: column; }
+.bot-example .bot-shot { flex: 1 0 auto; }
