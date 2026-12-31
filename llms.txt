@@ -26,7 +26,7 @@ GameAccountValue accepts screenshots of game accounts, analyzes them with Google
 - A value tier badge (9-tier ladder: Wood / Iron / Bronze / Silver / Gold / Platinum / Emerald / Diamond / Whale, based on the dollar estimate) and an internal quality tier (Starter / Casual / Pro / Collector, based on item rarity)
 - Liquidity rating (how fast the account could realistically sell)
 - A procedurally generated PDF collector card with QR verification code: foil colour by value tier (matte WOOD to holographic WHALE), a sequential collection number from #1 (#1-100 GENESIS, #101-1000 FOUNDER editions), a 3D tilt video for paid audits, and clickable links to both the bot and the website. The number and edition are part of the checksummed card, so an edited PDF does not match the QR verification
-- A public Telegraph landing page for sharing
+- An optional card link: a web page with the card at a random address, created and deleted by the card holder in the bot
 
 Two tiers: a free 1-screenshot rough estimate (once per day), and a paid full audit (screenshots requested by the bot) with additional visible information and the PDF certificate, priced in Telegram Stars. No tier gives an exact price — every result is an estimated range.
 
@@ -74,7 +74,7 @@ English, Russian, Spanish, Portuguese, Turkish, Arabic, Indonesian, French, Germ
 
 ## Compliance
 
-- GDPR: the bot keeps only what a valuation needs (Telegram ID as a SHA-256 hash; for paid audits also the name printed on the card). /delete immediately removes the user's records from the bot's database, including partner/referral data. Telegraph does not allow pages to be deleted, so /delete overwrites a telegra.ph page the user chose to publish with an empty one. It cannot remove data already processed by Google's Gemini API under Google's terms
+- GDPR: the bot keeps only what a valuation needs (Telegram ID as a SHA-256 hash; for paid audits also the name printed on the card). /delete immediately removes the user's records from the bot's database, including partner/referral data. /delete also removes the card link. An older telegra.ph page is overwritten with an empty one, because Telegraph does not allow pages to be deleted. It cannot remove data already processed by Google's Gemini API under Google's terms
 - AI-generated PDF certificates include disclosure metadata (Producer, AIGenerated flag)
 - 18+ only; terms of service acceptance required before first interaction
 - Telegram ToS: compliant native Stars payment flow, /paysupport command available
@@ -137,7 +137,7 @@ Q: Are valuations guaranteed prices?
 A: No. All values are AI estimates for informational reference only. They are not financial advice and do not guarantee any resale price. GameAccountValue does not sell, buy, or broker accounts.
 
 Q: What personal data is stored?
-A: A SHA-256 hash of your Telegram user ID, your selected game, and the valuation result; for paid audits also the name printed on the card, the card number and the payment charge ID (for refunds). Screenshots are sent to Google's Gemini API for the analysis, held in memory and never written to disk by the bot. The /top leaderboard is opt-in after a paid audit (name on the card or card number only). /delete removes the user's records from the bot's database, including the /top entry; it cannot remove the public telegra.ph page created for a paid card.
+A: A SHA-256 hash of your Telegram user ID, your selected game, and the valuation result; for paid audits also the name printed on the card, the card number and the payment charge ID (for refunds). Screenshots are sent to Google's Gemini API for the analysis, held in memory and never written to disk by the bot. The /top leaderboard is opt-in after a paid audit (name on the card or card number only). /delete removes the user's records from the bot's database, including the /top entry and the card link.
 
 Q: How are refunds handled?
 A: If the AI cannot identify a valid game account in the provided screenshots, a full Telegram Stars refund is issued automatically (or, for the free tier, the daily quota is restored instead of being consumed).

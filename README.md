@@ -103,7 +103,7 @@ Human-readable summary: [market report](https://gameaccountvalue.com/market-repo
 - The bot holds screenshots in session memory and sends them to **Google's Gemini API** for analysis; Google's retention rules apply. Telegram delivers the screenshots to the bot, subject to its own privacy policy. Copies remain in your Telegram chat unless you delete them there.
 - The bot uses **salted SHA-256 hashes** for Telegram user IDs in its main user table.
 - After a paid report, you can opt in to the `/top` leaderboard. You can remove your entry with `/delete` and by confirming the request.
-- After a paid report you can **optionally** publish your card on telegra.ph. Nothing is published automatically. `/delete` attempts to clear the contents of linked Telegraph pages; it does not delete their URLs.
+- After a paid report you can **optionally** create a link to your card: a web page at a random address. Nothing is created automatically. The nickname and card number are shown only if you switch them on; the Telegram name, Scan ID and check code never are. Delete the link in the bot at any time; `/delete` removes it too.
 
 Full text: [privacy policy](https://gameaccountvalue.com/privacy.html) · [terms](https://gameaccountvalue.com/terms.html)
 
